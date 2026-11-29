@@ -798,6 +798,18 @@ footer h4{font-family:var(--disp);color:#fff}
 
 .bigcards li>span:last-child a{color:var(--berryB);font-weight:700}
 .bigcards em{direction:ltr;unicode-bidi:isolate;text-align:right}
+
+/* hero photos */
+.hero-ph{position:relative;height:560px}
+.hero-ph figure{margin:0;position:absolute;border-radius:var(--rad);overflow:hidden;box-shadow:0 50px 80px -40px rgba(10,19,34,.5)}
+.hero-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hp1{inset:0 0 70px 90px}.hp1 img{object-position:85% 70%}
+.hp2{left:0;bottom:0;width:42%;height:52%;border:8px solid var(--paper)}.hp2 img{object-position:50% 88%}
+.hp-q{position:absolute;right:22px;bottom:92px;margin:0;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-radius:14px;padding:10px 16px;font-family:"Noto Rashi Hebrew",var(--disp);font-size:16px;color:var(--ink)}
+/* laptop inside the registration section */
+#process .stage{margin:0 auto 70px;max-width:760px}
+@media (max-width:980px){.hero-ph{height:440px}.hp1{inset:0 0 50px 60px}}
+@media (max-width:600px){.hero-ph{height:340px}.hp1{inset:0 0 40px 40px}.hp2{width:46%;height:50%;border-width:6px}.hp-q{bottom:56px;right:12px;font-size:14px}#process .stage{margin-bottom:44px}}
 #guideView,#solo{padding-top:84px}
 </style>
 </head>
@@ -820,11 +832,33 @@ footer h4{font-family:var(--disp);color:#fff}
   <section class="panel first p-paper" id="hero"><div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow h-in" id="pill"><i></i><span id="pillTxt">ההרשמה פתוחה</span></p>
-      <h1 class="h1" id="heroTitle"><span class="ln"><span>הרשמה לגנים.</span></span><span class="ln"><span class="hl">ישר מהבית.<svg class="squig" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path id="squig" d="M3 12 C 60 4, 110 16, 160 9 S 250 4, 297 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></span></h1>
-      <p class="lead h-in" id="intro">ההרשמה לכל גני הרשת לשנת הלימודים הבאה. ממלאים מהטלפון בכחמש דקות, ומקבלים מייל בכל שלב – עד מכתב הקבלה.</p>
-      <div class="hero-cta h-in"><a class="btn btn-main" href="#register" id="heroCta">להרשמה</a><a class="btn btn-ghost" href="#process">איך זה עובד</a></div>
+      <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="hl">מקום לגדול בו.<svg class="squig" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path id="squig" d="M3 12 C 60 4, 110 16, 160 9 S 250 4, 297 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></span></h1>
+      <p class="lead h-in" id="intro">רשת גני ילדות לבנות בחינוך תורני. גננת שמכירה כל בת, סדר יום עם תפילה וברכות, וקשר קבוע עם הבית – עד שהיא עולה לכיתה א׳.</p>
+      <div class="hero-cta h-in"><a class="btn btn-main" href="#about">להכיר את הרשת</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
       <p class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p>
     </div>
+    <div class="hero-ph" aria-hidden="false">
+      <figure class="hp1"><img src="img/corner.jpg" alt="פינת משחק עם מטבחון באחד מגני הרשת" width="1200" height="960" fetchpriority="high"></figure>
+      <figure class="hp2"><img src="img/table.jpg" alt="שולחן יצירה עגול עם כיסאות קטנים" width="667" height="1400" loading="lazy"></figure>
+      <p class="hp-q">כׇּל כְּבוּדָּה בַת מֶלֶךְ פְּנִימָה</p>
+    </div>
+  </div></section>
+
+  <div class="mq" aria-hidden="true"><div class="mq-in" id="mq"><span>הרשמה מהטלפון או מהמחשב</span><i></i><span>הטופס נשמר בדרך</span><i></i><span>מייל בכל שלב</span><i></i><span>שיבוץ לפי עיר ושכונה</span><i></i><span>מכתב קבלה עם שם הגננת</span><i></i><span>הרשמה מהטלפון או מהמחשב</span><i></i><span>הטופס נשמר בדרך</span><i></i><span>מייל בכל שלב</span><i></i><span>שיבוץ לפי עיר ושכונה</span><i></i><span>מכתב קבלה עם שם הגננת</span><i></i></div></div>
+
+  <div hidden><ul id="stGan"></ul><p id="soonNote"></p></div>
+
+  <section class="panel p-ink" id="about"><div class="shade"></div><div class="wrap pad">
+    <div class="sh rv"><p class="kicker">על הרשת</p><h2 class="h2">רשת גני מלכות.<br><span class="hl">מהמעון ועד כיתה א׳.</span></h2><p class="lead">רשת גני ילדות ומעונות יום לבנות, בחינוך תורני. בכל גן גננת שמכירה כל בת, סדר יום מובנה עם תפילה, ברכות ופרשת השבוע, וקשר שוטף עם ההורים.</p></div>
+    <ul class="agecards bigcards">
+      <li><span class="ag">גני ילדות</span><em>3–6</em><b>גני הרשת</b><span>בנות בגילאי 3 עד 6. ההרשמה לגנים נעשית כאן.</span></li>
+      <li><span class="ag">מעונות יום</span><em>0–3</em><b>מעונות מלכות</b><span>מגיל 3 חודשים. ההרשמה באתר <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a>.</span></li>
+      <li><span class="ag">היעד</span><em>א׳</em><b>מוכנות לכיתה א׳</b><span>הבנות יוצאות מהגן שמחות, בטוחות בעצמן ומוכנות לבית הספר.</span></li>
+    </ul>
+  </div></section>
+
+  <section class="panel p-berry" id="process"><div class="shade"></div><div class="wrap pad">
+    <div class="sh center rv"><p class="kicker">הרשמה</p><h2 class="h2">נרשמים באתר.<br><span class="hl">התשובה מגיעה למייל.</span></h2><p class="lead">ארבעה שלבים, ואתם תמיד יודעים איפה הבקשה עומדת.</p></div>
     <div class="stage" aria-hidden="true"><div class="lap-wrap">
       <div class="lap" id="app">
         <div class="lap-scr"><div class="lap-in">
@@ -847,26 +881,7 @@ footer h4{font-family:var(--disp);color:#fff}
         </div></div>
         <div class="lap-base"></div>
       </div></div>
-      <div class="fl fl-mail a-in" id="flMail"><span class="fl-ic"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small>מייל מהמשרד · השלמת פרטים</small><b>צילום ת.ז. ונספח ד׳ למילוי</b></span></div>
-      <div class="fl fl-chip a-in"><span class="tag t-ok">שובצה</span><span>ביתר עילית › גבעה ב׳</span></div>
     </div>
-  </div></section>
-
-  <div class="mq" aria-hidden="true"><div class="mq-in" id="mq"><span>הרשמה מהטלפון או מהמחשב</span><i></i><span>הטופס נשמר בדרך</span><i></i><span>מייל בכל שלב</span><i></i><span>שיבוץ לפי עיר ושכונה</span><i></i><span>מכתב קבלה עם שם הגננת</span><i></i><span>הרשמה מהטלפון או מהמחשב</span><i></i><span>הטופס נשמר בדרך</span><i></i><span>מייל בכל שלב</span><i></i><span>שיבוץ לפי עיר ושכונה</span><i></i><span>מכתב קבלה עם שם הגננת</span><i></i></div></div>
-
-  <div hidden><ul id="stGan"></ul><p id="soonNote"></p></div>
-
-  <section class="panel p-ink" id="about"><div class="shade"></div><div class="wrap pad">
-    <div class="sh rv"><p class="kicker">על הרשת</p><h2 class="h2">רשת גני מלכות.<br><span class="hl">מהמעון ועד כיתה א׳.</span></h2><p class="lead">רשת גני ילדות ומעונות יום לבנות, בחינוך תורני. בכל גן גננת שמכירה כל בת, סדר יום מובנה עם תפילה, ברכות ופרשת השבוע, וקשר שוטף עם ההורים.</p></div>
-    <ul class="agecards bigcards">
-      <li><span class="ag">גני ילדות</span><em>3–6</em><b>גני הרשת</b><span>בנות בגילאי 3 עד 6. ההרשמה לגנים נעשית כאן.</span></li>
-      <li><span class="ag">מעונות יום</span><em>0–3</em><b>מעונות מלכות</b><span>מגיל 3 חודשים. ההרשמה באתר <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a>.</span></li>
-      <li><span class="ag">היעד</span><em>א׳</em><b>מוכנות לכיתה א׳</b><span>הבנות יוצאות מהגן שמחות, בטוחות בעצמן ומוכנות לבית הספר.</span></li>
-    </ul>
-  </div></section>
-
-  <section class="panel p-berry" id="process"><div class="shade"></div><div class="wrap pad">
-    <div class="sh center rv"><p class="kicker">הרשמה</p><h2 class="h2">נרשמים באתר.<br><span class="hl">התשובה מגיעה למייל.</span></h2><p class="lead">ארבעה שלבים, ואתם תמיד יודעים איפה הבקשה עומדת.</p></div>
     <ol class="pcards" id="pcards">
       <li class="pc"><span class="pn">1</span><h3>ממלאים בקשה</h3><p>פרטי הילדה, שמות ההורים וטלפון. מהטלפון או מהמחשב, בלי מסמכים.</p><div class="mini"><span><small>שם הילדה</small><b>שירה לוי</b></span><span><small>שם האב / האם</small><b>יוסף · רחל</b></span></div></li>
       <li class="pc"><span class="pn">2</span><h3>משלימים מסמכים</h3><p>המשרד שולח במייל בקשה להעלאת צילום ת.ז. עם ספח, ונספח ד׳ למילוי.</p><div class="mini"><span><small>ת.ז. וספח</small><b class="ok">הועלה</b></span><span><small>נספח ד׳</small><b class="ok">מולא</b></span></div></li>
@@ -1351,7 +1366,7 @@ rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).f
   /* phone demo: the form fills itself in, then the request is sent */
   var fields=$$('.ph-f'),bar=$('#phBar'),stepEl=$('#phStep'),btn=$('#phBtn'),toast=$('#phToast'),mail=$('#flMail'),T=[];
   function at(ms,fn){T.push(setTimeout(fn,ms))}
-  function phReset(){T.forEach(clearTimeout);T=[];fields.forEach(function(f){f.classList.remove('on');f.querySelector('b').textContent=''});toast.classList.remove('on');mail.classList.remove('pop');bar.style.width='12%';stepEl.textContent='שלב 1 מתוך 2'}
+  function phReset(){T.forEach(clearTimeout);T=[];fields.forEach(function(f){f.classList.remove('on');f.querySelector('b').textContent=''});toast.classList.remove('on');(mail&&mail.classList.remove('pop'));bar.style.width='12%';stepEl.textContent='שלב 1 מתוך 2'}
   function phPlay(){
     phReset();var t=500;
     fields.forEach(function(f){var b=f.querySelector('b'),txt=b.dataset.t;
@@ -1360,7 +1375,7 @@ rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).f
       t+=260+txt.length*55;bar.dataset.n=(+bar.dataset.n||0);at(t,function(){var k=fields.indexOf(f)+1;bar.style.width=(12+k/fields.length*88)+'%'});t+=160});
     at(t,function(){fields.forEach(function(x){x.classList.remove('on')});stepEl.textContent='שלב 2 מתוך 2'});
     at(t+500,function(){btn.classList.add('press')});at(t+700,function(){btn.classList.remove('press');toast.classList.add('on')});
-    at(t+1500,function(){mail.classList.add('pop')});at(t+5200,phPlay);
+    at(t+1500,function(){(mail&&mail.classList.add('pop'))});at(t+5200,phPlay);
   }
   function phStop(){T.forEach(clearTimeout)}
 
@@ -1396,8 +1411,10 @@ rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).f
   var tl=gsap.timeline({defaults:{ease:'expo.out'}});
   tl.from('.h1 .ln>span',{yPercent:110,duration:1.2,stagger:.12})
     .from('.h-in',{y:24,opacity:0,duration:.9,stagger:.08},'-=.9')
-    .from('#app',{rotationX:26,y:90,opacity:0,duration:1.6},.15)
-    .from('.a-in',{y:18,opacity:0,duration:.8,stagger:.1},.9);
+    .from('.hp1',{y:60,opacity:0,rotation:-2,duration:1.5},.15)
+    .from('.hp2',{y:80,opacity:0,rotation:4,duration:1.5},.35)
+    .from('.hp-q',{y:16,opacity:0,duration:.9},.9);
+  gsap.from('#app',{rotationX:24,y:70,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.stage',start:'top 85%',toggleActions:'play none none reverse'}});
   if(sq){var L=sq.getTotalLength();gsap.set(sq,{strokeDasharray:L,strokeDashoffset:L});tl.to(sq,{strokeDashoffset:0,duration:1,ease:'power2.inOut'},.7)}
   var stage=$('.stage');
   if(stage&&matchMedia('(hover:hover)').matches){
