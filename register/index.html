@@ -692,7 +692,7 @@ p,li{text-wrap:pretty}
 .pcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:none}
 .pc{background:#fff;border-radius:var(--rad);border:1.5px solid transparent;padding:26px 24px 24px;display:flex;flex-direction:column;gap:10px;transition:border-color .4s,box-shadow .4s,transform .4s}
 .pc.act{border-color:var(--berry);box-shadow:0 26px 50px -26px rgba(201,42,98,.5);transform:translateY(-6px)}
-.pn{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--berryB);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:18px}
+.pcn{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--berryB);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:18px}
 .pc h3{margin:6px 0 0;font-size:21px;font-weight:700}
 .pc p{margin:0;color:var(--mute);font-size:16px}
 .mini{margin-top:auto;padding-top:10px;display:grid;gap:8px}
@@ -810,6 +810,24 @@ footer h4{font-family:var(--disp);color:#fff}
 #process .stage{margin:0 auto 70px;max-width:760px}
 @media (max-width:980px){.hero-ph{height:440px}.hp1{inset:0 0 50px 60px}}
 @media (max-width:600px){.hero-ph{height:340px}.hp1{inset:0 0 40px 40px}.hp2{width:46%;height:50%;border-width:6px}.hp-q{bottom:56px;right:12px;font-size:14px}#process .stage{margin-bottom:44px}}
+
+/* "מקום לגדול בו" – a highlighter stroke, drawn once on load */
+.h1 .mark{--mw:100%;color:var(--ink);padding:0 .06em;background:linear-gradient(100deg,#FFC2D6,#FBD5E2 60%,#FFE3EC) no-repeat 100% 86%/var(--mw) .44em;border-radius:.12em}
+.h1 .mark b{color:var(--berry);font-weight:inherit}
+/* guides */
+#guideView .g-count{margin:0 0 6px;font-weight:700;font-size:15px;color:var(--berry)}
+#guideView .art{background:#fff;border:0;border-radius:var(--rad);box-shadow:0 30px 70px -40px rgba(10,19,34,.35)}
+#guideView .g-side{background:#fff;border:1px solid var(--lineL);border-radius:22px;box-shadow:none}
+#guideView .g-side a[aria-current="page"]{background:var(--berryL);color:var(--berryD);font-weight:700}
+.gnav{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-top:26px}
+.gnav a{display:flex;flex-direction:column;gap:4px;padding:18px 22px;border-radius:20px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;position:relative}
+.gnav small{font-size:13.5px;font-weight:700}.gnav b{font-family:var(--disp);font-size:20px;line-height:1.25}
+.gprev{background:var(--paper);color:var(--ink)}.gprev small{color:var(--mute)}.gprev:hover{background:#ECEAE3}
+.gnext{background:var(--ink);color:#fff;padding-left:64px}.gnext small{color:var(--berryB)}
+.gnext i{position:absolute;left:20px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--berry);display:grid;place-items:center;font-style:normal;font-weight:700;transition:transform .25s}
+.gnext:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(10,19,34,.6)}.gnext:hover i{transform:translateX(-4px)}
+@media (max-width:640px){.gnav{grid-template-columns:1fr}.gnav .gnext{order:-1}}
+#guideView .tldr p b,#guideView .tldr p strong{display:inline}
 #guideView,#solo{padding-top:84px}
 </style>
 </head>
@@ -832,7 +850,7 @@ footer h4{font-family:var(--disp);color:#fff}
   <section class="panel first p-paper" id="hero"><div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow h-in" id="pill"><i></i><span id="pillTxt">ההרשמה פתוחה</span></p>
-      <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="hl">מקום לגדול בו.<svg class="squig" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path id="squig" d="M3 12 C 60 4, 110 16, 160 9 S 250 4, 297 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></span></h1>
+      <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="mark">מקום לגדול בו<b>.</b></span></span></h1>
       <p class="lead h-in" id="intro">רשת גני ילדות לבנות בחינוך תורני. גננת שמכירה כל בת, סדר יום עם תפילה וברכות, וקשר קבוע עם הבית – עד שהיא עולה לכיתה א׳.</p>
       <div class="hero-cta h-in"><a class="btn btn-main" href="#about">להכיר את הרשת</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
       <p class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p>
@@ -873,7 +891,7 @@ footer h4{font-family:var(--disp);color:#fff}
               <div class="ph-f"><small>שם האב</small><b data-t="יוסף לוי"></b></div>
               <div class="ph-f"><small>שם האם</small><b data-t="רחל לוי"></b></div>
               <div class="ph-f"><small>טלפון נייד</small><b data-t="052-0000000"></b></div>
-              <div class="ph-f"><small>עיר ושכונה</small><b data-t="ביתר עילית, גבעה ב׳"></b></div>
+              <div class="ph-f"><small>עיר ושכונה</small><b data-t="בית שמש, רמה ד׳"></b></div>
             </div>
             <div class="lf-foot"><p class="ph-saved"><i></i>נשמר אוטומטית</p><span class="ph-btn" id="phBtn">שליחת הבקשה</span></div>
           </div>
@@ -883,10 +901,10 @@ footer h4{font-family:var(--disp);color:#fff}
       </div></div>
     </div>
     <ol class="pcards" id="pcards">
-      <li class="pc"><span class="pn">1</span><h3>ממלאים בקשה</h3><p>פרטי הילדה, שמות ההורים וטלפון. מהטלפון או מהמחשב, בלי מסמכים.</p><div class="mini"><span><small>שם הילדה</small><b>שירה לוי</b></span><span><small>שם האב / האם</small><b>יוסף · רחל</b></span></div></li>
-      <li class="pc"><span class="pn">2</span><h3>משלימים מסמכים</h3><p>המשרד שולח במייל בקשה להעלאת צילום ת.ז. עם ספח, ונספח ד׳ למילוי.</p><div class="mini"><span><small>ת.ז. וספח</small><b class="ok">הועלה</b></span><span><small>נספח ד׳</small><b class="ok">מולא</b></span></div></li>
-      <li class="pc"><span class="pn">3</span><h3>שיבוץ</h3><p>המשרד משבץ לגן לפי עיר ושכונה.</p><div class="mini"><span class="route">ביתר עילית › גבעה ב׳</span></div></li>
-      <li class="pc"><span class="pn">4</span><h3>מכתב קבלה</h3><p>אישור במייל, עם שם הגן והגננת.</p><div class="mini"><span><small>מייל חדש</small><b>התקבלת לגן גבעה ב׳</b></span></div></li>
+      <li class="pc"><span class="pcn">1</span><h3>ממלאים בקשה</h3><p>פרטי הילדה, שמות ההורים וטלפון. מהטלפון או מהמחשב, בלי מסמכים.</p><div class="mini"><span><small>שם הילדה</small><b>שירה לוי</b></span><span><small>שם האב / האם</small><b>יוסף · רחל</b></span></div></li>
+      <li class="pc"><span class="pcn">2</span><h3>משלימים מסמכים</h3><p>המשרד שולח במייל בקשה להעלאת צילום ת.ז. עם ספח, ונספח ד׳ למילוי.</p><div class="mini"><span><small>ת.ז. וספח</small><b class="ok">הועלה</b></span><span><small>נספח ד׳</small><b class="ok">מולא</b></span></div></li>
+      <li class="pc"><span class="pcn">3</span><h3>שיבוץ</h3><p>המשרד משבץ לגן לפי עיר ושכונה.</p><div class="mini"><span class="route">בית שמש › רמה ד׳</span></div></li>
+      <li class="pc"><span class="pcn">4</span><h3>מכתב קבלה</h3><p>אישור במייל, עם שם הגן והגננת.</p><div class="mini"><span><small>מייל חדש</small><b>התקבלת לגן ברמה ד׳</b></span></div></li>
     </ol>
   </div></section>
 
@@ -944,7 +962,7 @@ footer h4{font-family:var(--disp);color:#fff}
 <footer><div class="wrap">
   <div class="fg">
     <div><h4>גני מלכות</h4><p>רשת גני ילדות לבנות.<br>מעונות היום של הרשת: <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p></div>
-    <div><h4>ניווט מהיר</h4><ul><li><a href="#register">טופס הרשמה</a></li><li><a href="#info">מרכז מידע להורים</a></li><li><a href="#guide/ages">גילאים ושכבות</a></li></ul></div>
+    <div><h4>ניווט מהיר</h4><ul><li><a href="#register">טופס הרשמה</a></li><li><a href="#info">מרכז מידע להורים</a></li><li><a href="#guide/docs">אילו מסמכים צריך</a></li></ul></div>
     <div><h4>יצירת קשר</h4><ul id="fContact"><li>דרך המשרד</li></ul></div>
   </div>
   <div class="fb"><span>© <span id="yr"></span> גני מלכות · כל הזכויות שמורות</span><span>המידע במרכז המידע כללי בלבד ואינו מחליף את הפרסומים הרשמיים.</span></div>
@@ -1117,18 +1135,20 @@ function showGuide(id){const g=G.find(x=>x.id===id)||G[0],i=G.indexOf(g),prev=G[
   $("#landing").hidden=true;$("#solo").hidden=true;$("#guideView").hidden=false;$("#navInfo").setAttribute("aria-current","page");mcta.classList.remove("show");
   document.title=`${g.t} – מידע להורים | גני מלכות`;
   $("#guideBox").innerHTML=`<nav class="crumbs" aria-label="מיקום"><a href="#" data-home>דף הבית</a><span aria-hidden="true">›</span><a href="#info">מידע להורים</a><span aria-hidden="true">›</span><span aria-current="page">${g.t}</span></nav>
-   <div class="g-grid"><nav class="g-side glass" aria-label="מדריכים"><h4>מדריכים</h4>${G.map(x=>`<a href="#guide/${x.id}" style="${gStyle(x)}"${x.id===g.id?' aria-current="page"':""}><i>${gIcon(x)}</i>${x.t}</a>`).join("")}</nav>
-    <article class="art glass"><h1>${g.t}</h1><div class="meta"><span><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>${g.steps().length} שלבים</span><span>שנת הלימודים ${esc(yl())}</span></div>
+   <div class="g-grid"><nav class="g-side" aria-label="מדריכים"><h4>מדריכים</h4>${G.map(x=>`<a href="#guide/${x.id}" style="${gStyle(x)}"${x.id===g.id?' aria-current="page"':""}><i>${gIcon(x)}</i>${x.t}</a>`).join("")}</nav>
+    <article class="art"><p class="g-count">מדריך ${i+1} מתוך ${G.length}</p><h1>${g.t}</h1><div class="meta"><span><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>${g.steps().length} שלבים</span><span>שנת הלימודים ${esc(yl())}</span></div>
      <div class="tldr"><b>בקצרה</b><p>${g.sum()}</p></div>${g.table?g.table():""}
      <ol class="tl">${g.steps().map(([h,p,tip])=>`<li><div><h3>${h}</h3><p>${p}</p>${tip?`<div class="tip">${tip}</div>`:""}</div></li>`).join("")}</ol>${g.extra?g.extra():""}
      ${g.src().length?`<div class="srcs"><h4>מקורות רשמיים</h4><ul>${g.src().map(([u,t])=>`<li>${X(u,t)}</li>`).join("")}</ul><p class="note">המידע כאן הוא הסבר כללי ומתעדכן לפי הפרסומים הרשמיים. במקרה של סתירה, הקובע הוא האתר הרשמי.</p></div>`:""}
-     <div class="g-cta"><div><b>מוכנים להירשם?</b><p>ארבעה שלבים קצרים, ואנחנו ממשיכים מכאן.</p></div><a class="btn" href="#register">להתחלת ההרשמה <span class="arr">←</span></a></div>
-     <div class="pn">${prev?`<a class="glass" href="#guide/${prev.id}"><small>→ המדריך הקודם</small><b>${prev.t}</b></a>`:"<span></span>"}${next?`<a class="glass next" href="#guide/${next.id}"><small>המדריך הבא ←</small><b>${next.t}</b></a>`:""}</div></article></div>`;
-  scrollTo(0,0)}
+     <div class="g-cta"><div><b>מוכנים להירשם?</b><p>ארבעה שלבים קצרים, ואנחנו ממשיכים מכאן.</p></div><a class="btn" href="#register">להתחלת ההרשמה</a></div>
+     <nav class="gnav" aria-label="מעבר בין מדריכים">${prev?`<a class="gprev" href="#guide/${prev.id}"><small>המדריך הקודם</small><b>${prev.t}</b></a>`:"<span></span>"}${next?`<a class="gnext" href="#guide/${next.id}"><small>המדריך הבא · ${i+2} מתוך ${G.length}</small><b>${next.t}</b><i aria-hidden="true">←</i></a>`:`<a class="gnext" href="#info"><small>סיימתם את כל המדריכים</small><b>חזרה למידע להורים</b><i aria-hidden="true">←</i></a>`}</nav></article></div>`;
+  toTop()}
+function toTop(){if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);requestAnimationFrame(()=>{if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0)})}
+function goTo(el,instant){const box=el.closest(".pin-spacer")||el;let y=0,n=box;while(n){y+=n.offsetTop;n=n.offsetParent}y=Math.max(0,y-(el.classList.contains("panel")?0:80));const L=window.__lenis;if(L){L.resize&&L.resize();if(instant){scrollTo(0,y);L.scrollTo(y,{immediate:true,force:true})}else L.scrollTo(y,{duration:1.2,force:true})}else scrollTo({top:y,behavior:instant?"auto":"smooth"})}
 function showLanding(anchor){const was=$("#landing").hidden;$("#guideView").hidden=true;$("#solo").hidden=true;$("#landing").hidden=false;$("#navInfo").removeAttribute("aria-current");document.title="גני מלכות | גני ילדים ומעונות יום לבנות – הרשמה מקוונת";
-  if(anchor){const el=document.getElementById(anchor);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:was||RM?"auto":"smooth"}))}else if(was)scrollTo(0,0)}
+  if(anchor){const el=document.getElementById(anchor);if(el)setTimeout(()=>goTo(el,was||RM),was?260:0)}else if(was)toTop()}
 function route(){if(Q.s||Q.f)return;const h=decodeURIComponent(location.hash||"");if(h.startsWith("#guide/"))return showGuide(h.slice(7));showLanding(h.slice(1))}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-home]");if(a){e.preventDefault();history.pushState(null,"",location.pathname+location.search);showLanding("");scrollTo({top:0,behavior:RM?"auto":"smooth"})}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-home]");if(a){e.preventDefault();history.pushState(null,"",location.pathname+location.search);const w=$("#landing").hidden;showLanding("");if(window.__lenis)window.__lenis.scrollTo(0,{immediate:w||RM,duration:1.2,force:true});else scrollTo({top:0,behavior:RM?"auto":"smooth"})}});
 $("#icQ").addEventListener("input",e=>{const q=e.target.value.trim(),box=$("#hits");if(!q){box.hidden=true;$("#hub").hidden=false;return}
   const mk=s=>esc(s).split(esc(q)).join(`<mark>${esc(q)}</mark>`),hits=[];
   G.forEach(g=>{const txt=g.t+" "+gText(g),i=txt.indexOf(q);if(i>=0){const s=Math.max(0,i-50);hits.push(`<a class="hit glass" href="#guide/${g.id}"><b>${g.t}</b><span>${mk((s?"…":"")+txt.slice(s,i+q.length+80)+"…")}</span></a>`)}});
@@ -1402,7 +1422,7 @@ rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).f
 
   /* smooth scroll – only page anchors; routes like #guide/… stay with the site router */
   var lenis=window.Lenis?new Lenis({lerp:.09,wheelMultiplier:1}):null;
-  if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
+  if(lenis){window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
 
   gsap.to('#nprog',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#landing',start:'top top',end:'bottom bottom',scrub:.3}});
 
@@ -1415,7 +1435,7 @@ rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).f
     .from('.hp2',{y:80,opacity:0,rotation:4,duration:1.5},.35)
     .from('.hp-q',{y:16,opacity:0,duration:.9},.9);
   gsap.from('#app',{rotationX:24,y:70,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.stage',start:'top 85%',toggleActions:'play none none reverse'}});
-  if(sq){var L=sq.getTotalLength();gsap.set(sq,{strokeDasharray:L,strokeDashoffset:L});tl.to(sq,{strokeDashoffset:0,duration:1,ease:'power2.inOut'},.7)}
+  var mk=$('.h1 .mark');if(mk){gsap.set(mk,{'--mw':'0%'});tl.to(mk,{'--mw':'100%',duration:1.1,ease:'power3.inOut'},.75)}
   var stage=$('.stage');
   if(stage&&matchMedia('(hover:hover)').matches){
     stage.addEventListener('mousemove',function(e){var r=stage.getBoundingClientRect();gsap.to('#app',{rotationY:(e.clientX-r.left-r.width/2)/r.width*-10,rotationX:(e.clientY-r.top-r.height/2)/r.height*7,duration:.8,ease:'power2.out'})});
