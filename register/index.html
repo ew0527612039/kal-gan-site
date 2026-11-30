@@ -1344,7 +1344,7 @@ applyInfo();paint();watch();route();
 addEventListener("hashchange",route);
 addEventListener("pagehide",()=>{if(!F.busy&&formLive()&&$("#regForm .nav2")){collect();save()}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&!F.busy&&formLive()){collect();save()}});
-rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).filter(t=>t!=="מעון יום");if(!INFO.types.length)INFO.types=["גן"];INFO.soon=(INFO.soon||[]).filter(t=>t!=="מעון יום");INFO.areas=INFO.areas||[];INFO.cities=INFO.cities&&Object.keys(INFO.cities).length?INFO.cities:{"בית שמש":[],"מודיעין עילית":[],"אחיסמך":[]};INFO.form=INFO.form||{};INFO.texts=INFO.texts||{};
+rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).filter(t=>t!=="מעון יום");if(!INFO.types.length)INFO.types=["גן"];INFO.soon=(INFO.soon||[]).filter(t=>t!=="מעון יום");INFO.areas=INFO.areas||[];INFO.cities=INFO.cities&&Object.keys(INFO.cities).length?INFO.cities:(INFO.areas.length?Object.fromEntries(INFO.areas.map(x=>[x,[]])):{"בית שמש":[],"מודיעין עילית":[],"אחיסמך":[]});INFO.form=INFO.form||{};INFO.texts=INFO.texts||{};
   if(i.intro)$("#intro").textContent=i.intro;
 
   const ct=[i.phone&&`<a href="tel:${esc(i.phone)}"><small>טלפון</small><span dir="ltr">${esc(i.phone)}</span></a>`,i.email&&`<a href="mailto:${esc(i.email)}"><small>מייל</small><span dir="ltr">${esc(i.email)}</span></a>`].filter(Boolean);
