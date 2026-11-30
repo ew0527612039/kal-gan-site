@@ -3526,7 +3526,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t.dataset.rgf){RG[t.d
 
 const faqRow=f=>`<div class="faqrow card flat"><input data-fq value="${esc(f.q)}" placeholder="שאלה"><textarea data-fa rows="2" placeholder="תשובה">${esc(f.a)}</textarea><button class="btn sm ghost" data-rgfaq="del" type="button">הסרה</button></div>`;
 const REG_CITIES_DEF={"בית שמש":[],"מודיעין עילית":[],"אחיסמך":[]};
-const regCities=c=>Object.entries(c.cities&&Object.keys(c.cities).length?c.cities:((c.areas||[]).length?Object.fromEntries(c.areas.map(a=>[a,[]])):REG_CITIES_DEF));
+const regCities=c=>Object.entries(c.cities&&Object.keys(c.cities).length?c.cities:REG_CITIES_DEF);
 const cityRow=(n="",a=[])=>`<div class="cityrow"><input data-cn value="${esc(n)}" placeholder="שם העיר" aria-label="שם העיר"><input data-ca value="${esc((a||[]).join(", "))}" placeholder="שכונות, מופרדות בפסיק (לא חובה)" aria-label="שכונות"><button class="btn sm ghost" data-rscity="del" type="button" aria-label="הסרת העיר">הסרה</button></div>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rscity]");if(!b)return;if(b.dataset.rscity==="add"){$("#rsCities").insertAdjacentHTML("beforeend",cityRow());$("#rsCities .cityrow:last-child [data-cn]").focus()}else b.closest(".cityrow").remove()});
 PAGES.regset=()=>{const c=regCfg(),yr=c.year_start||(new Date().getMonth()>=8?new Date().getFullYear()+1:new Date().getFullYear()+1);
