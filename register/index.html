@@ -831,6 +831,76 @@ footer h4{font-family:var(--disp);color:#fff}
 
 .pgrp{border:0;margin:0 0 18px;padding:0}
 .pgrp legend{font-family:var(--disp);font-weight:700;font-size:18px;color:var(--ink);margin-bottom:10px;padding:0}
+
+/* ===== the registration form: an organized, official form ===== */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#register .reg-card{padding:0;overflow:hidden;border-radius:24px;border:1px solid rgba(10,19,34,.08)}
+.fhead{display:flex;align-items:center;gap:14px;padding:20px 28px;background:var(--ink);color:#fff}
+.fh-logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--berryB);flex:none}.fh-logo svg{width:24px;height:18px}
+.fhead small{display:block;font-size:13px;color:var(--muteD)}.fhead b{font-family:var(--disp);font-size:21px;font-weight:700}
+.fh-year{margin-inline-start:auto;font-size:14px;color:var(--muteD);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;white-space:nowrap}.fh-year b{color:#fff;font-size:15px}
+/* stepper */
+#register .prog{padding:22px 28px 0;margin:0;background:none;border:0}
+#register .prog ol{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:none;list-style:none;margin:0;padding:0}
+#register .prog li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0;background:none;border:0}
+#register .prog li::before{content:"";position:absolute;top:17px;left:50%;right:auto;width:100%;height:2px;background:#E3E5EA;z-index:0}
+#register .prog li:first-child::before{display:none}
+#register .prog li.done::before,#register .prog li.cur::before{background:var(--berry)}
+#register .prog li b::after{display:none!important}
+#register .prog li b{overflow:visible;position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #D5D9E0;color:var(--mute);font-family:var(--disp);font-weight:700;font-size:15px;transition:all .3s}
+#register .prog li.cur b{background:var(--berry);border-color:var(--berry);color:#fff;box-shadow:0 0 0 5px var(--berryL)}
+#register .prog li.done b{background:var(--ink);border-color:var(--ink);color:#fff}
+#register .prog li span{font-size:13.5px;font-weight:600;color:var(--mute);line-height:1.3}
+#register .prog li.cur span{color:var(--ink);font-weight:700}
+#register .prog li button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+#register .prog li button:focus-visible b{outline:3px solid var(--berry);outline-offset:2px}
+#register .progm{display:none}
+/* pane */
+#regForm{padding:26px 28px 28px}
+#regForm .ptitle{display:block;margin:0}
+#regForm .ptitle small{display:block;font-size:13px;font-weight:700;color:var(--berry);margin-bottom:2px}
+#regForm .ptitle h3{font-family:var(--disp);font-size:26px;font-weight:800;margin:0}
+#regForm .phint{margin:4px 0 22px;color:var(--mute);font-size:16px}
+/* lettered boxes, like a paper form */
+.fbox{border:1px solid #E1E4EA;border-radius:16px;padding:22px 20px 18px;margin:0 0 18px;background:#fff;position:relative;min-width:0}
+.fbox>legend{display:flex;align-items:center;gap:10px;padding:0 10px;margin-inline-start:-4px;font-family:var(--disp);font-weight:700;font-size:17px;color:var(--ink)}
+.fbox>legend i,.rsec header b i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--berryL);color:var(--berryD);display:inline-grid;place-items:center;font-size:14px;font-weight:800}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 16px}
+.g1{margin-top:16px}
+#regForm .g2{margin-top:0!important;gap:16px}
+/* fields */
+#regForm .fld{gap:6px;margin:0}
+#regForm .fld .l{font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:baseline;justify-content:flex-start;gap:4px}
+#regForm .fld:has([aria-required="true"]) > .l::after,#regForm .fld[data-f="birth_date"] > .l::after{content:"*";color:var(--berry);font-weight:800}
+#regForm .fld .l em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--mute)}
+#regForm input:not([type=radio]):not([type=checkbox]),#regForm select,#regForm textarea{height:48px;border:1.5px solid #D9DDE4;border-radius:10px;background:#fff;font-size:16.5px;padding:0 14px;box-shadow:none;transition:border-color .2s,box-shadow .2s;width:100%}
+#regForm textarea{height:auto;min-height:90px;padding:12px 14px}
+#regForm input:not([type=radio]):not([type=checkbox]):hover,#regForm select:hover{border-color:#B9BFCA}
+#regForm input:focus,#regForm select:focus,#regForm textarea:focus{border-color:var(--berry)!important;box-shadow:0 0 0 4px rgba(201,42,98,.12)!important;outline:0}
+#regForm .fld.bad input,#regForm .fld.bad select{border-color:#D14343}
+#regForm .help{font-size:13px;color:var(--mute)}
+#regForm .msg{font-size:13.5px}
+/* type cards */
+#regForm .cards{gap:12px}
+#regForm .opt{border:1.5px solid #D9DDE4;border-radius:12px;box-shadow:none;background:#fff;padding:16px 18px}
+#regForm input:checked+.opt{border-color:var(--berry);background:#FFF7FA;box-shadow:0 0 0 4px rgba(201,42,98,.10)}
+#regForm .maon-link{margin-top:12px;border-radius:12px}
+/* review as a table */
+#regForm .review{display:grid;gap:14px}
+#regForm .rsec{border:1px solid #E1E4EA;border-radius:16px;padding:0;overflow:hidden;background:#fff}
+#regForm .rsec header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#F7F7F9;border-bottom:1px solid #E1E4EA}
+#regForm .rsec header b{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:16.5px}
+#regForm .rsec dl{display:grid;grid-template-columns:minmax(120px,190px) 1fr;margin:0}
+#regForm .rsec dt,#regForm .rsec dd{margin:0;padding:11px 18px;border-bottom:1px solid #EEF0F3;font-size:15.5px}
+#regForm .rsec dt{color:var(--mute);background:#FCFCFD;border-inline-end:1px solid #EEF0F3}
+#regForm .rsec dd{font-weight:600;color:var(--ink)}
+#regForm .rsec dl>:nth-last-child(-n+2){border-bottom:0}
+#regForm .consent{border:1.5px solid #D9DDE4;border-radius:12px;background:#fff;margin-top:16px}
+/* footer of the form */
+#regForm .nav2{margin-top:22px;padding-top:20px;border-top:1px solid #E7E9EE}
+#regForm .nav2 .btn{min-height:50px}
+@media (max-width:760px){.g3{grid-template-columns:1fr}.fhead{padding:16px 18px}.fhead b{font-size:18px}.fh-year{display:none}#register .prog{padding:18px 12px 0}#register .prog li span{font-size:11.5px}#regForm{padding:20px 16px 22px}.fbox{padding:18px 14px 14px}#regForm .rsec dl{grid-template-columns:1fr}#regForm .rsec dt{border-inline-end:0;border-bottom:0;padding-bottom:0;background:none;font-size:13.5px}#regForm .rsec dd{padding-top:2px}}
+@media (min-width:761px) and (max-width:1100px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #guideView,#solo{padding-top:84px}
 </style>
 </head>
@@ -938,6 +1008,7 @@ footer h4{font-family:var(--disp);color:#fff}
     <div class="sh center rv"><p class="kicker">טופס הרשמה</p><h2 class="h2" id="regTitle">נרשמים לשנת הלימודים</h2><p class="lead" id="regSub">כחמש דקות. הטופס נשמר במכשיר, אפשר להמשיך אחר כך.</p></div>
     <div class="reg-shell">
       <div class="reg-card">
+        <header class="fhead"><span class="fh-logo" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/><rect x="4" y="19.5" width="24" height="2.5" rx="1.2" fill="currentColor"/></svg></span><div><small>רשת גני מלכות</small><b>טופס בקשה להרשמה לגן</b></div><span class="fh-year">שנה״ל <b id="fYear"></b></span></header>
         <nav class="prog" aria-label="שלבי הטופס"><ol id="prog"></ol><p class="progm" id="progm" aria-hidden="true"></p></nav>
         <form class="pane" id="regForm" novalidate autocomplete="on"></form>
       </div>
@@ -1191,26 +1262,25 @@ function ageChip(){const el=$("#ageChip");if(!el)return;const d=F.data;buildDob(
   if(fr==="מעון יום"){el.className="agechip on warn";el.innerHTML=`לפי הגיל (${esc(a)}) הילדה מתאימה למעון יום. ההרשמה למעונות נעשית באתר מעון מלכות.<a class="btn btn-ink btn-sm" href="https://maonmalchut.com" target="_blank" rel="noopener">להרשמה למעון</a>`;return}
   if(fr!==d.type){el.className="agechip on warn";el.innerHTML=`לפי הגיל (${esc(a)}) הילדה מתאימה ל${esc(frameName(fr))}<button type="button" class="btn btn-ink btn-sm" data-swap="${esc(fr)}">להחליף ל${esc(frameName(fr))}</button>`;return}
   el.className="agechip on";el.innerHTML=`✓ ${esc(a)} · ${esc(frameName(fr))} · שנת הלימודים ${esc(yl())}`}
-function paintProg(){const pm=$("#progm");if(pm)pm.textContent=`שלב ${F.step+1} מתוך 4 · ${STEPS[F.step].t}`;$("#prog").innerHTML=STEPS.map((s,i)=>`<li class="${i<F.step?"done":i===F.step?"cur":""}">${i<F.step?`<button type="button" data-jump="${i}" aria-label="חזרה לשלב ${s.t}">`:""}<b></b><span>${i+1}. ${s.t}</span>${i<F.step?"</button>":""}</li>`).join("")}
+function paintProg(){const fy=$("#fYear");if(fy)fy.textContent=yl();const pm=$("#progm");if(pm)pm.textContent=`שלב ${F.step+1} מתוך 4 · ${STEPS[F.step].t}`;$("#prog").innerHTML=STEPS.map((s,i)=>`<li class="${i<F.step?"done":i===F.step?"cur":""}"${i===F.step?' aria-current="step"':""}>${i<F.step?`<button type="button" data-jump="${i}" aria-label="חזרה לשלב ${s.t}">`:""}<b>${i<F.step?"✓":i+1}</b><span>${s.t}</span>${i<F.step?"</button>":""}</li>`).join("")}
 function paint(){const s=F.step,d=F.data;paintProg();
   if(!INFO.open){$("#regForm").innerHTML=`<div class="pane-in"><div class="ptitle"><h3>${esc(TX("closed_title","ההרשמה סגורה כרגע"))}</h3></div><p class="phint">${esc(INFO.closed_msg||"נעדכן כאן כשההרשמה תיפתח.")}</p></div>`;return}
-  let h=`<div class="${F.dir>0?"pane-in":"pane-back"}"><div class="ptitle"><h3>${STEPS[s].t}</h3></div><p class="phint">${STEPS[s].h}</p>`;
+  let h=`<div class="${F.dir>0?"pane-in":"pane-back"}"><div class="ptitle"><small>שלב ${s+1} מתוך 4</small><h3>${STEPS[s].t}</h3></div><p class="phint">${STEPS[s].h}</p>`;
   if(F.restored&&s<3)h+=`<div class="restore">המשכנו מאיפה שעצרתם<button type="button" class="lnk" data-reset>להתחיל מחדש</button></div>`;
   if(F.err)h+=`<div class="alert" role="alert">${esc(F.err)}</div>`;
   if(s===0){const types=[...INFO.types,...INFO.soon.filter(x=>!INFO.types.includes(x))],sub={"גן":"בנות בגילאי 3–6","מעון יום":"מגיל 3 חודשים עד 3 שנים","צהרון":"ההרשמה תיפתח בקרוב"};
-    h+=`<div class="fld" data-f="type"><span class="l" id="l_type">${esc(LBL("type"))}</span><div class="cards" role="radiogroup" aria-labelledby="l_type">${types.map(t=>{const soon=!INFO.types.includes(t);return `<label><input type="radio" name="type" value="${esc(t)}"${d.type===t?" checked":""}${soon?" disabled":""}><span class="opt"><span class="chk"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><b>${esc(frameName(t))}</b><small>${esc(soon?"ההרשמה תיפתח בקרוב":sub[t]||"")}</small></span></label>`}).join("")}</div><a class="maon-link" href="https://maonmalchut.com" target="_blank" rel="noopener"><span><b>מחפשים מעון יום?</b><small>לגילאי 3 חודשים עד 3 – ההרשמה למעונות נעשית באתר מעון מלכות</small></span><span class="arr" aria-hidden="true">←</span></a><span class="msg" id="m_type" role="alert"></span></div>
-    <div id="placeBox">${placeFields()}</div>`}
-  if(s===1){h+=`<div class="g2">${fld("first_name",{ac:"off",ok:1})}${fld("last_name",{ac:"family-name",ok:1})}${fld("id_number",{mode:"numeric",max:9,dir:"ltr",ok:1,ac:"off"})}</div><div style="margin-top:16px">${dobSel()}</div>`}
+    h+=`<fieldset class="fbox"><legend><i>א</i>סוג המסגרת</legend><div class="fld" data-f="type"><span class="l vh" id="l_type">${esc(LBL("type"))}</span><div class="cards" role="radiogroup" aria-labelledby="l_type">${types.map(t=>{const soon=!INFO.types.includes(t);return `<label><input type="radio" name="type" value="${esc(t)}"${d.type===t?" checked":""}${soon?" disabled":""}><span class="opt"><span class="chk"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><b>${esc(frameName(t))}</b><small>${esc(soon?"ההרשמה תיפתח בקרוב":sub[t]||"")}</small></span></label>`}).join("")}</div><a class="maon-link" href="https://maonmalchut.com" target="_blank" rel="noopener"><span><b>מחפשים מעון יום?</b><small>לגילאי 3 חודשים עד 3 – ההרשמה למעונות נעשית באתר מעון מלכות</small></span><span class="arr" aria-hidden="true">←</span></a><span class="msg" id="m_type" role="alert"></span></div></fieldset>
+    <fieldset class="fbox"><legend><i>ב</i>מקום מגורים</legend><div id="placeBox">${placeFields()}</div></fieldset>`}
+  if(s===1){h+=`<fieldset class="fbox"><legend><i>א</i>פרטי הילדה</legend><div class="g3">${fld("first_name",{ac:"off",ok:1})}${fld("last_name",{ac:"family-name",ok:1})}${fld("id_number",{mode:"numeric",max:9,dir:"ltr",ok:1,ac:"off"})}</div></fieldset><fieldset class="fbox"><legend><i>ב</i>תאריך לידה</legend>${dobSel()}</fieldset>`}
   if(s===2){const ad=["street","house_number","notes"].filter(k=>!HID(k));
-    h+=`<fieldset class="pgrp"><legend>פרטי האב</legend><div class="g2">${fld("parent1_first_name",{ac:"off",ok:1})}${fld("parent1_last_name",{ac:"off",ok:1})}${fld("parent1_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
-      <fieldset class="pgrp"><legend>פרטי האם</legend><div class="g2">${fld("parent2_first_name",{ac:"off",ok:1})}${fld("parent2_last_name",{ac:"off",ok:1})}${fld("parent2_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
-      <div class="g2">${fld("email",{type:"email",dir:"ltr",ac:"email",ok:1,ph:"name@gmail.com"})}</div>
-      ${ad.length?`<details class="more"${ad.some(REQ)||d.street||d.notes?" open":""}><summary>כתובת והערות</summary><div class="g2">${fld("street",{ac:"address-line1"})}${fld("house_number",{mode:"numeric",max:6})}${fld("notes",{area:1,full:1})}</div></details>`:""}`}
+    h+=`<fieldset class="fbox"><legend><i>א</i>פרטי האב</legend><div class="g3">${fld("parent1_first_name",{ac:"off",ok:1})}${fld("parent1_last_name",{ac:"off",ok:1})}${fld("parent1_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
+      <fieldset class="fbox"><legend><i>ב</i>פרטי האם</legend><div class="g3">${fld("parent2_first_name",{ac:"off",ok:1})}${fld("parent2_last_name",{ac:"off",ok:1})}${fld("parent2_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
+      <fieldset class="fbox"><legend><i>ג</i>פרטי קשר וכתובת</legend><div class="g3">${fld("email",{type:"email",dir:"ltr",ac:"email",ok:1,ph:"name@gmail.com"})}${ad.includes("street")?fld("street",{ac:"address-line1"}):""}${ad.includes("house_number")?fld("house_number",{mode:"numeric",max:6}):""}</div>${ad.includes("notes")?`<div class="g1">${fld("notes",{area:1,full:1})}</div>`:""}</fieldset>`}
   if(s===3){const a=ageGroup(d.birth_date),miss=`<span style="color:var(--bad)">חסר – לחצו ״עריכה״ להשלמה</span>`,row=(k,v,req)=>v?`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`:req?`<dt>${esc(k)}</dt><dd>${miss}</dd>`:"",ed=i=>`<button type="button" class="lnk" data-jump="${i}">עריכה</button>`;
     h+=`<div class="review">
-      <section class="rsec"><header><b>מסגרת ומקום</b>${ed(0)}</header><dl>${row(LBL("type"),frameName(d.type))}${row(LBL("city"),d.city)}${row(LBL("area"),d.area)}</dl></section>
-      <section class="rsec"><header><b>הילדה</b>${ed(1)}</header><dl>${row("שם",[d.first_name,d.last_name].join(" "))}${row(LBL("id_number"),d.id_number,1)}${row(LBL("birth_date"),fmtDate(d.birth_date))}${row("שכבת גיל",a)}${row("שנת לימודים",yl())}</dl></section>
-      <section class="rsec"><header><b>ההורים</b>${ed(2)}</header><dl>${row("האב",[[d.parent1_first_name,d.parent1_last_name].join(" "),fmtPh(d.parent1_phone)].filter(Boolean).join(" · "))}${row("האם",[[d.parent2_first_name,d.parent2_last_name].join(" "),fmtPh(d.parent2_phone)].filter(Boolean).join(" · "))}${row("מייל",d.email)}${row("כתובת",[d.street,d.house_number].filter(Boolean).join(" "))}${row(LBL("notes"),d.notes)}</dl></section></div>
+      <section class="rsec"><header><b><i>א</i>מסגרת ומקום</b>${ed(0)}</header><dl>${row(LBL("type"),frameName(d.type))}${row(LBL("city"),d.city)}${row(LBL("area"),d.area)}</dl></section>
+      <section class="rsec"><header><b><i>ב</i>פרטי הילדה</b>${ed(1)}</header><dl>${row("שם",[d.first_name,d.last_name].join(" "))}${row(LBL("id_number"),d.id_number,1)}${row(LBL("birth_date"),fmtDate(d.birth_date))}${row("שכבת גיל",a)}${row("שנת לימודים",yl())}</dl></section>
+      <section class="rsec"><header><b><i>ג</i>ההורים ופרטי קשר</b>${ed(2)}</header><dl>${row("האב",[[d.parent1_first_name,d.parent1_last_name].join(" "),fmtPh(d.parent1_phone)].filter(Boolean).join(" · "))}${row("האם",[[d.parent2_first_name,d.parent2_last_name].join(" "),fmtPh(d.parent2_phone)].filter(Boolean).join(" · "))}${row("מייל",d.email)}${row("כתובת",[d.street,d.house_number].filter(Boolean).join(" "))}${row(LBL("notes"),d.notes)}</dl></section></div>
      <label class="consent" data-f="consent"><input type="checkbox" name="consent"${d.consent?" checked":""}><span>אני מאשר/ת שהפרטים נכונים, ושיישמרו במערכת הרשת לצורך הטיפול בהרשמה ובשיבוץ. הפרטים לא יועברו לגורם חיצוני.</span></label><span class="msg" id="m_consent" role="alert" style="color:var(--bad);font-weight:700;font-size:14.5px"></span>`}
   h+=`<div class="vh" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="nav2">${s?`<button type="button" class="btn btn-glass" data-back>→ חזרה</button>`:`<span class="saved" id="savedNote"${F.restored||F.data.type?"":" hidden"}><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>הטופס נשמר אוטומטית</span></span>`}
