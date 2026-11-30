@@ -828,6 +828,9 @@ footer h4{font-family:var(--disp);color:#fff}
 .gnext:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(10,19,34,.6)}.gnext:hover i{transform:translateX(-4px)}
 @media (max-width:640px){.gnav{grid-template-columns:1fr}.gnav .gnext{order:-1}}
 #guideView .tldr p b,#guideView .tldr p strong{display:inline}
+
+.pgrp{border:0;margin:0 0 18px;padding:0}
+.pgrp legend{font-family:var(--disp);font-weight:700;font-size:18px;color:var(--ink);margin-bottom:10px;padding:0}
 #guideView,#solo{padding-top:84px}
 </style>
 </head>
@@ -862,7 +865,7 @@ footer h4{font-family:var(--disp);color:#fff}
     </div>
   </div></section>
 
-  <div class="mq" aria-hidden="true"><div class="mq-in" id="mq"><span>הרשמה מהטלפון או מהמחשב</span><i></i><span>הטופס נשמר בדרך</span><i></i><span>מייל בכל שלב</span><i></i><span>שיבוץ לפי עיר ושכונה</span><i></i><span>מכתב קבלה עם שם הגננת</span><i></i><span>הרשמה מהטלפון או מהמחשב</span><i></i><span>הטופס נשמר בדרך</span><i></i><span>מייל בכל שלב</span><i></i><span>שיבוץ לפי עיר ושכונה</span><i></i><span>מכתב קבלה עם שם הגננת</span><i></i></div></div>
+  <div class="mq" aria-hidden="true"><div class="mq-in" id="mq"><span>חינוך תורני על טהרת הקודש</span><i></i><span>גננת שמכירה כל בת</span><i></i><span>תפילה וברכות בכל בוקר</span><i></i><span>חדרים מוארים ומותאמים לגיל</span><i></i><span>קשר קבוע עם הבית</span><i></i><span>מוכנות לכיתה א׳</span><i></i><span>חינוך תורני על טהרת הקודש</span><i></i><span>גננת שמכירה כל בת</span><i></i><span>תפילה וברכות בכל בוקר</span><i></i><span>חדרים מוארים ומותאמים לגיל</span><i></i><span>קשר קבוע עם הבית</span><i></i><span>מוכנות לכיתה א׳</span><i></i></div></div>
 
   <div hidden><ul id="stGan"></ul><p id="soonNote"></p></div>
 
@@ -983,10 +986,10 @@ const rpc=(fn,...args)=>new Promise((res,rej)=>{if(!API)return rej(new Error("ה
 
 /* ---------- configuration (set by the office) ---------- */
 const now=new Date();
-let INFO={year_start:now.getMonth()>=8?now.getFullYear()+1:now.getFullYear(),year_label:"",types:["גן"],soon:["צהרון"],areas:[],cities:{},open:true,faq:[],form:{},texts:{}};
-const DEF_L={type:"סוג המסגרת",city:"עיר מגורים",area:"אזור / שכונה",first_name:"שם פרטי",last_name:"שם משפחה",id_number:"מספר זהות של הילדה",birth_date:"תאריך לידה",parent1_first_name:"שם פרטי – הורה",parent1_last_name:"שם משפחה",parent1_phone:"טלפון נייד",email:"מייל לעדכונים",parent2_first_name:"שם פרטי",parent2_last_name:"שם משפחה",parent2_phone:"טלפון",street:"רחוב",house_number:"מספר בית",notes:"משהו שחשוב שנדע?"};
-const DEF_H={id_number:"9 ספרות, כולל ספרת ביקורת",email:"לכאן יישלחו האישורים והעדכונים"};
-const CORE=["type","city","first_name","last_name","id_number","birth_date","parent1_first_name","parent1_phone","email"];
+let INFO={year_start:now.getMonth()>=8?now.getFullYear()+1:now.getFullYear(),year_label:"",types:["גן"],soon:["צהרון"],areas:[],cities:{"בית שמש":[],"מודיעין עילית":[],"אחיסמך":[]},open:true,faq:[],form:{},texts:{}};
+const DEF_L={type:"סוג המסגרת",city:"עיר מגורים",area:"אזור / שכונה",first_name:"שם פרטי",last_name:"שם משפחה",id_number:"מספר זהות של הילדה",birth_date:"תאריך לידה",parent1_first_name:"שם פרטי",parent1_last_name:"שם משפחה",parent1_phone:"טלפון נייד",email:"מייל לעדכונים",parent2_first_name:"שם פרטי",parent2_last_name:"שם משפחה",parent2_phone:"טלפון נייד",street:"רחוב",house_number:"מספר בית",notes:"משהו שחשוב שנדע?"};
+const DEF_H={id_number:"9 ספרות, כולל ספרת ביקורת",email:"של האב או של האם – לכאן יישלחו האישורים והעדכונים"};
+const CORE=["type","city","first_name","last_name","id_number","birth_date","parent1_first_name","parent1_last_name","parent1_phone","parent2_first_name","parent2_last_name","parent2_phone","email"];
 const FC=k=>(INFO.form||{})[k]||{};
 const LBL=k=>FC(k).label||DEF_L[k]||k,HLP=k=>FC(k).help||DEF_H[k]||"";
 const REQ=k=>CORE.includes(k)||("req" in FC(k)?!!FC(k).req:(k==="area"||k==="parent1_last_name"));
@@ -1198,15 +1201,16 @@ function paint(){const s=F.step,d=F.data;paintProg();
     h+=`<div class="fld" data-f="type"><span class="l" id="l_type">${esc(LBL("type"))}</span><div class="cards" role="radiogroup" aria-labelledby="l_type">${types.map(t=>{const soon=!INFO.types.includes(t);return `<label><input type="radio" name="type" value="${esc(t)}"${d.type===t?" checked":""}${soon?" disabled":""}><span class="opt"><span class="chk"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><b>${esc(frameName(t))}</b><small>${esc(soon?"ההרשמה תיפתח בקרוב":sub[t]||"")}</small></span></label>`}).join("")}</div><a class="maon-link" href="https://maonmalchut.com" target="_blank" rel="noopener"><span><b>מחפשים מעון יום?</b><small>לגילאי 3 חודשים עד 3 – ההרשמה למעונות נעשית באתר מעון מלכות</small></span><span class="arr" aria-hidden="true">←</span></a><span class="msg" id="m_type" role="alert"></span></div>
     <div id="placeBox">${placeFields()}</div>`}
   if(s===1){h+=`<div class="g2">${fld("first_name",{ac:"off",ok:1})}${fld("last_name",{ac:"family-name",ok:1})}${fld("id_number",{mode:"numeric",max:9,dir:"ltr",ok:1,ac:"off"})}</div><div style="margin-top:16px">${dobSel()}</div>`}
-  if(s===2){const p2=["parent2_first_name","parent2_last_name","parent2_phone"].filter(k=>!HID(k)),ad=["street","house_number","notes"].filter(k=>!HID(k));
-    h+=`<div class="g2">${fld("parent1_first_name",{ac:"given-name",ok:1})}${fld("parent1_last_name",{ac:"family-name",ok:1})}${fld("parent1_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"tel",ok:1,ph:"050-0000000"})}${fld("email",{type:"email",dir:"ltr",ac:"email",ok:1,ph:"name@gmail.com"})}</div>
-     ${p2.length?`<details class="more"${p2.some(REQ)||d.parent2_first_name||d.parent2_phone?" open":""}><summary>הורה נוסף</summary><div class="g2">${fld("parent2_first_name")}${fld("parent2_last_name")}${fld("parent2_phone",{type:"tel",mode:"tel",dir:"ltr",ph:"050-0000000"})}</div></details>`:""}
-     ${ad.length?`<details class="more"${ad.some(REQ)||d.street||d.notes?" open":""}><summary>כתובת והערות</summary><div class="g2">${fld("street",{ac:"address-line1"})}${fld("house_number",{mode:"numeric",max:6})}${fld("notes",{area:1,full:1})}</div></details>`:""}`}
+  if(s===2){const ad=["street","house_number","notes"].filter(k=>!HID(k));
+    h+=`<fieldset class="pgrp"><legend>פרטי האב</legend><div class="g2">${fld("parent1_first_name",{ac:"off",ok:1})}${fld("parent1_last_name",{ac:"off",ok:1})}${fld("parent1_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
+      <fieldset class="pgrp"><legend>פרטי האם</legend><div class="g2">${fld("parent2_first_name",{ac:"off",ok:1})}${fld("parent2_last_name",{ac:"off",ok:1})}${fld("parent2_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
+      <div class="g2">${fld("email",{type:"email",dir:"ltr",ac:"email",ok:1,ph:"name@gmail.com"})}</div>
+      ${ad.length?`<details class="more"${ad.some(REQ)||d.street||d.notes?" open":""}><summary>כתובת והערות</summary><div class="g2">${fld("street",{ac:"address-line1"})}${fld("house_number",{mode:"numeric",max:6})}${fld("notes",{area:1,full:1})}</div></details>`:""}`}
   if(s===3){const a=ageGroup(d.birth_date),miss=`<span style="color:var(--bad)">חסר – לחצו ״עריכה״ להשלמה</span>`,row=(k,v,req)=>v?`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`:req?`<dt>${esc(k)}</dt><dd>${miss}</dd>`:"",ed=i=>`<button type="button" class="lnk" data-jump="${i}">עריכה</button>`;
     h+=`<div class="review">
       <section class="rsec"><header><b>מסגרת ומקום</b>${ed(0)}</header><dl>${row(LBL("type"),frameName(d.type))}${row(LBL("city"),d.city)}${row(LBL("area"),d.area)}</dl></section>
       <section class="rsec"><header><b>הילדה</b>${ed(1)}</header><dl>${row("שם",[d.first_name,d.last_name].join(" "))}${row(LBL("id_number"),d.id_number,1)}${row(LBL("birth_date"),fmtDate(d.birth_date))}${row("שכבת גיל",a)}${row("שנת לימודים",yl())}</dl></section>
-      <section class="rsec"><header><b>ההורים</b>${ed(2)}</header><dl>${row("הורה",[d.parent1_first_name,d.parent1_last_name].join(" "))}${row(LBL("parent1_phone"),fmtPh(d.parent1_phone))}${row(LBL("email"),d.email)}${row("הורה נוסף",[[d.parent2_first_name,d.parent2_last_name].filter(Boolean).join(" "),d.parent2_phone&&fmtPh(d.parent2_phone)].filter(Boolean).join(" · "))}${row("כתובת",[d.street,d.house_number].filter(Boolean).join(" "))}${row(LBL("notes"),d.notes)}</dl></section></div>
+      <section class="rsec"><header><b>ההורים</b>${ed(2)}</header><dl>${row("האב",[[d.parent1_first_name,d.parent1_last_name].join(" "),fmtPh(d.parent1_phone)].filter(Boolean).join(" · "))}${row("האם",[[d.parent2_first_name,d.parent2_last_name].join(" "),fmtPh(d.parent2_phone)].filter(Boolean).join(" · "))}${row("מייל",d.email)}${row("כתובת",[d.street,d.house_number].filter(Boolean).join(" "))}${row(LBL("notes"),d.notes)}</dl></section></div>
      <label class="consent" data-f="consent"><input type="checkbox" name="consent"${d.consent?" checked":""}><span>אני מאשר/ת שהפרטים נכונים, ושיישמרו במערכת הרשת לצורך הטיפול בהרשמה ובשיבוץ. הפרטים לא יועברו לגורם חיצוני.</span></label><span class="msg" id="m_consent" role="alert" style="color:var(--bad);font-weight:700;font-size:14.5px"></span>`}
   h+=`<div class="vh" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="nav2">${s?`<button type="button" class="btn btn-glass" data-back>→ חזרה</button>`:`<span class="saved" id="savedNote"${F.restored||F.data.type?"":" hidden"}><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>הטופס נשמר אוטומטית</span></span>`}
@@ -1225,9 +1229,9 @@ function errsOf(step){const d=F.data,e={},need=k=>REQ(k)&&!HID(k);
     const idd=String(d.id_number||"").replace(/\D/g,"");if(!idd)e.id_number="נא למלא מספר זהות";else if(!tzOk(idd))e.id_number="מספר הזהות אינו תקין – בדקו את הספרות";
     if(!d.dob_d||!d.dob_m||!d.dob_y)e.birth_date="נא לבחור יום, חודש ושנה";else if(d.birth_date==="bad")e.birth_date="התאריך אינו תקין";
     else{const a=ageGroup(d.birth_date);if(a==="מעל גיל גן")e.birth_date="לפי תאריך הלידה הילדה מעל גיל הגן לשנה זו";else if(a==="צעירה מדי")e.birth_date="הילדה צעירה מדי לשנה זו";else if(frameOf(a)==="מעון יום")e.birth_date="לפי הגיל הילדה מתאימה למעון יום – ההרשמה למעונות נעשית באתר מעון מלכות";else if(frameOf(a)!==d.type)e.birth_date="המסגרת שבחרתם לא מתאימה לגיל – אפשר להחליף בלחיצה למטה"}}
-  if(step===2){if(!d.parent1_first_name)e.parent1_first_name="נא למלא שם";if(need("parent1_last_name")&&!d.parent1_last_name)e.parent1_last_name="נא למלא שם משפחה";if(!phoneOk(d.parent1_phone))e.parent1_phone=d.parent1_phone?"מספר הטלפון אינו תקין":"נא למלא טלפון נייד";
-    if(!mailOk(d.email))e.email=d.email?"כתובת המייל אינה תקינה":"נא למלא מייל";if(d.parent2_phone&&!phoneOk(d.parent2_phone))e.parent2_phone="מספר הטלפון אינו תקין";
-    ["parent2_first_name","parent2_last_name","parent2_phone","street","house_number","notes"].forEach(k=>{if(need(k)&&!d[k]&&!e[k])e[k]="נא למלא"})}
+  if(step===2){if(!d.parent1_first_name)e.parent1_first_name="נא למלא את שם האב";if(need("parent1_last_name")&&!d.parent1_last_name)e.parent1_last_name="נא למלא שם משפחה";if(!phoneOk(d.parent1_phone))e.parent1_phone=d.parent1_phone?"מספר הטלפון אינו תקין":"נא למלא טלפון נייד";
+    if(!mailOk(d.email))e.email=d.email?"כתובת המייל אינה תקינה":"נא למלא מייל";if(!d.parent2_first_name)e.parent2_first_name="נא למלא את שם האם";if(!d.parent2_last_name)e.parent2_last_name="נא למלא שם משפחה";if(!phoneOk(d.parent2_phone))e.parent2_phone=d.parent2_phone?"מספר הטלפון אינו תקין":"נא למלא טלפון נייד";
+    ["street","house_number","notes"].forEach(k=>{if(need(k)&&!d[k]&&!e[k])e[k]="נא למלא"})}
   if(step===3&&!d.consent)e.consent="יש לסמן אישור כדי לשלוח";
   return e}
 function validateOne(k){collect();const e=errsOf(F.step),x=$(`#regForm [data-f="${k}"]`);if(!x)return;const bad=!!e[k];
@@ -1302,8 +1306,8 @@ async function completePage(tok){C.tok=tok;solo(`<p><span class="spin"></span> �
 function paintComplete(err){const d=C.data,f=(k,l,o={})=>`<div class="fld${o.full?" full":""}" data-f="${k}"><label class="l" for="c_${k}">${l}${o.opt?"<em>לא חובה</em>":""}</label>${o.area?`<textarea id="c_${k}" name="${k}" rows="3">${esc(d[k]||"")}</textarea>`:`<input id="c_${k}" name="${k}" value="${esc(d[k]||"")}"${o.mode?` inputmode="${o.mode}"`:""}${o.dir?` dir="${o.dir}"`:""}${o.type?` type="${o.type}"`:""}${o.max?` maxlength="${o.max}"`:""}>`}<span class="msg" role="alert"></span></div>`;
   solo(`<p class="phint" style="margin:0 0 6px">השלמת פרטים</p><h2>${esc(d.first_name)} ${esc(d.last_name)}</h2><p class="phint" style="margin-top:8px">בקשה <b dir="ltr">${esc(C.ref)}</b> · עוד כמה פרטים, ומעבירים לשיבוץ</p>${err?`<div class="alert" role="alert">${esc(err)}</div>`:""}
    <form id="cForm" novalidate><div class="g2">
-    <h3 class="sub3">הורים</h3>${f("parent1_first_name","שם פרטי – הורה 1")}${f("parent1_last_name","שם משפחה")}${f("parent1_id","מספר זהות – הורה 1",{mode:"numeric",dir:"ltr",max:9})}${f("parent1_phone","טלפון",{dir:"ltr",type:"tel"})}
-    ${f("parent2_first_name","שם פרטי – הורה 2",{opt:1})}${f("parent2_last_name","שם משפחה",{opt:1})}${f("parent2_id","מספר זהות – הורה 2",{opt:1,mode:"numeric",dir:"ltr",max:9})}${f("parent2_phone","טלפון",{opt:1,dir:"ltr",type:"tel"})}${f("email","מייל",{dir:"ltr",type:"email",full:1})}
+    <h3 class="sub3">הורים</h3>${f("parent1_first_name","שם פרטי – האב")}${f("parent1_last_name","שם משפחה – האב")}${f("parent1_id","מספר זהות – האב",{mode:"numeric",dir:"ltr",max:9})}${f("parent1_phone","טלפון נייד – האב",{dir:"ltr",type:"tel"})}
+    ${f("parent2_first_name","שם פרטי – האם")}${f("parent2_last_name","שם משפחה – האם")}${f("parent2_id","מספר זהות – האם",{mode:"numeric",dir:"ltr",max:9})}${f("parent2_phone","טלפון נייד – האם",{dir:"ltr",type:"tel"})}${f("email","מייל לעדכונים – של האב או של האם",{dir:"ltr",type:"email",full:1})}
     <h3 class="sub3">כתובת</h3>${f("city","עיר")}${f("neighborhood","שכונה",{opt:1})}${f("street","רחוב")}${f("house_number","מספר בית",{max:6})}
     <h3 class="sub3">חשוב שנדע</h3>${f("emergency_name","איש קשר לשעת חירום")}${f("emergency_phone","טלפון לשעת חירום",{dir:"ltr",type:"tel"})}
     ${f("health_notes","רגישויות או מצב בריאותי",{opt:1,area:1,full:1})}${f("allergies","אלרגיות",{opt:1})}${f("prev_framework","מסגרת קודמת",{opt:1})}${f("siblings","אחיות שלומדות ברשת",{opt:1,full:1})}
@@ -1319,7 +1323,7 @@ async function addFiles(list){const m=$("#m_files"),msgs=[];for(const f0 of list
 function paintFiles(){const ul=$("#cFiles");if(!ul)return;ul.innerHTML=C.files.map((f,i)=>`<li><span>${esc(f.name)} · ${Math.max(1,Math.round(f.size/1024))}KB</span><button type="button" data-rm="${i}" aria-label="הסרת ${esc(f.name)}">✕</button></li>`).join("");ul.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{C.files.splice(+b.dataset.rm,1);paintFiles()})}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
 async function submitComplete(e){e.preventDefault();const fm=$("#cForm"),d={};fm.querySelectorAll("input[name],textarea[name]").forEach(x=>d[x.name]=x.value.trim());Object.assign(C.data,d);
-  const er={};if(!d.parent1_first_name)er.parent1_first_name="נא למלא";if(!tzOk(d.parent1_id))er.parent1_id=d.parent1_id?"מספר זהות לא תקין":"נא למלא מספר זהות";if(d.parent2_id&&!tzOk(d.parent2_id))er.parent2_id="מספר זהות לא תקין";if(!phoneOk(d.parent1_phone))er.parent1_phone="טלפון לא תקין";if(d.parent2_phone&&!phoneOk(d.parent2_phone))er.parent2_phone="טלפון לא תקין";if(!mailOk(d.email))er.email="מייל לא תקין";if(!d.emergency_name)er.emergency_name="נא למלא";if(!phoneOk(d.emergency_phone))er.emergency_phone="טלפון לא תקין";if(!d.street)er.street="נא למלא";if(!d.house_number)er.house_number="נא למלא";if(!d.city)er.city="נא למלא";if(!C.files.length)er.files="נא לצרף צילום תעודת זהות כולל ספח";
+  const er={};if(!d.parent1_first_name)er.parent1_first_name="נא למלא";if(!tzOk(d.parent1_id))er.parent1_id=d.parent1_id?"מספר זהות לא תקין":"נא למלא מספר זהות";if(!d.parent1_last_name)er.parent1_last_name="נא למלא";if(!d.parent2_first_name)er.parent2_first_name="נא למלא";if(!d.parent2_last_name)er.parent2_last_name="נא למלא";if(!tzOk(d.parent2_id))er.parent2_id=d.parent2_id?"מספר זהות לא תקין":"נא למלא מספר זהות";if(!phoneOk(d.parent1_phone))er.parent1_phone="טלפון לא תקין";if(!phoneOk(d.parent2_phone))er.parent2_phone=d.parent2_phone?"טלפון לא תקין":"נא למלא טלפון";if(!mailOk(d.email))er.email="מייל לא תקין";if(!d.emergency_name)er.emergency_name="נא למלא";if(!phoneOk(d.emergency_phone))er.emergency_phone="טלפון לא תקין";if(!d.street)er.street="נא למלא";if(!d.house_number)er.house_number="נא למלא";if(!d.city)er.city="נא למלא";if(!C.files.length)er.files="נא לצרף צילום תעודת זהות כולל ספח";
   fm.querySelectorAll("[data-f]").forEach(x=>{const k=x.dataset.f;x.classList.remove("err");void x.offsetWidth;x.classList.toggle("err",!!er[k]);const m=x.querySelector(".msg");if(m)m.textContent=er[k]||""});
   const k0=Object.keys(er)[0];if(k0){(fm.querySelector(`[name="${k0}"]`)||$("#drop")).focus();return}
   const go=$("#cGo");go.disabled=true;go.innerHTML='<span class="spin"></span> שולחים…';
@@ -1340,7 +1344,7 @@ applyInfo();paint();watch();route();
 addEventListener("hashchange",route);
 addEventListener("pagehide",()=>{if(!F.busy&&formLive()&&$("#regForm .nav2")){collect();save()}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&!F.busy&&formLive()){collect();save()}});
-rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).filter(t=>t!=="מעון יום");if(!INFO.types.length)INFO.types=["גן"];INFO.soon=(INFO.soon||[]).filter(t=>t!=="מעון יום");INFO.areas=INFO.areas||[];INFO.cities=INFO.cities||{};INFO.form=INFO.form||{};INFO.texts=INFO.texts||{};
+rpc("regInfo").then(i=>{INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).filter(t=>t!=="מעון יום");if(!INFO.types.length)INFO.types=["גן"];INFO.soon=(INFO.soon||[]).filter(t=>t!=="מעון יום");INFO.areas=INFO.areas||[];INFO.cities=INFO.cities&&Object.keys(INFO.cities).length?INFO.cities:{"בית שמש":[],"מודיעין עילית":[],"אחיסמך":[]};INFO.form=INFO.form||{};INFO.texts=INFO.texts||{};
   if(i.intro)$("#intro").textContent=i.intro;
 
   const ct=[i.phone&&`<a href="tel:${esc(i.phone)}"><small>טלפון</small><span dir="ltr">${esc(i.phone)}</span></a>`,i.email&&`<a href="mailto:${esc(i.email)}"><small>מייל</small><span dir="ltr">${esc(i.email)}</span></a>`].filter(Boolean);
