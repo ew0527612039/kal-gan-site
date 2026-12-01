@@ -902,6 +902,35 @@ footer h4{font-family:var(--disp);color:#fff}
 @media (max-width:760px){.g3{grid-template-columns:1fr}.fhead{padding:16px 18px}.fhead b{font-size:18px}.fh-year{display:none}#register .prog{padding:18px 12px 0}#register .prog li span{font-size:11.5px}#regForm{padding:20px 16px 22px}.fbox{padding:18px 14px 14px}#regForm .rsec dl{grid-template-columns:1fr}#regForm .rsec dt{border-inline-end:0;border-bottom:0;padding-bottom:0;background:none;font-size:13.5px}#regForm .rsec dd{padding-top:2px}}
 @media (min-width:761px) and (max-width:1100px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #guideView,#solo{padding-top:84px}
+
+/* ---- hero rotating values ---- */
+.hrot{display:flex;align-items:baseline;gap:14px;margin:-6px 0 22px;font-family:var(--disp);min-height:1.3em}
+.hrot .rw{transition:width .6s cubic-bezier(.16,1,.3,1);position:relative;display:inline-grid;overflow:hidden;height:1.2em;line-height:1.2;font-weight:800;font-size:clamp(26px,2.6vw,36px);color:var(--berry)}
+.hrot .rs{position:relative;display:inline-grid;overflow:hidden;height:1.4em;line-height:1.4;font-weight:600;font-size:clamp(17px,1.4vw,20px);color:var(--ink2)}
+.hrot .rw>span,.hrot .rs>span{grid-area:1/1;justify-self:start;white-space:nowrap;transform:translateY(105%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.hrot .on{transform:none!important}.hrot .out{transform:translateY(-105%)!important}
+.hrot i{align-self:center;width:28px;height:2px;background:var(--hair);flex:none}
+@media (prefers-reduced-motion:reduce){.hrot .rw>span,.hrot .rs>span{transition:none}}
+/* ---- where we are: city picker ---- */
+#locs .lc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);margin-top:36px;align-items:start}
+.lc-tabs{display:grid;gap:0;border-top:1px solid var(--lineL)}
+.lc-tabs button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 6px;border-bottom:1px solid var(--lineL);font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.2vw,30px);color:var(--mute);transition:color .25s,padding .35s}
+.lc-tabs button small{font-family:var(--body);font-size:15px;font-weight:600;color:var(--mute)}
+.lc-tabs button:hover{color:var(--ink)}
+.lc-tabs button[aria-selected=true]{color:var(--ink);padding-inline-start:18px;box-shadow:inset -4px 0 0 var(--berry)}
+.lc-tabs button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.lc-card{position:relative;background:#fff;border-radius:var(--rad);padding:clamp(26px,3.4vw,44px);box-shadow:var(--sh1);overflow:hidden;min-height:300px}
+.lc-card .crown{position:absolute;inset-inline-end:-30px;bottom:-40px;width:240px;color:var(--berryL);pointer-events:none}
+.lc-card h3{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(38px,4.6vw,64px);line-height:1;color:var(--ink);position:relative}
+.lc-card .sub{margin:10px 0 22px;color:var(--mute);font-weight:600;position:relative}
+.lc-card .ars{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;position:relative}
+.lc-card .ars span{border:1px solid var(--lineL);background:var(--paper);border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px;color:var(--ink2)}
+.lc-card .btn{position:relative}
+.lc-card.sw h3,.lc-card.sw .sub,.lc-card.sw .ars{animation:lcIn .55s cubic-bezier(.16,1,.3,1) both}
+.lc-card.sw .sub{animation-delay:.05s}.lc-card.sw .ars{animation-delay:.1s}
+@keyframes lcIn{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.lc-card.sw *{animation:none!important}}
+@media (max-width:860px){#locs .lc{grid-template-columns:1fr}.lc-tabs{display:flex;overflow-x:auto;border:0;gap:8px;padding-bottom:4px}.lc-tabs button{flex:none;border:1px solid var(--lineL);border-radius:999px;padding:9px 18px;font-size:18px}.lc-tabs button small{display:none}.lc-tabs button[aria-selected=true]{background:var(--ink);color:#fff;padding-inline-start:18px;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -914,7 +943,7 @@ footer h4{font-family:var(--disp);color:#fff}
 
 <header class="top" id="top"><div class="wrap"><div class="bar">
   <a class="brand" href="#" data-home aria-label="גני מלכות – לדף הבית"><i class="logo-i"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/><rect x="4" y="19.5" width="24" height="2.5" rx="1.2" fill="currentColor"/></svg></i><span>גני מלכות</span></a>
-  <nav id="mainNav" aria-label="ניווט באתר"><a href="#about">על הרשת</a><a href="#process">איך נרשמים</a><a href="#locs" id="navLocs" hidden>איפה אנחנו</a><a href="#info" id="navInfo">מידע להורים</a><a href="#faq" id="navFaq">שאלות</a><a href="https://maonmalchut.com" class="xnav" rel="noopener">מעונות יום</a></nav>
+  <nav id="mainNav" aria-label="ניווט באתר"><a href="#about">על הרשת</a><a href="#process">איך נרשמים</a><a href="#locs" id="navLocs">הגנים שלנו</a><a href="#info" id="navInfo">מידע להורים</a><a href="#faq" id="navFaq">שאלות</a><a href="https://maonmalchut.com" class="xnav" rel="noopener">מעונות יום</a></nav>
   <div class="acts"><a class="btn btn-dark btn-sm" href="#register">להרשמה</a>
     <button class="menu-btn" id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></div><span class="nprog" id="nprog" aria-hidden="true"></span></header>
@@ -924,6 +953,7 @@ footer h4{font-family:var(--disp);color:#fff}
     <div class="hero-copy">
       <p class="eyebrow h-in" id="pill"><i></i><span id="pillTxt">ההרשמה פתוחה</span></p>
       <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="mark">מקום לגדול בו<b>.</b></span></span></h1>
+      <p class="hrot h-in" id="hrot" aria-hidden="true"><span class="rw" id="hrW"></span><i></i><span class="rs" id="hrS"></span></p>
       <p class="lead h-in" id="intro">רשת גני ילדות לבנות בחינוך תורני. גננת שמכירה כל בת, סדר יום עם תפילה וברכות, וקשר קבוע עם הבית – עד שהיא עולה לכיתה א׳.</p>
       <div class="hero-cta h-in"><a class="btn btn-main" href="#about">להכיר את הרשת</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
       <p class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p>
@@ -987,9 +1017,9 @@ footer h4{font-family:var(--disp);color:#fff}
     <figure class="vis-ph rv"><img src="img/corner.jpg" alt="פינת משחק עם מטבחון באחד הגנים" loading="lazy" width="1200" height="960"><figcaption>כׇּל כְּבוּדָּה בַת מֶלֶךְ פְּנִימָה</figcaption></figure>
   </div></section>
 
-<section class="panel p-paper" id="locs" hidden><div class="shade"></div><div class="wrap pad">
-    <div class="sh rv"><p class="kicker">איפה אנחנו</p><h2 class="h2">בחרו עיר.<br><span class="hl">המשיכו להרשמה.</span></h2></div>
-    <div class="locs rv" id="locList"></div>
+<section class="panel p-paper" id="locs"><div class="shade"></div><div class="wrap pad">
+    <div class="sh rv"><p class="kicker">הגנים שלנו</p><h2 class="h2">גני הרשת בערים.<br><span class="hl">בחרו עיר.</span></h2><p class="lead">בכל עיר גנים בשכונות שונות. בחרו את העיר שלכם, ותמשיכו ישר לטופס ההרשמה.</p></div>
+    <div class="lc rv"><div class="lc-tabs" role="tablist" aria-label="ערים" id="lcTabs"></div><div class="lc-card" role="tabpanel" id="locList" aria-live="polite"></div></div>
   </div></section>
 
   <section class="panel p-ink" id="info"><div class="shade"></div><div class="wrap pad">
@@ -1109,16 +1139,32 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-pick]");if
 function paintStages(){const Y=INFO.year_start;$("#stGan").innerHTML=[["טרום טרום חובה",3],["טרום חובה",4],["חובה",5]].map(([t,g])=>`<li><span class="ag">גיל ${g}</span><em>${Y-g}</em><b>${t}</b><span>ילידות ${Y-g}</span></li>`).join("");
   $("#soonNote").hidden=!(INFO.soon||[]).includes("צהרון");
   $$("[data-pick]").forEach(a=>a.hidden=!INFO.types.includes(a.dataset.pick))}
+
+/* ---------- hero: rotating values ---------- */
+(function(){const P=[["תורה","תפילה וברכות בכל בוקר"],["חום","יחס אישי לכל בת"],["סדר","יום מובנה וצפוי"],["שותפות","קשר קבוע עם הבית"]],W=$("#hrW"),S=$("#hrS");if(!W)return;
+  W.innerHTML=P.map(p=>`<span>${p[0]}</span>`).join("");S.innerHTML=P.map(p=>`<span>${p[1]}</span>`).join("");
+  const w=[...W.children],t=[...S.children];let i=0;w[0].classList.add("on");t[0].classList.add("on");const fitW=k=>{W.style.width=w[k].scrollWidth+"px"};fitW(0);addEventListener("resize",()=>fitW(i));if(document.fonts)document.fonts.ready.then(()=>fitW(i));if(RM)return;
+  setInterval(()=>{if(document.hidden)return;const j=(i+1)%P.length;[w,t].forEach(L=>{const n=L[j];n.style.transition="none";n.classList.remove("out");void n.offsetWidth;n.style.transition="";L[i].classList.replace("on","out");n.classList.add("on")});fitW(j);i=j},2800)})();
 /* ---------- values ---------- */
 const VAL_DEF=[["יראת שמיים","תפילה, ברכות ופרשת השבוע – כל יום, בשפה של ילדות."],["יחס אישי","בכל גן מספר בנות מוגבל, והגננת מכירה כל אחת."],["קשר עם הבית","עדכון קבוע להורים, וטלפון שעונים לו."]];
 function paintVals(){const t=(INFO.texts||{}).values,L=t?t.split(/\n+/).map(l=>l.split("|").map(x=>x.trim())).filter(x=>x[0]).slice(0,6):VAL_DEF;
   $("#vals").innerHTML=L.slice(0,4).map(([h,p])=>`<dt>${esc(h)}</dt><dd>${esc(p||"")}</dd>`).join("")}
 
 /* ---------- where we are ---------- */
-function paintLocs(){const L=INFO.locs||{},C=Object.keys(L).sort((a,b)=>(L[b].gan+L[b].maon+L[b].other)-(L[a].gan+L[a].maon+L[a].other)||a.localeCompare(b,"he"));
+function paintLocs(){const L=INFO.locs||{};let C=Object.keys(L);
+  if(!C.length)C=cityList();
+  C=C.slice().sort((a,b)=>{const x=L[a]||{},y=L[b]||{};return((y.gan||0)-(x.gan||0))||0});
   $("#locs").hidden=!C.length;$("#navLocs").hidden=!C.length;if(!C.length)return;
-  $("#locList").innerHTML=C.map(c=>{const x=L[c],ar=areasOf(c),parts=[x.gan&&`${x.gan} ${x.gan>1?"גני ילדות":"גן ילדות"}`,x.maon&&`${x.maon} ${x.maon>1?"מעונות יום":"מעון יום"}`,x.other&&`${x.other} מסגרות`].filter(Boolean);
-    return `<div class="loc"><div><h3>${esc(c)}</h3><div class="cnt">${parts.join(" · ")}</div></div><div class="ars">${ar.map(a=>`<span>${esc(a)}</span>`).join("")}</div>${INFO.open?`<a class="btn btn-glass btn-sm" href="#register" data-city="${esc(c)}">להרשמה ב${esc(c)} <span class="arr">←</span></a>`:""}</div>`}).join("");watch()}
+  const cnt=c=>{const x=L[c];return x&&x.gan?`${x.gan} ${x.gan>1?"גנים":"גן"}`:""};
+  $("#lcTabs").innerHTML=C.map((c,i)=>`<button role="tab" id="lct${i}" aria-controls="locList" aria-selected="${i?"false":"true"}" tabindex="${i?-1:0}" data-lc="${esc(c)}">${esc(c)}<small>${esc(cnt(c)||(areasOf(c).length?areasOf(c).length+" שכונות":""))}</small></button>`).join("");
+  const show=(c,anim)=>{const ar=areasOf(c),k=$("#locList"),n=cnt(c);
+    k.innerHTML=`<svg class="crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/></svg><h3>${esc(c)}</h3><p class="sub">${n?esc(n)+" של הרשת בעיר":"גני הרשת בעיר"}${ar.length?" · בשכונות:":""}</p>${ar.length?`<div class="ars">${ar.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`:`<div class="ars"><span>השיבוץ לגן לפי השכונה שלכם</span></div>`}${INFO.open?`<a class="btn btn-main" href="#register" data-city="${esc(c)}">להרשמה בגני ${esc(c)}</a>`:`<p class="sub">ההרשמה תיפתח בקרוב.</p>`}`;
+    k.setAttribute("aria-labelledby","lct"+C.indexOf(c));
+    if(anim){k.classList.remove("sw");void k.offsetWidth;k.classList.add("sw")}};
+  show(C[0],false);
+  $("#lcTabs").onclick=e=>{const b=e.target.closest("[data-lc]");if(!b)return;$$("#lcTabs [role=tab]").forEach(t=>{const on=t===b;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1});show(b.dataset.lc,!RM)};
+  $("#lcTabs").onkeydown=e=>{const T=$$("#lcTabs [role=tab]"),i=T.indexOf(document.activeElement);if(i<0)return;let j=i;if(e.key==="ArrowLeft"||e.key==="ArrowDown")j=(i+1)%T.length;else if(e.key==="ArrowRight"||e.key==="ArrowUp")j=(i-1+T.length)%T.length;else return;e.preventDefault();T[j].focus();T[j].click()};
+  watch()}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-city]");if(a&&!F.busy&&formLive()){collect();if(cityList().includes(a.dataset.city)){F.data.city=a.dataset.city;F.data.city_other=false;F.data.area=""}F.dir=-1;F.step=0;paint();save()}});
 
 /* ---------- default FAQ ---------- */
