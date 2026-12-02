@@ -376,6 +376,7 @@ nav.rail a .ct{background:var(--mc,var(--accent));color:#fff}
 .ntab th,.ntab td{padding:3px 6px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line2);position:static;font-size:.78rem}
 .ntab th{color:var(--muted);background:transparent}
 .ntab small{display:block;color:var(--muted);padding:2px 6px}
+.nfiles{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.nfiles h3{margin:0;font-size:1rem}.nflist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}.nflist li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px}.nflist li:hover{background:var(--raise)}.nflist .lnk{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-align:start;overflow-wrap:anywhere}.nflist .lnk:hover{text-decoration:underline}
 .noteed{display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--nc);margin:-22px -22px 0;padding:18px 22px 0;border-radius:18px 18px 0 0}
 .nf{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 label.f.chk{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-size:.92rem}
@@ -2562,7 +2563,7 @@ PAGES.notes=()=>{
     ${cats.map(c=>`<button data-cat="${c._id}" aria-pressed="${noteCat===c._id}" style="--cc:${esc(c.color||"#c99700")}"><span class="dot"></span>${esc(c.name)}<span class="spacer"></span><span class="num">${count("notes",n=>n.category_id===c._id)}</span></button>`).join("")}
     ${canWrite?`<button class="addcat" data-x="catEdit">+ קטגוריה חדשה</button>`:""}</div>
    <div class="col" style="gap:12px;min-width:0">${cur?`<div class="catbar" style="--cc:${esc(cur.color||"#c99700")}"><span class="dot"></span><b>${esc(cur.name)}</b><span class="spacer"></span>${canWrite?menuHTML("⋯",[mi(`data-x="catEdit" data-id="${cur._id}"`,"עריכת הקטגוריה",{ic:"✎"}),canDel("notecats",cur)?mi(`data-x="catDel" data-id="${cur._id}"`,"מחיקת הקטגוריה",{ic:"🗑",bad:true}):""],{end:true,sm:true,aria:"פעולות לקטגוריה"}):""}</div>`:""}
-   <div class="board">${ns.map(n=>`<article class="note" style="--nc:${esc(noteColor(n))}" data-x="noteOpen" data-id="${n._id}" tabindex="0" role="button" aria-label="${esc(n.title)}"><b>${n.pinned?ico("pin","pinc"):""}${esc(n.title)}<span class="nsb" title="${(n.share||"all")==="private"?"פתק אישי":(n.share||"all")==="some"?"משותף עם "+(n.share_with||[]).length:"משותף לכל הצוות"}">${ico((n.share||"all")==="private"?"lock":(n.share||"all")==="some"?"group":"users")}</span></b>${n.content?`<p>${esc(String(n.content).slice(0,260))}</p>`:""}${noteTablePrev(n.table)}<div class="nfoot">${S.notecats?.get(n.category_id)?`<span class="ncat">${esc(S.notecats.get(n.category_id).name)}</span>`:""}${n.file_name?`<span>${ico("clip")}${esc(n.file_name)}</span>`:""}<span class="spacer"></span><small>${esc(fmtDate((n.updated_date||"").slice(0,10)))}</small></div></article>`).join("")||`<div class="empty"><b>${q?"לא נמצאו פתקים":"אין עדיין פתקים כאן"}</b>${canWrite&&!q?"אפשר ליצור פתק חדש או לטעון קובץ.":""}</div>`}</div></div></div>`;
+   <div class="board">${ns.map(n=>`<article class="note" style="--nc:${esc(noteColor(n))}" data-x="noteOpen" data-id="${n._id}" tabindex="0" role="button" aria-label="${esc(n.title)}"><b>${n.pinned?ico("pin","pinc"):""}${esc(n.title)}<span class="nsb" title="${(n.share||"all")==="private"?"פתק אישי":(n.share||"all")==="some"?"משותף עם "+(n.share_with||[]).length:"משותף לכל הצוות"}">${ico((n.share||"all")==="private"?"lock":(n.share||"all")==="some"?"group":"users")}</span></b>${n.content?`<p>${esc(String(n.content).slice(0,260))}</p>`:""}${noteTablePrev(n.table)}<div class="nfoot">${S.notecats?.get(n.category_id)?`<span class="ncat">${esc(S.notecats.get(n.category_id).name)}</span>`:""}${n.file_name?`<span>${ico("clip")}${esc(n.file_name)}</span>`:""}${(n.files||[]).length?`<span title="מסמכים מצורפים">${ico("clip")}${n.files.length} מצורפים</span>`:""}<span class="spacer"></span><small>${esc(fmtDate((n.updated_date||"").slice(0,10)))}</small></div></article>`).join("")||`<div class="empty"><b>${q?"לא נמצאו פתקים":"אין עדיין פתקים כאן"}</b>${canWrite&&!q?"אפשר ליצור פתק חדש או לטעון קובץ.":""}</div>`}</div></div></div>`;
 };
 function catEdit(id){const c=id?S.notecats?.get(id):null;let col=c?.color||NOTE_COLORS[vals("notecats").length%NOTE_COLORS.length];
   modal(`<h2>${c?"עריכת קטגוריה":"קטגוריה חדשה"}</h2><label class="f">שם<input id="cn" value="${esc(c?.name||"")}"></label><div class="f"><span class="sub">צבע</span><div class="swatches">${NOTE_COLORS.map(x=>`<button type="button" data-sw="${x}" style="background:${x}" aria-label="צבע ${x}" aria-pressed="${x===col}"></button>`).join("")}</div></div>
@@ -2573,7 +2574,7 @@ function noteOpen(id,draft){const n=id?S.notes?.get(id):draft||{category_id:note
   noteDraft={id,share:id?(n.share||"all"):(n.share||"private"),share_with:[...(n.share_with||[])],owner:!id||lcs(n.created_by)===lcs(uid),title:n.title||"",content:n.content||"",category_id:n.category_id||"",color:n.color||"",pinned:!!n.pinned,file_name:n.file_name||"",table:n.table?{cols:[...n.table.cols],rows:n.table.rows.map(r=>[...r])}:null};paintNote();
   setTimeout(()=>{const t=$("#nt");t&&!t.value&&t.focus()},30)}
 function paintNote(){const d=noteDraft,ro=!canWrite,n=d.id?S.notes?.get(d.id):null;const T=d.table;
-  modal(`<div class="noteed" style="--nc:${esc(d.color||S.notecats?.get(d.category_id)?.color||"#c99700")}"><div class="row"><h2 style="flex:1">${d.id?"פתק":"פתק חדש"}${d.file_name?` <small class="sub">· 📎 ${esc(d.file_name)}</small>`:""}</h2>${d.id&&canWrite?menuHTML("⋯",[T?mi('data-x="noteXls"',"ייצוא הטבלה ל-Excel",{ic:"⬇"}):"",canDel("notes",n)?mi('data-x="noteDel"',"מחיקת הפתק",{ic:"🗑",bad:true}):""],{end:true,sm:true,aria:"פעולות לפתק"}):""}</div>
+  modal(`<div class="noteed" style="--nc:${esc(d.color||S.notecats?.get(d.category_id)?.color||"#c99700")}"><div class="row"><h2 style="flex:1">${d.id?"פתק":"פתק חדש"}${d.file_name?` <small class="sub">· 📎 ${esc(d.file_name)}</small>`:""}</h2>${d.id?menuHTML("⋯",[mi('data-x="noteExp" data-f="doc"',"ייצוא ל-Word",{ic:"⬇"}),mi('data-x="noteExp" data-f="pdf"',"הדפסה / שמירה כ-PDF",{ic:"⬇"}),mi('data-x="noteExp" data-f="txt"',"ייצוא לקובץ טקסט",{ic:"⬇"}),T?mi('data-x="noteXls"',"ייצוא הטבלה ל-Excel",{ic:"⬇"}):"",canWrite&&canDel("notes",n)?mi('data-x="noteDel"',"מחיקת הפתק",{ic:"🗑",bad:true}):""],{end:true,sm:true,aria:"פעולות לפתק"}):""}</div>
    <fieldset${ro?" disabled":""} class="nf"><label class="f full">כותרת<input id="nt" value="${esc(d.title)}" placeholder="למשל: טלפונים חשובים"></label>
     <label class="f">קטגוריה<select id="nc"><option value="">ללא קטגוריה</option>${vals("notecats").map(c=>`<option value="${c._id}"${c._id===d.category_id?" selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
     <div class="f"><span>צבע</span><div class="swatches"><button type="button" data-nsw="" aria-pressed="${!d.color}" aria-label="צבע הקטגוריה" class="auto">א</button>${NOTE_COLORS.map(x=>`<button type="button" data-nsw="${x}" style="background:${x}" aria-label="צבע ${x}" aria-pressed="${x===d.color}"></button>`).join("")}</div></div>
@@ -2586,6 +2587,7 @@ function paintNote(){const d=noteDraft,ro=!canWrite,n=d.id?S.notes?.get(d.id):nu
      <div class="tbox tsheet"><table><thead><tr><th class="rn"></th>${T.cols.map((c,i)=>`<th><div class="hc"><input data-tc="${i}" value="${esc(c)}" aria-label="כותרת עמודה ${i+1}"${ro?" disabled":""}>${ro?"":`<button type="button" data-x="tDelCol" data-i="${i}" aria-label="מחיקת עמודה">×</button>`}</div></th>`).join("")}</tr></thead>
      <tbody>${T.rows.map((r,ri)=>`<tr><td class="rn">${ro?ri+1:`<button type="button" data-x="tDelRow" data-i="${ri}" aria-label="מחיקת שורה ${ri+1}" title="מחיקת שורה">${ri+1}</button>`}</td>${T.cols.map((_,ci)=>`<td><input data-tr="${ri}" data-tci="${ci}" value="${esc(r[ci]??"")}" aria-label="שורה ${ri+1} עמודה ${ci+1}"${ro?" disabled":""}></td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`
     :ro?"":`<button class="btn ghost addtab" data-x="tAdd">${ico("sheet")}הוספת טבלת נתונים לפתק</button>`}
+   ${noteFilesHTML(n,ro)}
    <p class="notice bad" id="nerr" hidden></p>
    <div class="row">${ro?"":`<button class="btn primary" data-x="noteSave">שמירה</button>`}<button class="btn" data-close>${ro?"סגירה":"ביטול"}</button>${n?.updated_date?`<span class="spacer"></span><span class="sub">עודכן ${esc(fmtTs(n.updated_date))}${names[n.updated_by]?" ע״י "+esc(names[n.updated_by]):""}</span>`:""}</div></div>`,"wide");
   const box=$("#modal");box.querySelectorAll("[data-nsw]").forEach(b=>b.onclick=()=>{readNote();noteDraft.color=b.dataset.nsw;paintNote()});
@@ -2601,6 +2603,37 @@ async function noteSave(btn){readNote();const d=noteDraft;if(!d.title.trim()){co
   const cut=fitNote(data);
   return busy(btn,async()=>{try{await save({col:"notes"},d.id||null,data);closeModal();noteDraft=null;toast(cut?`הפתק נשמר. הטבלה גדולה מדי – נשמרו ${data.table.rows.length} שורות ראשונות`:"הפתק נשמר")}catch(e){toast(e.message||"השמירה נכשלה")}})}
 const readF=(file,how)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>rej(new Error("לא ניתן לקרוא את "+file.name));how==='text'?fr.readAsText(file,'utf-8'):fr.readAsArrayBuffer(file)});
+/* ---------- מסמכים מצורפים לפתק (נשמרים ב-Drive של המערכת) ---------- */
+const fmtSize=b=>b>=1e6?(b/1e6).toFixed(1)+" MB":Math.max(1,Math.round(b/1e3))+" KB";
+const fileIco=m=>/pdf/.test(m)?"📕":/image/.test(m)?"🖼":/sheet|excel|csv/.test(m)?"📊":/word|document/.test(m)?"📄":"📎";
+function noteFilesHTML(n,ro){const F=(n&&n.files)||[];
+  return `<div class="nfiles"><div class="row" style="justify-content:space-between"><h3>מסמכים מצורפים${F.length?` <small class="sub">(${F.length})</small>`:""}</h3>${ro?"":`<label class="btn sm" tabindex="0">${ico("clip")}צירוף מסמך<input type="file" id="nfUp" multiple hidden></label>`}</div>
+   ${F.length?`<ul class="nflist">${F.map(f=>`<li><span class="fi" aria-hidden="true">${fileIco(f.mime||"")}</span><button type="button" class="lnk" data-x="nfOpen" data-id="${esc(f.id)}">${esc(f.name)}</button><small class="sub" dir="ltr">${fmtSize(f.size||0)}</small><span class="spacer"></span><button type="button" class="btn sm ghost" data-x="nfGet" data-id="${esc(f.id)}" aria-label="הורדת ${esc(f.name)}">${ico("download")}</button>${ro?"":`<button type="button" class="btn sm ghost" data-x="nfDel" data-id="${esc(f.id)}" aria-label="הסרת ${esc(f.name)}">×</button>`}</li>`).join("")}</ul>`
+     :`<p class="sub" style="margin:0">${ro?"אין מסמכים מצורפים.":"אפשר לצרף לפתק כל מסמך: PDF, Word, תמונה, Excel ועוד (עד 10MB לקובץ)."}</p>`}</div>`}
+const b64Of=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(new Error("לא ניתן לקרוא את "+f.name));r.readAsDataURL(f)});
+async function noteEnsureSaved(){readNote();const d=noteDraft;if(d.id)return d.id;
+  if(!d.title.trim()){const e=$("#nerr");e.textContent="כדי לצרף מסמך, תנו לפתק כותרת קודם";e.hidden=false;$("#nt").focus();return null}
+  const data={share:d.share,share_with:d.share==="some"?d.share_with:[],title:d.title.trim(),content:d.content,category_id:d.category_id,color:d.color,pinned:d.pinned?"נעוץ":"",file_name:d.file_name,table:d.table&&d.table.cols.length?{cols:d.table.cols,rows:d.table.rows}:null};
+  fitNote(data);d.id=await save({col:"notes"},null,data);return d.id}
+async function noteAttach(files){const big=files.find(f=>f.size>10e6);if(big)return toast(`${big.name}: הקובץ גדול מדי (עד 10MB)`);
+  let id;try{id=await noteEnsureSaved()}catch(e){return toast(e.message||"השמירה נכשלה")}if(!id)return;
+  let ok=0;for(const f of files){toast(`מעלה את ${f.name}…`);try{await call("noteFileUp",{note:id,name:f.name,mime:f.type||"application/octet-stream",data:await b64Of(f)});ok++}catch(e){toast(/unknown|לא מוכר|not a function|method/i.test(e.message||"")?"צירוף מסמכים עוד לא הופעל בשרת":(e.message||"ההעלאה נכשלה"))}}
+  if(ok){await syncNow();readNote();paintNote();toast(ok>1?`${ok} מסמכים צורפו לפתק`:"המסמך צורף לפתק")}}
+async function noteFileFetch(fid){const d=await call("noteFileGet",{note:noteDraft.id,id:fid});const bin=atob(d.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return{url:URL.createObjectURL(new Blob([u],{type:d.mime||"application/octet-stream"})),name:d.name}}
+async function noteFileOpen(fid,dl){try{const {url,name}=await noteFileFetch(fid);const a=document.createElement("a");a.href=url;if(dl)a.download=name;else{a.target="_blank";a.rel="noopener"}document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(e){toast(e.message||"לא ניתן לפתוח את הקובץ")}}
+/* ---------- ייצוא פתק: Word / PDF / טקסט ---------- */
+function noteExportHTML(d){const n=d.id?S.notes?.get(d.id):null,cat=S.notecats?.get(d.category_id),T=d.table,F=(n&&n.files)||[];
+  const meta=[cat?"קטגוריה: "+cat.name:"",n?.updated_date?"עודכן: "+fmtTs(n.updated_date):""].filter(Boolean).join(" · ");
+  return `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(d.title||"פתק")}</title><style>body{font-family:Arial,"Segoe UI",sans-serif;direction:rtl;color:#111;margin:32px;line-height:1.6}h1{font-size:22pt;margin:0 0 4px;border-bottom:4px solid ${esc(d.color||cat?.color||"#c99700")};padding-bottom:6px}.m{color:#555;font-size:10pt;margin:0 0 18px}.c{white-space:pre-wrap;font-size:12pt}table{border-collapse:collapse;margin-top:16px;width:100%}th,td{border:1px solid #999;padding:5px 8px;text-align:right;font-size:10.5pt}th{background:#eee}h2{font-size:13pt;margin:22px 0 6px}ul{margin:0;padding-right:20px}@media print{body{margin:0}}</style></head><body>
+   <h1>${esc(d.title||"פתק")}</h1>${meta?`<p class="m">${esc(meta)}</p>`:""}${d.content?`<div class="c">${esc(d.content)}</div>`:""}
+   ${T&&T.cols.length?`<table><thead><tr>${T.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${T.rows.map(r=>`<tr>${T.cols.map((_,i)=>`<td>${esc(r[i]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table>`:""}
+   ${F.length?`<h2>מסמכים מצורפים</h2><ul>${F.map(f=>`<li>${esc(f.name)}</li>`).join("")}</ul>`:""}</body></html>`}
+function noteExport(kind){readNote();const d=noteDraft,fn=(d.title||"פתק").replace(/[\\/:*?"<>|]/g,"_").slice(0,80);
+  const save_=(blob,ext)=>{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)};
+  if(kind==="doc")return save_(new Blob(["﻿"+noteExportHTML(d)],{type:"application/msword"}),".doc");
+  if(kind==="txt"){const T=d.table;const txt=[d.title,"",d.content||"",T&&T.cols.length?"\n"+[T.cols,...T.rows].map(r=>r.join("\t")).join("\n"):""].join("\n");return save_(new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8"}),".txt")}
+  const fr=document.createElement("iframe");fr.style.cssText="position:fixed;width:0;height:0;border:0;left:0;bottom:0";fr.setAttribute("aria-hidden","true");document.body.appendChild(fr);
+  const w=fr.contentWindow;w.document.open();w.document.write(noteExportHTML(d));w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){toast("לא ניתן לפתוח הדפסה")}setTimeout(()=>fr.remove(),60000)},250)}
 const cellStr=v=>v instanceof Date?(isNaN(v)?"":v.toLocaleDateString("he-IL")):v==null?"":String(v);
 async function fileToNotes(file){const name=file.name,ext=(name.split(".").pop()||"").toLowerCase(),base=name.replace(/\.[^.]+$/,"");
   if(file.size>8e6)throw new Error(`${name}: הקובץ גדול מדי (עד 8MB)`);
@@ -2647,6 +2680,11 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-x]"
   if(x==="noteSave")return noteSave(el);
   if(x==="noteDel"){if(el.dataset.sure!=="1"){el.dataset.sure="1";el.lastChild.textContent="ללחוץ שוב למחיקה";e.stopPropagation();el.closest("details").open=true;return}
     try{await del({col:"notes"},noteDraft.id);closeModal();noteDraft=null;toast("הפתק נמחק")}catch(err){toast(err.message)}return}
+  if(x==="noteExp")return noteExport(el.dataset.f);
+  if(x==="nfOpen")return noteFileOpen(id,false);
+  if(x==="nfGet")return noteFileOpen(id,true);
+  if(x==="nfDel"){if(el.dataset.sure!=="1"){el.dataset.sure="1";el.textContent="להסיר?";el.classList.add("bad");return}
+    try{await call("noteFileDel",{note:noteDraft.id,id});await syncNow();readNote();paintNote();toast("המסמך הוסר מהפתק")}catch(err){toast(err.message)}return}
   if(x==="noteXls"){readNote();const T=noteDraft.table;return download(noteDraft.title||"פתק",[T.cols,...T.rows],"פתק")}
   if(x==="tAdd"){readNote();noteDraft.table={cols:["עמודה 1","עמודה 2"],rows:[["",""],["",""]]};return paintNote()}
   if(x==="tKill"){readNote();noteDraft.table=null;return paintNote()}
@@ -2682,7 +2720,7 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-x]"
 });
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches?.('article[data-x="noteOpen"]')){e.preventDefault();noteOpen(e.target.dataset.id)}});
 document.addEventListener("input",e=>{if(e.target.id==="noteQ"){noteQ=e.target.value;clearTimeout(window.__nq);window.__nq=setTimeout(render,200)}});
-document.addEventListener("change",e=>{if(e.target.id==="noteFile"){const fs=[...e.target.files];e.target.value="";importNoteFiles(fs)}});
+document.addEventListener("change",e=>{if(e.target.id==="noteFile"){const fs=[...e.target.files];e.target.value="";importNoteFiles(fs)}if(e.target.id==="nfUp"){const fs=[...e.target.files];e.target.value="";if(fs.length)noteAttach(fs)}});
 
 const GPAL=["#2f6fdb","#7b4fd6","#0f9aa8","#d6457a","#e2743a","#0f8a5f","#c99700","#5b6bd6"];
 const hueOf=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return GPAL[h%GPAL.length]};
