@@ -376,6 +376,11 @@ nav.rail a .ct{background:var(--mc,var(--accent));color:#fff}
 .ntab th,.ntab td{padding:3px 6px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--line2);position:static;font-size:.78rem}
 .ntab th{color:var(--muted);background:transparent}
 .ntab small{display:block;color:var(--muted);padding:2px 6px}
+.tbox.edmode{overflow-x:auto}.edmode table{width:max-content;min-width:100%}.edmode td.edtd{padding:2px 3px}.edmode .edc{width:100%;min-width:90px;border:1px solid transparent;background:transparent;border-radius:6px;padding:5px 7px;font:inherit;color:inherit}
+.edmode select.edc{min-width:110px}.edmode input[type=checkbox].edc{width:18px;min-width:0;height:18px}.edmode input[type=date].edc{min-width:130px}
+.edmode .edc:hover{border-color:var(--line)}.edmode .edc:focus{outline:none;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.edmode .edc.saving{background:color-mix(in srgb,#f59e0b 14%,transparent)}.edmode .edc.saved{background:color-mix(in srgb,#16a34a 16%,transparent);transition:background .8s}.edmode .edc.err{border-color:#dc2626;background:color-mix(in srgb,#dc2626 10%,transparent)}
+.edmode tr.edrow:hover td{background:color-mix(in srgb,var(--accent) 4%,transparent)}.edmode td.edopen,.edmode th.edopen{width:34px;position:sticky;left:0;background:var(--card)}.edhint{margin:0 0 8px}
 .nfiles{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.nfiles h3{margin:0;font-size:1rem}.nflist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}.nflist li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px}.nflist li:hover{background:var(--raise)}.nflist .lnk{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-align:start;overflow-wrap:anywhere}.nflist .lnk:hover{text-decoration:underline}
 .noteed{display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--nc);margin:-22px -22px 0;padding:18px 22px 0;border-radius:18px 18px 0 0}
 .nf{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -968,7 +973,7 @@ const E={
    {k:"parent2_first_name",l:"שם פרטי האם",sec:"האם",al:["שםהאם","שםאם","אם","שםאמא","שםפרטיאם"]},{k:"parent2_last_name",l:"שם משפחה האם",sec:"האם",al:["משפחהאם"]},{k:"parent2_id",l:"ת.ז. האם",t:"id",sec:"האם",al:["תזאם","תזהאם","זהותאם"]},{k:"parent2_phone",l:"טלפון האם",t:"tel",sec:"האם",al:["טלפוןאם","ניידאם","טלאם","פלאפוןאם","ניידאמא","נייד2","טלפון2"]},
    {k:"mobile_from_registration",l:"נייד מהרישום",t:"tel",sec:"יצירת קשר",al:["נייד","טלפון"]},{k:"email",l:"אימייל",t:"email",sec:"יצירת קשר",al:["מייל"]},{k:"notes",l:"הערות",t:"area",sec:"יצירת קשר",al:["הערות","הערה","הערותנוספות"]}],
   cols:["_name","id_number","birth_date","_garden","teacher_name","symbol","city","neighborhood","_addr","_p1","parent1_phone","mobile_from_registration","is_active","_note"],
-  virt:{_name:{l:"שם מלא",v:r=>fullName(r),bold:1},_addr:{l:"כתובת",v:r=>[r.street,r.house_number].filter(Boolean).join(" ")+(r.apartment?" / "+r.apartment:"")},_p1:{l:"האב",v:r=>[r.parent1_first_name,r.parent1_last_name].filter(Boolean).join(" ")},_p2:{l:"האם",v:r=>[r.parent2_first_name,r.parent2_last_name].filter(Boolean).join(" ")},_garden:{l:"גן",v:r=>(r.garden_id&&S.gardens?.get(r.garden_id)?.name)||r.garden_name||""},_sym:{l:"סמל",v:r=>r.symbol?"סמל "+r.symbol:""}},
+  virt:{_name:{l:"שם מלא",v:r=>fullName(r),bold:1,edit:["first_name","last_name"]},_addr:{l:"כתובת",v:r=>[r.street,r.house_number].filter(Boolean).join(" ")+(r.apartment?" / "+r.apartment:""),edit:["street","house_number","apartment"]},_p1:{l:"האב",v:r=>[r.parent1_first_name,r.parent1_last_name].filter(Boolean).join(" "),edit:["parent1_first_name","parent1_last_name"]},_p2:{l:"האם",v:r=>[r.parent2_first_name,r.parent2_last_name].filter(Boolean).join(" "),edit:["parent2_first_name","parent2_last_name"]},_garden:{l:"גן",v:r=>(r.garden_id&&S.gardens?.get(r.garden_id)?.name)||r.garden_name||"",edit:["garden_id"]},_sym:{l:"סמל",v:r=>r.symbol?"סמל "+r.symbol:""}},
   filters:["city","is_active"],groups:[["_garden","לפי גן"],["_sym","לפי סמל"],["teacher_name","לפי גננת"],["neighborhood","לפי אזור"]],sort:"_name"},
  staff:{col:"staff",title:"אנשי צוות",one:"איש/אשת צוות",buckets:1,idField:"id_number",
   fields:[{k:"full_name",l:"שם מלא",req:1,al:["שם"]},{k:"id_number",l:"ת.ז.",t:"id",al:["תז","תעודתזהות"]},{k:"phone",l:"טלפון",t:"tel"},{k:"email",l:"אימייל",t:"email"},
@@ -997,6 +1002,23 @@ const E={
  invoices:{col:"invoices",title:"חשבוניות וקבלות",one:"מסמך",buckets:1,
   fields:[{k:"supplier_id",l:"ספק",req:1,...ref("suppliers")},{k:"doc_type",l:"סוג",t:"sel",opts:()=>["חשבונית","קבלה","חשבונית מס קבלה"]},{k:"invoice_number",l:"מספר מסמך",t:"mono"},{k:"invoice_date",l:"תאריך",t:"date"},{k:"amount",l:"סכום (₪)",t:"num"},{k:"status",l:"סטטוס",t:"sel",opts:()=>["ממתין לתשלום","שולם"]},{k:"notes",l:"הערות",t:"area"}],
   cols:["invoice_date","supplier_id","_from","doc_type","invoice_number","amount","status","_files","_note"],virt:{_files:{l:"קבצים",v:r=>(r.files||[]).length,html:r=>fileLinks(r.files)},_from:{l:"התקבל מ",v:r=>r.from_email||""}},filters:["supplier_id","status"],sort:"invoice_date",sortDir:-1,defaults:{status:"ממתין לתשלום",doc_type:"חשבונית"}},
+ registrations:{col:"registrations",title:"בקשות הרשמה",one:"בקשת הרשמה",buckets:1,idField:"id_number",mask:["id_number","parent1_id","parent2_id"],
+  fields:[
+   {k:"ref",l:"מספר בקשה",t:"mono",sec:"הבקשה",al:["מספרבקשה","אסמכתא"]},{k:"status",l:"סטטוס",t:"sel",opts:()=>REG_ST,sec:"הבקשה",al:["מצב"]},{k:"type",l:"סוג מסגרת",t:"sel",opts:()=>["גן","מעון יום","צהרון"],sec:"הבקשה",al:["סוג","מסגרת"]},
+   {k:"school_year",l:"שנת לימודים",sec:"הבקשה",al:["שנה","שנהל"]},{k:"age_group",l:"שכבת גיל",t:"sel",opts:()=>REG_AGES,sec:"הבקשה",al:["שכבה","כיתה","גיל"]},{k:"garden_id",l:"שובצה לגן",...ref("gardens"),sec:"הבקשה",al:["גן","שיבוץ","גןמשובץ"]},
+   {k:"submitted_at",l:"התקבלה",t:"dt",sec:"הבקשה",al:["תאריךהגשה","התקבלה","תאריך"]},{k:"source",l:"מקור",sec:"הבקשה",list:()=>uniq("registrations","source")},
+   {k:"first_name",l:"שם פרטי",req:1,sec:"פרטי הילדה",al:["שםפרטי","שםהילדה","שם"]},{k:"last_name",l:"שם משפחה",req:1,sec:"פרטי הילדה",al:["שםמשפחה","משפחה"]},{k:"id_number",l:"ת.ז.",t:"id",sec:"פרטי הילדה",al:["תז","תעודתזהות","מספרזהות"]},
+   {k:"birth_date",l:"תאריך לידה",t:"date",sec:"פרטי הילדה",al:["תלידה","לידה"]},{k:"prev_framework",l:"מסגרת קודמת",sec:"פרטי הילדה"},{k:"siblings",l:"אחיות ברשת",sec:"פרטי הילדה",al:["אחיות"]},
+   {k:"health_notes",l:"בריאות",t:"area",sec:"פרטי הילדה",al:["בריאות","מצבבריאותי"]},{k:"allergies",l:"אלרגיות",sec:"פרטי הילדה",al:["אלרגיה"]},
+   {k:"city",l:"עיר",sec:"כתובת",list:()=>uniq("registrations","city"),al:["ישוב"]},{k:"area",l:"אזור מבוקש",sec:"כתובת",list:()=>uniq("registrations","area"),al:["אזור"]},{k:"neighborhood",l:"שכונה",sec:"כתובת",list:()=>uniq("registrations","neighborhood")},
+   {k:"street",l:"רחוב",sec:"כתובת",al:["כתובת"]},{k:"house_number",l:"מספר בית",sec:"כתובת",al:["מסבית","בית"]},{k:"apartment",l:"דירה",sec:"כתובת"},
+   {k:"parent1_first_name",l:"שם פרטי האב",sec:"האב",al:["שםהאב","שםאב","אב"]},{k:"parent1_last_name",l:"שם משפחה האב",sec:"האב",al:["משפחהאב"]},{k:"parent1_id",l:"ת.ז. האב",t:"id",sec:"האב",al:["תזאב","תזהאב"]},{k:"parent1_phone",l:"טלפון האב",t:"tel",sec:"האב",al:["טלפוןאב","ניידאב","טלאב"]},
+   {k:"parent2_first_name",l:"שם פרטי האם",sec:"האם",al:["שםהאם","שםאם","אם"]},{k:"parent2_last_name",l:"שם משפחה האם",sec:"האם",al:["משפחהאם"]},{k:"parent2_id",l:"ת.ז. האם",t:"id",sec:"האם",al:["תזאם","תזהאם"]},{k:"parent2_phone",l:"טלפון האם",t:"tel",sec:"האם",al:["טלפוןאם","ניידאם","טלאם"]},
+   {k:"email",l:"מייל",t:"email",sec:"יצירת קשר",al:["אימייל","דואל"]},{k:"emergency_name",l:"איש קשר לחירום",sec:"יצירת קשר"},{k:"emergency_phone",l:"טלפון חירום",t:"tel",sec:"יצירת קשר"},
+   {k:"parent_notes",l:"הערות ההורים",t:"area",sec:"הערות"},{k:"office_note",l:"הערת משרד",t:"area",sec:"הערות",al:["הערה","הערות","הערתמשרד"]}],
+  cols:["ref","_name","id_number","age_group","type","city","area","garden_id","status","parent1_phone","email","submitted_at","_note"],
+  virt:{_name:{l:"שם התלמידה",v:r=>[r.first_name,r.last_name].filter(Boolean).join(" "),bold:1,edit:["first_name","last_name"]}},
+  filters:["status","type","age_group","city","garden_id"],groups:[["status","לפי סטטוס"],["garden_id","לפי גן"],["city","לפי עיר"],["age_group","לפי שכבה"]],sort:"submitted_at",sortDir:-1,defaults:{status:"חדשה",type:"גן"}},
 };
 const collapseDup=t=>String(t||"").trim().split(/\s+/).filter((w,i,a)=>w&&w!==a[i-1]).join(" ");
 const cleanLast=last=>{const L=collapseDup(last),w=L.split(" ");if(w.length%2===0&&w.length>1&&w.slice(0,w.length/2).join(" ")===w.slice(w.length/2).join(" "))return w.slice(0,w.length/2).join(" ");return L};
@@ -1035,6 +1057,7 @@ async function retry(fn){for(let a=0;;a++){try{return await fn()}catch(e){if(a<2
 async function save(def,id,data,expect){
   const ref=db.collection(def.col).doc(id||undefined);const body={...data};delete body._id;
   if(def.col==="children"&&("first_name" in body||"last_name" in body||!id)){const base={...(id&&S.children?.get(id)||{}),...body};body.full_name=nameJoin(base.first_name,base.last_name)}
+  if(def.col==="registrations"&&!id){body.status=body.status||"חדשה";body.submitted_at=body.submitted_at||new Date().toISOString();body.source=body.source||"משרד";body.ref=body.ref||("M"+Date.now().toString(36).toUpperCase().slice(-6)+Math.floor(Math.random()*36).toString(36).toUpperCase());if(!body.school_year)try{body.school_year=regCfg().year||""}catch(e){}}
   if(def.col==="tasks"&&"remind_at" in body&&(!id||body.remind_at!==(S.tasks?.get(id)?.remind_at||"")))body.reminded=false;
   await retry(()=>id?ref.update(body,expect&&Object.keys(expect).length?expect:null):ref.set(body));
   return ref.id;
@@ -1121,6 +1144,53 @@ function filtered(key,def,pre){
   }).sort((a,b)=>{const g=sortKeyOf(def,u.sort.k,keyOf),x=g(a),y=g(b);const nx=Number(x),ny=Number(y);return (x!==""&&y!==""&&!isNaN(nx)&&!isNaN(ny)?nx-ny:x.localeCompare(y,"he"))*u.sort.d});
 }
 const LISTS={};
+/* ---------- עריכה בתוך הטבלה: כל תא הוא שדה, נשמר מיד, תומך בהדבקה מאקסל ---------- */
+function edCell(def,r,k,key){const f=def.fields.find(x=>x.k===k);if(!f)return esc(r[k]??"");const v=r[k],id=`ed_${key}_${r._id}_${k}`,lab=esc(f.l+" – "+(recTitle(def,r)||""));
+  const a=`id="${id}" class="edc" data-k="${k}" aria-label="${lab}"`;
+  if(def.mask?.includes(k)&&v&&!revealed.has(r._id+k))return `<span class="mono">•••••${esc(String(v).slice(-4))}</span> <button class="reveal" data-reveal="${r._id+k}">הצג</button>`;
+  if(f.t==="bool")return `<input type="checkbox" ${a}${isOn(v)?" checked":""}>`;
+  if(f.t==="sel"||f.t==="ref"){const o=f.t==="ref"?vals(f.col).sort((x,y)=>String(f.lab(x)).localeCompare(String(f.lab(y)),"he")).map(x=>[x._id,f.lab(x)]):(f.opts?.()||[]).map(x=>Array.isArray(x)?x:[x,x]);
+    if(v&&!o.some(x=>String(x[0])===String(v)))o.unshift([v,f.t==="ref"?"(לא נמצא)":v]);
+    return `<select ${a} data-nocbx><option value="">—</option>${o.map(([x,l])=>`<option value="${esc(x)}"${String(x)===String(v??"")?" selected":""}>${esc(l)}</option>`).join("")}</select>`}
+  if(f.t==="date")return `<input type="date" ${a} value="${esc(v||"")}">`;
+  if(f.t==="dt"||f.t==="ts")return `<span class="mono sub">${esc(fmtTs(v))}</span>`;
+  const txt=f.t==="multi"||f.t==="emails"?(Array.isArray(v)?v:String(v||"").split(/[,;]+/).filter(Boolean)).join(", "):String(v??"");
+  const ltr=["tel","id","mono","num","email","emails"].includes(f.t);
+  return `<input ${a} value="${esc(txt)}"${ltr?' dir="ltr"':""}${f.t==="tel"?' inputmode="tel"':f.t==="num"?' inputmode="decimal"':""}${f.list?` list="dl_${key}_${k}"`:""}${f.req?' required':""}>`}
+function edVal(def,k,raw){const f=def.fields.find(x=>x.k===k);if(!f)return undefined;
+  if(f.t==="bool")return !!raw;const t=String(raw??"").trim();
+  if(t==="")return f.t==="multi"||f.t==="emails"?[]:"";
+  if(f.t==="sel"){const o=(f.opts?.()||[]).map(x=>Array.isArray(x)?x:[x,x]);const m=o.find(x=>String(x[0])===t||String(x[1])===t);return m?m[0]:t}
+  return coerce(def,{[k]:t})[k]}
+async function edSaveRec(def,id,ch){const r=S[def.col]?.get(id);if(!r)return 0;const out={},ex={};
+  for(const[k,v]of Object.entries(ch)){if(v===undefined)continue;const f=def.fields.find(x=>x.k===k);if(f?.req&&(v===""||v==null))continue;if(same(v,r[k]??(f?.t==="multi"?[]:"")))continue;out[k]=v;ex[k]=r[k]??""}
+  if(!Object.keys(out).length)return 0;await save(def,id,out,ex);return Object.keys(out).length}
+document.addEventListener("change",async e=>{const t=e.target;if(!t.classList?.contains("edc"))return;const tr=t.closest("[data-erow]");if(!tr)return;
+  const[key,id]=tr.dataset.erow.split("|"),L=LISTS[key];if(!L)return;const def=L.def,k=t.dataset.k,f=def.fields.find(x=>x.k===k),r=S[def.col]?.get(id);if(!r)return;
+  const v=edVal(def,k,t.type==="checkbox"?t.checked:t.value);
+  if(v===undefined){toast(`"${t.value}" לא נמצא ב${f.l}`);t.value=f.t==="ref"?"":String(r[k]??"");return}
+  if(f.req&&v===""){toast(`${f.l} – שדה חובה`);t.value=String(r[k]??"");return}
+  t.classList.remove("saved","err");t.classList.add("saving");
+  try{await edSaveRec(def,id,{[k]:v});t.classList.remove("saving");t.classList.add("saved");setTimeout(()=>t.classList.remove("saved"),1400)}
+  catch(err){t.classList.remove("saving");t.classList.add("err");toast(err.message||"השמירה נכשלה")}});
+document.addEventListener("keydown",e=>{const t=e.target;if(!t.classList?.contains("edc"))return;
+  const down=e.key==="Enter"||(e.key==="ArrowDown"&&t.tagName!=="SELECT"),up=e.key==="ArrowUp"&&t.tagName!=="SELECT";if(!down&&!up)return;e.preventDefault();
+  let tr=t.closest("tr");do{tr=down?tr.nextElementSibling:tr.previousElementSibling}while(tr&&!tr.dataset.erow);
+  const n=tr?.querySelector(`.edc[data-k="${t.dataset.k}"]`);if(t.tagName==="INPUT"&&t.type!=="checkbox")t.dispatchEvent(new Event("change",{bubbles:true}));if(n){n.focus();n.select?.()}});
+document.addEventListener("paste",async e=>{const t=e.target;if(!t.classList?.contains("edc"))return;const txt=e.clipboardData?.getData("text/plain")||"";if(!/[\t\n]/.test(txt.replace(/\r?\n$/,"")))return;
+  e.preventDefault();const tr0=t.closest("[data-erow]");const[key]=tr0.dataset.erow.split("|"),L=LISTS[key];if(!L)return;const def=L.def;
+  const grid=txt.replace(/\r/g,"").replace(/\n$/,"").split("\n").map(l=>l.split("\t"));
+  const rows=[...tr0.closest("tbody").querySelectorAll("tr[data-erow]")],r0=rows.indexOf(tr0);
+  const keys=[...tr0.querySelectorAll(".edc,[data-reveal]")].map(x=>x.dataset.k||def.mask?.find(m=>x.dataset.reveal?.endsWith(m))||null),c0=keys.indexOf(t.dataset.k);
+  const tasks=[];let cells=0,bad=0;
+  grid.forEach((line,i)=>{const tr=rows[r0+i];if(!tr)return;const id=tr.dataset.erow.split("|")[1],ch={};
+    line.forEach((raw,j)=>{const k=keys[c0+j];if(!k)return;const v=edVal(def,k,raw);if(v===undefined){bad++;return}ch[k]=v;cells++});
+    if(Object.keys(ch).length)tasks.push(()=>edSaveRec(def,id,ch))});
+  if(!tasks.length)return toast("אין תאים להדבקה כאן");
+  toast(`מדביקה ${cells} תאים…`);const fail=await pool(tasks,()=>{});
+  toast(fail?`הודבק, עם ${fail} שורות שלא נשמרו`:`הודבקו ${cells} תאים ב-${tasks.length} שורות${bad?` (${bad} ערכים לא זוהו ודולגו)`:""}`);
+  if(grid.length>rows.length-r0)setTimeout(()=>toast(`${grid.length-(rows.length-r0)} שורות מההדבקה לא נכנסו – אין מספיק שורות בטבלה. להוספת שורות חדשות משתמשים בקליטה מ-Excel.`),2600)});
+
 function listHTML(key,opts={}){
   const def=opts.def||defOf(key);const u=ui(key,def);LISTS[key]={def,opts};const fk=opts.formKey||key;
   if(!ready.has(def.col))return `<div class="tbox"><div class="empty"><span class="spin"></span><b>טוען…</b></div></div>`;
@@ -1131,25 +1201,28 @@ function listHTML(key,opts={}){
     let opts2=f.t==="bool"?[["true","פעילים"],["false","לא פעילים"]]:f.t==="ref"?vals(f.col).map(o=>[o._id,f.lab(o)]):f.t==="sel"||f.t==="multi"?(f.opts?.()||[]).map(o=>Array.isArray(o)?o:[o,o]):uniq(def.col,k).map(o=>[o,o]);
     return `<select data-flt="${key}|${k}" aria-label="${esc(f.l)}"><option value="">${f.t==="bool"?"כל הסטטוסים":"כל ה"+esc(f.l)}</option>${opts2.map(([v,l])=>`<option value="${esc(v)}"${u.f[k]===v?" selected":""}>${esc(l)}</option>`).join("")}</select>`}).join("");
   const groups=def.groups?`<div class="seg">${[["","הכל"],...def.groups].map(([k,l])=>`<button data-grp="${key}|${k}" aria-pressed="${u.group===k}">${l}</button>`).join("")}</div>`:"";
-  const w=canWrite&&!opts.readonly,selOn=w&&!opts.noselect;
+  const w=canWrite&&!opts.readonly,selOn=w&&!opts.noselect,ed=w&&!opts.noedit&&!!u.edit;
   [...u.sel].forEach(id=>{if(!S[def.col]?.has(id))u.sel.delete(id)});
   const nCf=Object.values(u.cf).filter(v=>String(v).trim()).length;
   const newBtn=w&&!opts.nonew?`<button class="btn primary" data-act="new" data-key="${fk}"${opts.preset?` data-preset="${esc(JSON.stringify(opts.preset))}"`:""}>+ ${esc(def.one)}</button>`:"";
-  const actMenu=menuHTML("פעולות",[w&&opts.importable!==false?mi(`data-act="import" data-key="${fk}"`,"קליטה והשוואה מ-Excel",{ic:"⬆"}):"",mi(`data-act="export" data-key="${key}"`,"ייצוא ל-Excel",{ic:"⬇"}),...(opts.menu||[])],{end:true});
+  const actMenu=menuHTML("Excel",[mi(`data-act="export" data-key="${key}"`,`ייצוא ל-Excel (${list.length.toLocaleString("he-IL")} שורות, כל השדות)`,{ic:"⬇"}),w&&opts.importable!==false?mi(`data-act="import" data-key="${fk}" data-list="${key}"`,"קליטה והשוואה מ-Excel (הוספה, עדכון והשוואה)",{ic:"⬆"}):"",w&&opts.importable!==false?mi(`data-act="tmpl" data-key="${key}"`,"הורדת תבנית ריקה לקליטה",{ic:"▦"}):"",...(opts.menu||[])],{end:true});
+  const edBtn=w&&!opts.noedit?`<button class="btn${ed?" primary":""}" data-lt="edit|${key}" aria-pressed="${ed}">${ico(ed?"check":"edit")}${ed?"סיום עריכה":"עריכה בטבלה"}</button>`:"";
   const viewMenu=menuHTML("תצוגה",[mi(`data-lt="flt|${key}"`,`סינון לפי עמודה${nCf?` (${nCf} פעילים)`:""}`,{ic:"⌕",pressed:!!(u.flt||nCf)}),mi(`data-act="cols" data-key="${key}"`,"בחירה וסידור עמודות",{ic:"▥"}),mi(`data-lt="dense|${key}"`,"תצוגה צפופה",{ic:"≡",pressed:!!u.dense}),
     `<div class="mzoom" role="group" aria-label="גודל הטבלה"><span>גודל</span><button type="button" data-lt="zout|${key}" aria-label="הקטנה">−</button><button type="button" data-lt="zreset|${key}" aria-label="גודל רגיל">${Math.round(u.zoom*100)}%</button><button type="button" data-lt="zin|${key}" aria-label="הגדלה">+</button></div>`,
     mi(`data-lt="max|${key}"`,u.max?"יציאה ממסך מלא":"מסך מלא",{ic:"⤢"})],{end:true});
-  const tools=`<div class="bar lbar">${newBtn}<input class="search" type="search" id="q_${key}" data-q="${key}" placeholder="חיפוש…" value="${esc(u.q)}" aria-label="חיפוש">${groups}${filters}${opts.tools||""}<span class="sub num">${list.length.toLocaleString("he-IL")} רשומות</span><span class="spacer"></span>${nCf?`<button class="btn sm" data-lt="flt|${key}">ניקוי ${nCf} סינונים</button>`:""}${u.max?`<button class="btn sm" data-lt="max|${key}">✕ סגירת מסך מלא</button>`:""}${actMenu}${viewMenu}</div>`;
-  const fbar="";
+  const tools=`<div class="bar lbar">${newBtn}<input class="search" type="search" id="q_${key}" data-q="${key}" placeholder="חיפוש…" value="${esc(u.q)}" aria-label="חיפוש">${groups}${filters}${opts.tools||""}<span class="sub num">${list.length.toLocaleString("he-IL")} רשומות</span><span class="spacer"></span>${nCf?`<button class="btn sm" data-lt="flt|${key}">ניקוי ${nCf} סינונים</button>`:""}${u.max?`<button class="btn sm" data-lt="max|${key}">✕ סגירת מסך מלא</button>`:""}${edBtn}${actMenu}${viewMenu}</div>`;
+  const fbar=ed?`<p class="notice info edhint">${ico("edit")} <span>לוחצים על תא ומקלידים – השינוי נשמר מיד. <b>Enter</b> או החצים עוברים בין השורות. אפשר להעתיק כמה תאים מאקסל ולהדביק (<b>Ctrl+V</b>) החל מכל תא.</span></p>`:"";
   const bulk=selOn&&u.sel.size?`<div class="bulk" role="region" aria-label="פעולות על רשומות שנבחרו"><b>${u.sel.size} נבחרו</b><button class="btn sm" data-bulkl="upd|${key}">עדכון שדה לכולן</button><button class="btn sm" data-bulkl="exp|${key}">ייצוא הנבחרות</button>${opts.bulkTools?opts.bulkTools(u.sel):""}${!opts.nodelete&&canWrite&&(isAdmin||delPol(delGroup(def.col))!=="admin")?`<button class="btn sm bad" data-bulkl="del|${key}">מחיקה</button>`:""}<span class="spacer"></span><button class="btn sm ghost" data-bulkl="clr|${key}">ניקוי הבחירה</button></div>`:"";
   const wrap=h=>`<div class="tbl-wrap${u.max?" max":""}" data-list="${key}">${h}</div>`;
   if(!vals(def.col).length&&!opts.pre)return wrap(tools+`<div class="tbox"><div class="empty"><b>עדיין אין ${esc(def.title)}</b>${w?`אפשר להוסיף ${esc(def.one)} ידנית או לטעון קובץ Excel.`:""}</div></div>`);
   const allSel=selOn&&list.length&&list.every(r=>u.sel.has(r._id));
-  const head=`<thead><tr>${selOn?`<th class="ck"><input type="checkbox" data-selall="${key}"${allSel?" checked":""} aria-label="בחירת כל הרשומות המסוננות"></th>`:""}${cols.map(k=>`<th draggable="true" data-col="${key}|${k}" style="${u.w[k]?`width:${u.w[k]}px;min-width:${u.w[k]}px;max-width:${u.w[k]}px`:""}"${u.sort.k===k?` aria-sort="${u.sort.d>0?"ascending":"descending"}"`:""}><span class="thl" data-sort="${key}|${k}" role="button" tabindex="0">${esc(colLabelOf(def,k))}</span><span class="rz" data-rz="${key}|${k}" aria-hidden="true"></span></th>`).join("")}${opts.rowActions?`<th>${esc(opts.actionsLabel||"")}</th>`:""}</tr>
-   ${u.flt||nCf?`<tr class="flt">${selOn?"<th></th>":""}${cols.map(k=>`<th><input id="cf_${key}_${k}" data-cf="${key}|${k}" value="${esc(u.cf[k]||"")}" placeholder="סינון…" aria-label="סינון ${esc(colLabelOf(def,k))}"></th>`).join("")}${opts.rowActions?"<th></th>":""}</tr>`:""}</thead>`;
+  if(ed){const ex=[];cols.forEach(k=>{const v=def.virt?.[k];(v?(v.edit||[]):[k]).forEach(x=>{if(x!=="_note"&&def.fields.some(f=>f.k===x)&&!ex.includes(x))ex.push(x)})});cols.length=0;cols.push(...ex)}
+  const head=`<thead><tr>${selOn?`<th class="ck"><input type="checkbox" data-selall="${key}"${allSel?" checked":""} aria-label="בחירת כל הרשומות המסוננות"></th>`:""}${cols.map(k=>`<th draggable="true" data-col="${key}|${k}" style="${u.w[k]?`width:${u.w[k]}px;min-width:${u.w[k]}px;max-width:${u.w[k]}px`:""}"${u.sort.k===k?` aria-sort="${u.sort.d>0?"ascending":"descending"}"`:""}><span class="thl" data-sort="${key}|${k}" role="button" tabindex="0">${esc(colLabelOf(def,k))}</span><span class="rz" data-rz="${key}|${k}" aria-hidden="true"></span></th>`).join("")}${ed?`<th class="edopen"></th>`:opts.rowActions?`<th>${esc(opts.actionsLabel||"")}</th>`:""}</tr>
+   ${u.flt||nCf?`<tr class="flt">${selOn?"<th></th>":""}${cols.map(k=>`<th><input id="cf_${key}_${k}" data-cf="${key}|${k}" value="${esc(u.cf[k]||"")}" placeholder="סינון…" aria-label="סינון ${esc(colLabelOf(def,k))}"></th>`).join("")}${ed||opts.rowActions?"<th></th>":""}</tr>`:""}</thead>`;
   const cell=(r,k)=>def.virt?.[k]?.note&&w?`<td class="notec" data-note="${key}|${r._id}">${show(def,r,k)}</td>`:`<td${u.w[k]?` style="max-width:${u.w[k]}px"`:""}>${show(def,r,k)}</td>`;
-  const row=r=>`<tr class="click${u.sel.has(r._id)?" sel":""}" tabindex="0" data-open="${fk}|${r._id}">${selOn?`<td class="ck"><input type="checkbox" data-selr="${key}|${r._id}"${u.sel.has(r._id)?" checked":""} aria-label="בחירה"></td>`:""}${cols.map(k=>cell(r,k)).join("")}${opts.rowActions?`<td>${opts.rowActions(r)}</td>`:""}</tr>`;
-  let body,pager="";const span=cols.length+(opts.rowActions?1:0)+(selOn?1:0);
+  const row=r=>ed?`<tr class="edrow${u.sel.has(r._id)?" sel":""}" data-erow="${key}|${r._id}">${selOn?`<td class="ck"><input type="checkbox" data-selr="${key}|${r._id}"${u.sel.has(r._id)?" checked":""} aria-label="בחירה"></td>`:""}${cols.map(k=>`<td class="edtd">${edCell(def,r,k,key)}</td>`).join("")}<td class="edopen"><button type="button" class="btn sm ghost" data-open="${fk}|${r._id}" title="פתיחת הטופס המלא" aria-label="פתיחת הטופס המלא של ${esc(recTitle(def,r)||"")}">${ico("chevron")}</button></td></tr>`
+    :`<tr class="click${u.sel.has(r._id)?" sel":""}" tabindex="0" data-open="${fk}|${r._id}">${selOn?`<td class="ck"><input type="checkbox" data-selr="${key}|${r._id}"${u.sel.has(r._id)?" checked":""} aria-label="בחירה"></td>`:""}${cols.map(k=>cell(r,k)).join("")}${opts.rowActions?`<td>${opts.rowActions(r)}</td>`:""}</tr>`;
+  let body,pager="";const span=cols.length+(ed?1:opts.rowActions?1:0)+(selOn?1:0);
   if(!list.length)body=`<tr><td colspan="${span}"><div class="empty"><b>אין תוצאות</b>אין רשומות שמתאימות לחיפוש ולסינון.</div></td></tr>`;
   else{let L2=list,gk=null,gc=null;
     if(u.group){gk=new Map();list.forEach(r=>gk.set(r,String(show(def,r,u.group,true)||"ללא שיוך")));gc=new Map();gk.forEach(k=>gc.set(k,(gc.get(k)||0)+1));
@@ -1157,7 +1230,8 @@ function listHTML(key,opts={}){
     const pages=Math.ceil(L2.length/PAGE);u.page=Math.max(0,Math.min(u.page,pages-1));const sl=L2.slice(u.page*PAGE,(u.page+1)*PAGE);let last=null;
     body=sl.map(r=>{if(!gk)return row(r);const k=gk.get(r);const h=k!==last?`<tr class="grp"><td colspan="${span}">${esc(k)}<span>${gc.get(k)}</span></td></tr>`:"";last=k;return h+row(r)}).join("");
     if(pages>1)pager=`<div class="pager"><button class="btn sm" data-page="${key}|-1"${u.page?"":" disabled"}>הקודם</button><span>${u.page*PAGE+1}–${Math.min(L2.length,(u.page+1)*PAGE)} מתוך ${L2.length}</span><button class="btn sm" data-page="${key}|1"${u.page<pages-1?"":" disabled"}>הבא</button></div>`}
-  return wrap(tools+fbar+bulk+`<div class="tbox${u.dense?" dense":""}" style="--zoom:${u.zoom}"><table>${head}<tbody>${body}</tbody></table></div>`+pager);
+  const dls=ed?cols.map(k=>def.fields.find(f=>f.k===k)).filter(f=>f&&f.list).map(f=>`<datalist id="dl_${key}_${f.k}">${(f.list()||[]).filter(Boolean).slice(0,300).map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`).join(""):"";
+  return wrap(tools+fbar+bulk+dls+`<div class="tbox${u.dense?" dense":""}${ed?" edmode":""}" style="--zoom:${u.zoom}"><table>${head}<tbody>${body}</tbody></table></div>`+pager);
 }
 const menuHTML=(label,items,o={})=>{const it=items.filter(Boolean);if(!it.length)return"";return `<details class="menu${o.end?" end":""}"><summary class="btn${o.sm?" sm":""}" aria-label="${esc(o.aria||label)}">${label} <span aria-hidden="true" class="car">▾</span></summary><div class="mnu" role="menu">${it.join("")}</div></details>`};
 let mi=(attrs,label,o={})=>`<button type="button" class="mi${o.bad?" bad":""}" role="menuitem" ${attrs}${o.pressed!=null?` aria-pressed="${o.pressed}"`:""}${o.dis?" disabled":""}>${o.ic?`<span class="mic" aria-hidden="true">${o.ic}</span>`:""}${label}</button>`;
@@ -1165,6 +1239,7 @@ const svgI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;hei
 function listTool(a,key){const L=LISTS[key];if(!L)return;const u=ui(key,L.def);
   if(a==="flt"){u.flt=!u.flt;if(!u.flt)u.cf={}}
   if(a==="dense")u.dense=!u.dense;
+  if(a==="edit"){u.edit=!u.edit;if(u.edit)u.page=0}
   if(a==="zin")u.zoom=Math.min(1.6,Math.round((u.zoom+.1)*10)/10);
   if(a==="zout")u.zoom=Math.max(.6,Math.round((u.zoom-.1)*10)/10);
   if(a==="zreset")u.zoom=1;
@@ -1327,12 +1402,12 @@ function coerce(def,o){const out={};for(const[k,v]of Object.entries(o)){const f=
 
 let W=null;
 const same=(a,b)=>JSON.stringify(a??"")===JSON.stringify(b??"");
-const recTitle=(def,r)=>def.col==="children"?fullName(r):(r.full_name||r.name||r.title||"");
-async function importFlow(key){
+const recTitle=(def,r)=>def.col==="children"?fullName(r):def.col==="registrations"?[r.first_name,r.last_name].filter(Boolean).join(" "):(r.full_name||r.name||r.title||"");
+async function importFlow(key,scope){
   const def=defOf(key);const file=await pickFile(".xlsx,.xls,.csv");if(!file)return;
   let X;try{X=await readSheetX(file)}catch(e){toast("לא ניתן לקרוא את הקובץ");return}
   const p=parseSheet(X.aoa,def,X.fills);if(!p.rows.length){toast("לא נמצאו שורות נתונים בקובץ");return}
-  W={key,def,file:file.name,...p,step:"map",matchBy:[def.idField,...def.fields.filter(f=>f.req).map(f=>f.k),"full_name"].find(k=>k&&p.map.includes(k))||p.map.find(Boolean)||"",tab:"new",page:0};
+  W={key,def,file:file.name,...p,pre:scope?.pre||null,preset:scope?.preset||null,step:"map",matchBy:[def.idField,...def.fields.filter(f=>f.req).map(f=>f.k),"full_name"].find(k=>k&&p.map.includes(k))||p.map.find(Boolean)||"",tab:"new",page:0};
   wRender();
 }
 function wCell(c,ri){const raw=String(W.rows[ri][c]??"").trim(),cl=W.color[c];if(!cl||!cl.on)return raw;const f=W.rf[ri][c]||"";
@@ -1349,6 +1424,7 @@ function wBuild(){
       o[k]=o[k]!==undefined&&o[k]!==""?o[k]+(f&&(f.t==="area"||k==="row_note")?" · ":" ")+v:v});
     Object.assign(o,W.fix[i]||{});
     const r=coerce(def,o);
+    if(W.preset)Object.entries(W.preset).forEach(([pk,pv])=>{if(r[pk]==null||r[pk]==="")r[pk]=pv});
     if(def.col==="children"&&o.full_name)r.full_name=String(o.full_name).trim();
     if(o.row_note)r.row_note=String(o.row_note);
     const k=matchBy==="full_name"&&def.col==="children"?(r.full_name||[r.first_name,r.last_name].filter(Boolean).join(" ")).toLowerCase():keyOf(r);
@@ -1361,7 +1437,7 @@ function wBuild(){
     const diffs=Object.keys(r).filter(f=>f!=="full_name"&&!same(r[f],ex[f])).map(f=>({f,from:ex[f],to:r[f],on:true}));
     (diffs.length?out.changed:out.same).push({i,r,ex,diffs,on:diffs.length>0,note:ex.row_note||""});
   });
-  sys.forEach((r,k)=>{if(!seen.has(k))out.missing.push({r,ex:r,on:false,note:r.row_note||""})});
+  sys.forEach((r,k)=>{if(!seen.has(k)&&(!W.pre||W.pre(r)))out.missing.push({r,ex:r,on:false,note:r.row_note||""})});
   W.res=out;W.step="diff";if(!W.keepTab)W.tab=out.changed.length?"changed":out.new.length?"new":out.invalid.length?"invalid":"same";W.keepTab=false;W.page=0;
 }
 function wFieldLabel(k){return W.def.fields.find(f=>f.k===k)?.l||(k==="full_name"?"שם מלא":k)}
@@ -1409,7 +1485,7 @@ function wRender(){
 }
 async function wApply(){
   const{def,res:R}=W;const hasActive=def.fields.some(f=>f.k==="is_active");const tasks=[];
-  [...R.new,...R.invalid].filter(x=>x.on).forEach(x=>tasks.push(()=>save(def,null,{...x.r,...(x.note?{row_note:x.note}:{})})));
+  [...R.new,...R.invalid].filter(x=>x.on).forEach(x=>tasks.push(()=>save(def,null,{...(W.preset||{}),...x.r,...(x.note?{row_note:x.note}:{})})));
   R.changed.forEach(x=>{const ch={},ex={};if(x.on)x.diffs.filter(d=>d.on).forEach(d=>{ch[d.f]=d.to;ex[d.f]=x.ex[d.f]??""});if(x.note!==(x.ex.row_note||"")){ch.row_note=x.note;ex.row_note=x.ex.row_note||""}if(Object.keys(ch).length)tasks.push(()=>save(def,x.ex._id,ch,ex))});
   R.same.forEach(x=>{if(x.note!==(x.ex.row_note||""))tasks.push(()=>save(def,x.ex._id,{row_note:x.note}))});
   R.missing.forEach(x=>{const ch={};if(x.note!==(x.ex.row_note||""))ch.row_note=x.note;
@@ -1563,8 +1639,8 @@ PAGES.gardens=()=>{
   const parts=inst.node?inst.node.split("\u0001").filter(Boolean):[];const leaf=parts.length&&S.gardens?.get(parts.at(-1));
   const title=!inst.node?"כל המוסדות":leaf?leaf.name:parts.join(" · ");
   const views=[["gardens","גנים",gs.length],["staff","אנשי צוות",vals("staff").filter(s=>gids.has(s.garden_id)).length],["children","ילדים",kidIds.size]];
-  const body=inst.view==="staff"?listHTML("inst_s",{def:defOf("staff"),formKey:"staff",pre:s=>gids.has(s.garden_id),preset:leaf?{garden_id:leaf._id}:null,importable:false})
-    :inst.view==="children"?listHTML("inst_c",{def:defOf("children"),formKey:"children",pre:c=>kidIds.has(c._id),preset:leaf?{garden_id:leaf._id,garden_name:leaf.name,symbol:leaf.symbol||""}:null,importable:false})
+  const body=inst.view==="staff"?listHTML("inst_s",{def:defOf("staff"),formKey:"staff",pre:s=>gids.has(s.garden_id),preset:leaf?{garden_id:leaf._id}:null,importable:!!leaf})
+    :inst.view==="children"?listHTML("inst_c",{def:defOf("children"),formKey:"children",pre:c=>kidIds.has(c._id),preset:leaf?{garden_id:leaf._id,garden_name:leaf.name,symbol:leaf.symbol||""}:null,importable:!!leaf})
     :listHTML("inst_g",{def:defOf("gardens"),formKey:"gardens",pre:g=>gids.has(g._id),preset:parts.length&&!leaf?{[inst.l1]:parts[0]==="ללא"?"":parts[0],...(inst.l2&&parts[1]!==undefined?{[inst.l2]:parts[1]==="ללא"?"":parts[1]}:{})}:null});
   return `<div class="ph"><div><h1>מוסדות</h1><p class="sub">היררכיה לפי עיר, מבנה או כל פרמטר אחר. בחירה ברמה מציגה את כל הגנים, הצוות והילדים שתחתיה.</p></div></div>
   <div class="inst"><aside class="card side col"><div class="row"><label class="f" style="flex:1">רמה ראשונה${lvSel("instL1",inst.l1)}</label><label class="f" style="flex:1">רמה שנייה${lvSel("instL2",inst.l2,true)}</label></div>
@@ -2233,7 +2309,8 @@ document.addEventListener("click",async e=>{
   if(el=c("[data-reveal]")){e.stopPropagation();revealed.add(el.dataset.reveal);const tr=el.closest("tr[data-open]");const[k,id]=(tr?.dataset.open||"|").split("|");const r=k&&S[defOf(k)?.col]?.get(id);audit("הצגת מספר זהות",defOf(k)?.title||"",r?(r.full_name||fullName(r)):"","");render();return}
   if(el=c("[data-act]")){const a=el.dataset.act,k=el.dataset.key;
     if(a==="new"){let pre=k==="notes"&&noteCat?{category_id:noteCat}:null;try{if(el.dataset.preset)pre={...(pre||{}),...JSON.parse(el.dataset.preset)}}catch(x){}return openForm(k,null,pre)}
-    if(a==="import")return importFlow(k);
+    if(a==="import")return importFlow(k,el.dataset.list?LISTS[el.dataset.list]?.opts:null);
+    if(a==="tmpl"){const d=LISTS[k]?.def||defOf(k);return download(d.title+"-תבנית",[d.fields.filter(f=>f.k!=="row_note"&&f.t!=="dt"&&f.t!=="ts").map(f=>f.l)],d.title)}
     if(a==="export")return exportList(k);
     if(a==="cols")return colsDialog(k);
     if(a==="askdel")return $("#delc").hidden=false;
@@ -2738,10 +2815,11 @@ PAGES.gardens=()=>{
   const q=inst.gq.trim().toLowerCase();const match=g=>!q||[g.name,g.symbol,g.manager_name,g.city,g.institution,g.building].some(v=>String(v||"").toLowerCase().includes(q));
   const bySel=`<label class="row sub">חלוקה לפי <select data-x2="instBy" aria-label="חלוקה לפי">${INST_LV.map(([k,l])=>`<option value="${k}"${instBy()===k?" selected":""}>${l}</option>`).join("")}</select></label>`;
   const modeSeg=`<div class="seg" role="group" aria-label="תצוגה"><button data-x="instMode" data-m="cards" aria-pressed="${inst.mode==="cards"}">${ico("grid")}כרטיסים</button><button data-x="instMode" data-m="table" aria-pressed="${inst.mode==="table"}">${ico("rows")}טבלה</button>${canWrite?`<button data-x="instMode" data-m="edit" aria-pressed="${inst.mode==="edit"}">${ico("edit")}עריכה מהירה</button>`:""}</div>`;
-  if(inst.mode==="edit"&&canWrite)return gEditHTML(all,modeSeg);
+  const gXl=menuHTML("Excel",[mi('data-act="export" data-key="gardens"',`ייצוא כל הגנים (${all.length})`,{ic:"⬇"}),canWrite?mi('data-act="import" data-key="gardens"',"קליטה והשוואה מ-Excel (הוספה, עדכון והשוואה)",{ic:"⬆"}):"",canWrite?mi('data-act="tmpl" data-key="gardens"',"הורדת תבנית ריקה לקליטה",{ic:"▦"}):"",mi('data-x="gKidsXls"',"ייצוא כל הילדים לפי גן",{ic:"⬇"}),mi('data-x="gStaffXls"',"ייצוא כל הצוות לפי גן",{ic:"⬇"})],{end:true});
+  if(inst.mode==="edit"&&canWrite){ui("inst_g",defOf("gardens")).edit=true;return `<div class="ph"><div><h1>מוסדות וגנים</h1><p class="sub">כל הגנים במסך אחד – לוחצים על תא, מקלידים, והשינוי נשמר מיד</p></div><div class="bar">${modeSeg}</div></div>`+listHTML("inst_g",{def:defOf("gardens"),formKey:"gardens"})}
   if(inst.mode==="table")return `<div class="ph"><div><h1>מוסדות וגנים</h1><p class="sub">כל הגנים בטבלה אחת</p></div><div class="bar">${modeSeg}</div></div>`+listHTML("inst_g",{def:defOf("gardens"),formKey:"gardens"});
   if(inst.grp==null){const groups=new Map();all.filter(match).forEach(g=>{const k=grpOf(g);(groups.get(k)||groups.set(k,[]).get(k)).push(g)});
-    return `<div class="ph"><div><h1>מוסדות וגנים</h1><p class="sub">בוחרים ${esc(instLabel())} ← גן ← רשימת הילדים והצוות של הגן</p></div><div class="bar">${modeSeg}${canWrite?`<button class="btn" data-x="staffAssign">${ico("users")}שיוך צוות</button><button class="btn" data-x="kidsAssign">${ico("child")}שיוך ילדים</button>`:""}${canWrite?`<button class="btn primary" data-act="new" data-key="gardens">+ גן חדש</button>`:""}</div></div>
+    return `<div class="ph"><div><h1>מוסדות וגנים</h1><p class="sub">בוחרים ${esc(instLabel())} ← גן ← רשימת הילדים והצוות של הגן</p></div><div class="bar">${modeSeg}${gXl}${canWrite?`<button class="btn" data-x="staffAssign">${ico("users")}שיוך צוות</button><button class="btn" data-x="kidsAssign">${ico("child")}שיוך ילדים</button>`:""}${canWrite?`<button class="btn primary" data-act="new" data-key="gardens">+ גן חדש</button>`:""}</div></div>
      <div class="bar"><input class="search" type="search" id="instQ" data-x2="instQ" value="${esc(inst.gq)}" placeholder="חיפוש גן, סמל, גננת…" aria-label="חיפוש גן">${bySel}</div>
      ${q?`<div class="gcards">${all.filter(match).map(gCard).join("")||'<div class="empty"><b>לא נמצאו גנים</b></div>'}</div>`:
      `<div class="icards">${[...groups].sort((a,b)=>a[0].localeCompare(b[0],"he")).map(([k,gs])=>`<button class="icard" style="--k:${hueOf(k)}" data-x="instGrp" data-g="${esc(k)}"><span class="ic">${esc(k.slice(0,1))}</span><b>${esc(k)}</b>${statChips(gs)}<span class="go" aria-hidden="true">${ico("chevron")}</span></button>`).join("")||`<div class="empty"><b>עדיין אין גנים</b>${canWrite?"אפשר להוסיף גן או לטעון קובץ במסך הטבלה.":""}</div>`}</div>`}`}
@@ -2755,10 +2833,10 @@ function gCard(g){const k=kidsOf(g).filter(c=>isOn(c.is_active)).length,st=staff
 function gardenPage(g){const kids=kidsOf(g),st=staffOf(g);const ka=kids.filter(c=>isOn(c.is_active)).length;
   const tabs=[["kids",ico("child")+"ילדים",ka],["staff",ico("users")+"צוות",st.length],["info",ico("info")+"פרטי הגן",""],["report",ico("printer")+"דוח",""]];
   const kidIds=new Set(kids.map(c=>c._id));
-  const body=inst.gtab==="staff"?listHTML("g_staff",{def:defOf("staff"),formKey:"staff",pre:x=>x.garden_id===g._id,preset:{garden_id:g._id},importable:false})
+  const body=inst.gtab==="staff"?listHTML("g_staff",{def:defOf("staff"),formKey:"staff",pre:x=>x.garden_id===g._id,preset:{garden_id:g._id}})
    :inst.gtab==="info"?`<section class="card col ginfo"><dl>${defOf("gardens").fields.filter(f=>g[f.k]!=null&&g[f.k]!==""&&f.k!=="row_note").map(f=>`<div><dt>${esc(f.l)}</dt><dd>${show(defOf("gardens"),g,f.k)}</dd></div>`).join("")}</dl>${canWrite?`<div class="row"><button class="btn primary" data-open="gardens|${g._id}">✎ עריכת פרטי הגן</button></div>`:""}</section>`
    :inst.gtab==="report"?gardenReport(g)
-   :listHTML("g_kids",{def:defOf("children"),formKey:"children",pre:c=>kidIds.has(c._id),preset:{garden_id:g._id,garden_name:g.name,symbol:g.symbol||"",teacher_name:g.manager_name||""},importable:false});
+   :listHTML("g_kids",{def:defOf("children"),formKey:"children",pre:c=>kidIds.has(c._id),preset:{garden_id:g._id,garden_name:g.name,symbol:g.symbol||"",teacher_name:g.manager_name||""}});
   return `${crumbs([["מוסדות","root"],[grpOf(g),"grp"],[g.name,""]])}
    <div class="ghero" style="--k:${hueOf(grpOf(g))}"><div><h1>${esc(g.name)}</h1><p class="sub">${esc([g.symbol&&"סמל "+g.symbol,g.manager_name&&"גננת: "+g.manager_name,g.phone,g.address||g.city].filter(Boolean).join(" · "))}</p></div>${canWrite?`<div class="row"><button class="btn" data-x="staffAssign" data-gid="${g._id}">${ico("users")}שיוך צוות לגן</button><button class="btn" data-open="gardens|${g._id}">${ico("edit")}עריכה</button></div>`:""}</div>
    <div class="gtabs" role="tablist">${tabs.map(([k,l,n])=>`<button role="tab" data-x="gTab" data-t="${k}" aria-selected="${inst.gtab===k}">${l}${n!==""?`<span class="n">${n}</span>`:""}</button>`).join("")}</div>${body}`}
@@ -2796,7 +2874,10 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-x]");if(!
   if(x==="instGrp"){inst.grp=el.dataset.g;inst.gid="";return render()}
   if(x==="instGarden"){inst.gid=el.dataset.id;inst.gtab="kids";return render()}
   if(x==="instGo"){const t=el.dataset.to;if(t==="root"){inst.grp=null;inst.gid=""}else if(t==="grp"){const g=S.gardens?.get(inst.gid);if(g)inst.grp=grpOf(g);inst.gid=""}return render()}
-  if(x==="instMode"){inst.mode=el.dataset.m;store("inst",{...store("inst"),mode:inst.mode});return render()}
+  if(x==="gKidsXls"||x==="gStaffXls"){const col=x==="gKidsXls"?"children":"staff",def=defOf(col),gn=r=>S.gardens?.get(r.garden_id)?.name||r.garden_name||"ללא גן";
+    const L=vals(col).sort((a,b)=>gn(a).localeCompare(gn(b),"he")||String(recTitle(def,a)).localeCompare(String(recTitle(def,b)),"he"));if(!L.length)return toast("אין מה לייצא");
+    return download(def.title+" לפי גן",[["גן",...def.fields.map(f=>f.l)],...L.map(r=>[gn(r),...def.fields.map(f=>show(def,r,f.k,true))])],def.title)}
+  if(x==="instMode"){if(el.dataset.m!=="edit")ui("inst_g",defOf("gardens")).edit=false;inst.mode=el.dataset.m;store("inst",{...store("inst"),mode:inst.mode});return render()}
   if(x==="gTab"){inst.gtab=el.dataset.t;return render()}
   if(x==="repPrint"){const g=S.gardens?.get(inst.gid);const w2=window.open("","_blank");if(!w2){toast("הדפדפן חסם חלון חדש. אפשר לאשר חלונות קופצים ולנסות שוב");return}
     w2.document.write(`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>דוח ${esc(g?.name||"")}</title><style>body{font-family:Assistant,Arial,sans-serif;padding:24px;color:#111}h1{margin:0 0 4px}h3{margin:18px 0 6px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #bbb;padding:4px 6px;text-align:right}th{background:#eef3f1}.sub{color:#555}</style></head><body><h1>${esc(g?.name||"")}</h1><p class="sub">${esc([g?.symbol&&"סמל "+g.symbol,g?.manager_name&&"גננת: "+g.manager_name,new Date().toLocaleDateString("he-IL")].filter(Boolean).join(" · "))}</p>${$("#repBody").innerHTML}</body></html>`);
@@ -3458,7 +3539,7 @@ const REG_ST=["חדשה","נשלח טופס השלמה","טופס הושלם","�
 const REG_STC={"חדשה":"#2563eb","נשלח טופס השלמה":"#9333ea","טופס הושלם":"#0891b2","שובצה":"#d97706","אושרה":"#16a34a","רשימת המתנה":"#64748b","נדחתה":"#dc2626","בוטלה":"#94a3b8"};
 const REG_HINT={"חדשה":"בקשה חדשה מהאתר – לבדוק ולשלוח להורים טופס השלמה","נשלח טופס השלמה":"מחכים שההורים ימלאו את הטופס ויצרפו מסמכים","טופס הושלם":"הפרטים והמסמכים התקבלו – לשבץ לגן","שובצה":"נבחר גן – לאשר ולשלוח להורים אישור הרשמה","אושרה":"הילדה נקלטה במערכת בגן","רשימת המתנה":"ממתינה למקום פנוי","נדחתה":"הבקשה נדחתה","בוטלה":"הבקשה בוטלה"};
 const REG_AGES=["מעון","טרום טרום חובה","טרום חובה","חובה"];
-let RG={st:"",q:"",type:"",area:"",age:"",sel:null,kind:"",place:""};
+let RG={st:"",q:"",type:"",area:"",age:"",sel:null,kind:"",place:"",view:""};
 const regCfg=()=>tbl("settings").docs.get("reg")||{};
 const regSite=()=>(regCfg().site||"https:/\/kal-gan.online")+"/register/";
 const regPill=s=>`<span class="rgpill" style="--c:${REG_STC[s]||"#64748b"}">${esc(s||"")}</span>`;
@@ -3492,8 +3573,14 @@ PAGES.reg=()=>{const all=regAll(),q=asNorm?asNorm(RG.q):RG.q.toLowerCase();
     .sort((a,b)=>String(b.submitted_at||b.created_date||"").localeCompare(a.submitted_at||a.created_date||""));
   const grpOf=RG.kind&&!RG.place?(RG.kind==="m"?(r=>S.gardens?.get(r.garden_id)?.name||r.garden_name||r.maon_branch||"ללא שיוך למעון"):(r=>regArea(r)||"ללא אזור")):null;
   const flow=["חדשה","נשלח טופס השלמה","טופס הושלם","שובצה","אושרה"];
-  return `<div class="ph"><div><h1>הרשמת תלמידות</h1><p class="sub">כל בקשות ההרשמה מהאתר – מקליטה ועד אישור ושיבוץ בגן</p></div>
-   <div class="bar"><a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}אתר ההרשמה</a><button class="btn" data-x="regCopy">${ico("copy")}העתקת הקישור</button>${isAdmin?`<button class="btn" data-go="regset">${ico("gear")}הגדרות</button>`:""}</div></div>
+  const regDef=defOf("registrations");
+  const viewSeg=`<div class="seg" role="group" aria-label="תצוגה"><button data-rgview="" aria-pressed="${!RG.view}">${ico("rows")}תהליך ההרשמה</button><button data-rgview="table" aria-pressed="${RG.view==="table"}">${ico("table")}טבלה מלאה ועריכה</button></div>`;
+  const xlMenu=menuHTML("Excel",[mi('data-x="regXls"',`ייצוא ל-Excel (${L.length} בקשות לפי הסינון, כל השדות)`,{ic:"⬇"}),mi('data-x="regXlsAll"',`ייצוא כל הבקשות (${all.length})`,{ic:"⬇"}),canWrite?mi('data-act="import" data-key="registrations" data-list="reg_t"',"קליטה והשוואה מ-Excel (הוספה, עדכון והשוואה)",{ic:"⬆"}):"",canWrite?mi('data-act="tmpl" data-key="registrations"',"הורדת תבנית ריקה לקליטה",{ic:"▦"}):""],{end:true});
+  const head=`<div class="ph"><div><h1>הרשמת תלמידות</h1><p class="sub">כל בקשות ההרשמה מהאתר – מקליטה ועד אישור ושיבוץ בגן</p></div>
+   <div class="bar">${viewSeg}${canWrite&&RG.view!=="table"?`<button class="btn primary" data-act="new" data-key="registrations">${ico("plus")}בקשה חדשה</button>`:""}${RG.view==="table"?"":xlMenu}<a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}אתר ההרשמה</a><button class="btn" data-x="regCopy">${ico("copy")}העתקת הקישור</button>${isAdmin?`<button class="btn" data-go="regset">${ico("gear")}הגדרות</button>`:""}</div></div>`;
+  if(RG.view==="table"){LISTS.reg_t=LISTS.reg_t||{def:regDef,opts:{}};return head+`<div class="seg rgkind" role="group" aria-label="סוג מסגרת">${[["","הכל"],["m","מעונות"],["g","גנים"]].map(([k,l])=>`<button data-rgkind="${k}" aria-pressed="${(RG.kind||"")===k}">${l}</button>`).join("")}</div>`+listHTML("reg_t",{def:regDef,formKey:"registrations",pre:r=>!RG.kind||(RG.kind==="m"?isM(r):!isM(r))})}
+  window.__regL=L;
+  return `${head}
    <div class="rgflow">${flow.map((s,i)=>`<button class="rgstep${RG.st===s?" on":""}" data-rgst="${esc(s)}" style="--c:${REG_STC[s]}"><b>${cnt[s]||0}</b><span>${esc(s)}</span>${i<flow.length-1?'<i aria-hidden="true">›</i>':""}</button>`).join("")}
     <div class="rgside">${["רשימת המתנה"].map(s=>`<button class="rgstep small${RG.st===s?" on":""}" data-rgst="${esc(s)}" style="--c:${REG_STC[s]}"><b>${cnt[s]||0}</b><span>${s}</span></button>`).join("")}<button class="rgstep small${RG.st==="__closed"?" on":""}" data-rgst="__closed" style="--c:#94a3b8"><b>${(cnt["נדחתה"]||0)+(cnt["בוטלה"]||0)}</b><span>נדחו / בוטלו</span></button></div></div>
    ${RG.st&&RG.st!=="__closed"?`<p class="sub rghint">${ico("spark")} ${esc(REG_HINT[RG.st]||"")} <button class="btn sm ghost" data-rgst="">הצגת הכל</button></p>`:""}
@@ -3797,6 +3884,9 @@ document.addEventListener("click",e=>{const el=e.target.closest('[data-x="uaSave
   busy(el,async()=>{try{await saveSettings({user_access:ua});audit("הרשאות אישיות","אבטחה","",Object.keys(ua).map(id=>(S.office?.get(id)?.full_name||id)+": "+ua[id].join(",")).join(" | ").slice(0,180));toast("ההגדרות נשמרו");render()}catch(err){toast(err.message)}})});
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rgkind]");if(!b)return;RG.kind=b.dataset.rgkind;RG.place="";render()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rgview]");if(b){RG.view=b.dataset.rgview;return render()}
+  const x=e.target.closest('[data-x="regXls"],[data-x="regXlsAll"]');if(!x)return;const def=defOf("registrations"),L=x.dataset.x==="regXlsAll"?vals("registrations"):(window.__regL||[]);
+  if(!L.length)return toast("אין בקשות לייצוא");download("בקשות הרשמה",[def.fields.map(f=>f.l),...L.map(r=>def.fields.map(f=>show(def,r,f.k,true)))],"בקשות הרשמה")});
 document.addEventListener("click",e=>{const b=e.target.closest('[data-x="netBk"]');if(!b||!isAdmin)return;busy(b,async()=>{try{const r=await call("netBackupNow");NETBK=r;toast(`גובו ${r.places} מתוך ${r.total} מוסדות${r.files?`, ${r.files} מסמכים חדשים`:""}`);render()}catch(err){toast(err.message)}})});
 let NETBK;
 PAGES.placemgr=()=>{if(!isAdmin)return `<div class="empty"><b>המסך הזה זמין להנהלה בלבד</b></div>`;
