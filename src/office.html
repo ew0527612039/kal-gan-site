@@ -384,6 +384,7 @@ nav.rail a .ct{background:var(--mc,var(--accent));color:#fff}
 .edmode .edc:hover{border-color:var(--line)}.edmode .edc:focus{outline:none;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
 .edmode .edc.saving{background:color-mix(in srgb,#f59e0b 14%,transparent)}.edmode .edc.saved{background:color-mix(in srgb,#16a34a 16%,transparent);transition:background .8s}.edmode .edc.err{border-color:#dc2626;background:color-mix(in srgb,#dc2626 10%,transparent)}
 .edmode tr.edrow:hover td{background:color-mix(in srgb,var(--accent) 4%,transparent)}.edmode td.edopen,.edmode th.edopen{width:34px;position:sticky;left:0;background:var(--card)}.edhint{margin:0 0 8px}
+.notepage{padding:18px}.notepage .noteed textarea#nx{min-height:42vh}.npin{font-size:.92em}.npdot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .nfiles{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.nfiles h3{margin:0;font-size:1rem}.nflist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}.nflist li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px}.nflist li:hover{background:var(--raise)}.nflist .lnk{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-align:start;overflow-wrap:anywhere}.nflist .lnk:hover{text-decoration:underline}
 .noteed{display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--nc);margin:-22px -22px 0;padding:18px 22px 0;border-radius:18px 18px 0 0}
 .nf{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -1550,7 +1551,7 @@ const MODS=[
  {k:"tasks",l:"משימות",i:"check",tabs:()=>[["tasks","משימות",myTasks().filter(t=>t.status!=="הושלם").length]]},
  {k:"comm",l:"תקשורת",i:"talk",tabs:()=>[["chat","צ'אט"],["notifs","התראות",myNotifs().filter(n=>!n.is_read).length],["notes","פתקים"]]},
  {k:"sys",l:"מערכת",i:"gear",tabs:()=>[["settings","הגדרות כלליות"],["office","צוות משרד"],["brand","מיתוג"],["fields","שדות מותאמים"],["access","אבטחה ונגישות"],...(isAdmin?[["audit","יומן פעולות"]]:[])]}];
-const modOf=r=>MODS.find(m=>m.tabs().some(t=>t[0]===r))||(r.startsWith("s-")?MODS[2]:MODS[0]);
+const modOf=r=>MODS.find(m=>m.tabs().some(t=>t[0]===(r.startsWith("n-")?"notes":r)))||(r.startsWith("s-")?MODS[2]:MODS[0]);
 const modLast={};
 const NEEDS={home:["children","staff","gardens","tasks","office","corrections","absences","notifications","emails","rooms"],attendance:["staff","gardens","corrections","absences"],requests:["corrections","absences","staff","office"],
  attmail:["staff"],attphone:["staff"],staff:["staff","gardens","programs","children"],gardens:["gardens","staff","children","programs"],programs:["programs","gardens"],children:["children","gardens"],moe:["children"],
@@ -1566,7 +1567,7 @@ const pendCount=()=>vals("corrections").filter(r=>/ממתין/.test(r.status||""
 function navHTML(){
   const cur=modOf(route);
   const ct={att:pendCount(),mail:vals("emails").filter(e=>e.status==="חדש").length,tasks:myTasks().filter(t=>t.status!=="הושלם").length,comm:myNotifs().filter(n=>!n.is_read).length};
-  return `<div class="brand brandmark">${brandMark()}</div>`+MODS.map(m=>{const first=modLast[m.k]||m.tabs()[0][0];return (m.k==="sys"?'<div class="navgrp">ניהול</div>':"")+`<a href="#${first}"${cur.k===m.k?' aria-current="page"':""}>${svg(m.i)}${m.l}${ct[m.k]?`<span class="ct" aria-label="${ct[m.k]} חדשים">${ct[m.k]}</span>`:""}</a>`}).join("")+
+  return `<div class="brand brandmark">${brandMark()}</div>`+MODS.map(m=>{const first=modLast[m.k]||m.tabs()[0][0];return (m.k==="sys"?'<div class="navgrp">ניהול</div>':"")+`<a href="#${first}"${cur.k===m.k?' aria-current="page"':""}>${svg(m.i)}${m.l}${ct[m.k]?`<span class="ct" aria-label="${ct[m.k]} חדשים">${ct[m.k]}</span>`:""}</a>`}).join("")+notePinsNav()+
    `<div class="whoami"><b>${esc(me.name||me.email)}</b><small>${esc(me.role||"")}</small><div class="row" style="gap:6px;margin-top:4px"><button class="btn sm" data-act="a11y">נגישות</button><button class="btn sm" data-act="logout">יציאה</button></div></div>`;
 }
 function tabsHTML(){const m=modOf(route);const ts=m.tabs();if(ts.length<2)return"";
@@ -2279,13 +2280,15 @@ let rq=false,keepScroll=false;
 function schedule(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;render()})}
 function render(){
   if(!db)return;
-  const r=route;(NEEDS[r]||[]).forEach(c=>live(c));
+  const r=route;(NEEDS[r.startsWith("n-")?"notes":r]||[]).forEach(c=>live(c));
+  if(r.startsWith("n-")&&$("#notepage")?.dataset.id===r.slice(2)&&noteDraft){renderNav();return}
   const ae=document.activeElement,aid=ae?.id,sel=ae&&"selectionStart" in ae?(()=>{try{return[ae.selectionStart,ae.selectionEnd]}catch(e){return null}})():null;
   const box=$(".tbox"),st=box?.scrollTop,ml=$("#mlist"),atBottom=!ml||ml.scrollHeight-ml.scrollTop-ml.clientHeight<40;
   if($("#modal .modal")?.dataset.mail)refreshMailModal();
   const lists=[...document.querySelectorAll(".tbox")].map(b=>b.scrollTop);
   const typed=ae&&aid&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&!/^(checkbox|radio|file|button|submit)$/i.test(ae.type||"")&&$("#view").contains(ae)?ae.value:null;const draftMsg=$("#mtext")?.value||"";
-  $("#view").innerHTML=r.startsWith("s-")?screenPage(r):(PAGES[r]||PAGES.home)();
+  $("#view").innerHTML=r.startsWith("s-")?screenPage(r):r.startsWith("n-")?notePage(r.slice(2)):(PAGES[r]||PAGES.home)();
+  if(r.startsWith("n-")&&$("#notepage")&&noteDraft)paintNote();
   try{enhanceCombos($("#view"))}catch(e){}
   $("#view").classList.toggle("full",!!$("#view .tbl-wrap.max"));
   renderNav();
@@ -2296,11 +2299,11 @@ function render(){
 }
 function renderNav(){$("#rail").innerHTML=navHTML();const t=tabsHTML();const tb=$("#tabs");tb.innerHTML=t;tb.hidden=!t;const top=topHTML();$("#crumb").innerHTML=top.crumb;$("#mebox").innerHTML=top.me}
 const ALIAS={staffpage:"staff",accounting:"invoices"};
-function go(h){h=ALIAS[h]||h||"home";if(brDraftActive&&h!=="brand"){brDraftActive=false;brDraft=null;applyBrand()}route=(PAGES[h]||h.startsWith("s-"))?h:"home";modLast[modOf(route).k]=route;keepScroll=false;document.body.classList.remove("navopen");document.body.style.overflow="";Object.values(UI).forEach(u=>u.max=false);if(route==="audit")auditRows=null;if(["attmail","attphone","access"].includes(route))adm=null,admErr="";render();window.scrollTo(0,0);const t=$("#tabs a[aria-current]");t&&t.scrollIntoView({block:"nearest",inline:"nearest"})}
+function go(h){h=ALIAS[h]||h||"home";if(brDraftActive&&h!=="brand"){brDraftActive=false;brDraft=null;applyBrand()}if(!h.startsWith("n-"))NOTE_PAGE=false;route=(PAGES[h]||h.startsWith("s-")||h.startsWith("n-"))?h:"home";modLast[modOf(route).k]=route;keepScroll=false;document.body.classList.remove("navopen");document.body.style.overflow="";Object.values(UI).forEach(u=>u.max=false);if(route==="audit")auditRows=null;if(["attmail","attphone","access"].includes(route))adm=null,admErr="";render();window.scrollTo(0,0);const t=$("#tabs a[aria-current]");t&&t.scrollIntoView({block:"nearest",inline:"nearest"})}
 function nav(h){try{if(location.hash.slice(1)!==h)history.pushState(null,"","#"+h)}catch(e){}go(h)}
 /* browser back / forward and plain #links move between screens */
 window.addEventListener("popstate",()=>{const h=location.hash.slice(1);if(db&&h&&h!==route)go(h)});
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(db&&h&&h!==route&&(PAGES[ALIAS[h]||h]||h.startsWith("s-")))go(h)});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(db&&h&&h!==route&&(PAGES[ALIAS[h]||h]||h.startsWith("s-")||h.startsWith("n-")))go(h)});
 document.addEventListener("click",e=>{const it=e.target.closest(".menu .mnu button");document.querySelectorAll("details.menu[open]").forEach(d=>{if(it?d.contains(it):!d.contains(e.target))d.open=false});const g=e.target.closest("[data-go]");if(g){e.preventDefault();nav(g.dataset.go)}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=document.querySelector("details.menu[open]");if(d){d.open=false;d.querySelector("summary").focus()}}});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();nav(a.getAttribute("href").slice(1))},true);
@@ -2635,9 +2638,9 @@ PAGES.notes=()=>{
   const cats=vals("notecats").sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(b.name,"he"));
   const q=noteQ.trim().toLowerCase();
   const NF=window.__nf||"";const ns=vals("notes").filter(n=>(!NF||(NF==="mine"?lcs(n.created_by)===lcs(uid):lcs(n.created_by)!==lcs(uid)))&&(!noteCat||n.category_id===noteCat)&&(!q||JSON.stringify([n.title,n.content,n.tags,n.table]).toLowerCase().includes(q))).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.updated_date||"").localeCompare(a.updated_date||""));
-  const cur=noteCat&&S.notecats?.get(noteCat);
+  const cur=noteCat&&S.notecats?.get(noteCat);window.__notesL=ns;
   return `<div class="ph"><div><h1>פתקים</h1><p class="sub">מידע חשוב במקום אחד, לפי קטגוריות. אפשר לטעון קובץ Excel, CSV או טקסט – והוא יהפוך לפתק שאפשר לערוך.</p></div>
-   ${canWrite?`<div class="bar"><button class="btn primary" data-x="noteNew">${ico("plus")}פתק חדש</button><label class="btn" tabindex="0">${ico("upload")}טעינת קובץ לפתק<input type="file" id="noteFile" accept=".xlsx,.xls,.csv,.txt,.md,.json,.tsv" multiple hidden></label></div>`:""}</div>
+   <div class="bar">${canWrite?`<button class="btn primary" data-x="noteNew">${ico("plus")}פתק חדש</button><label class="btn" tabindex="0">${ico("upload")}טעינת קובץ לפתק<input type="file" id="noteFile" accept=".xlsx,.xls,.csv,.txt,.md,.json,.tsv" multiple hidden></label>`:""}${menuHTML("ייצוא",[mi('data-x="notesExp" data-f="xls"',`כל הפתקים שמוצגים ל-Excel (${ns.length})`,{ic:"⬇"}),mi('data-x="notesExp" data-f="tables"',`כל הטבלאות מהפתקים ל-Excel (${ns.filter(n=>n.table?.cols?.length).length} טבלאות, גיליון לכל פתק)`,{ic:"⬇"}),mi('data-x="notesExp" data-f="doc"',"כל הפתקים שמוצגים ל-Word",{ic:"⬇"})],{end:true})}</div></div>
   <div class="seg" role="group" aria-label="סינון פתקים">${[["","כל הפתקים שלי ומשותפים"],["mine","שיצרתי"],["shared","שותפו איתי"]].map(([k,l])=>`<button data-x="noteF" data-f="${k}" aria-pressed="${(window.__nf||"")===k}">${l}</button>`).join("")}</div>
   <div class="notes"><div class="cats"><input class="search" type="search" id="noteQ" placeholder="חיפוש בפתקים…" value="${esc(noteQ)}" aria-label="חיפוש בפתקים">
     <button data-cat="" aria-pressed="${!noteCat}"><span class="dot" style="background:linear-gradient(135deg,#00804a,#2f6fdb,#d6457a)"></span>כל הפתקים<span class="spacer"></span><span class="num">${vals("notes").length}</span></button>
@@ -2655,7 +2658,7 @@ function noteOpen(id,draft){const n=id?S.notes?.get(id):draft||{category_id:note
   noteDraft={id,share:id?(n.share||"all"):(n.share||"private"),share_with:[...(n.share_with||[])],owner:!id||lcs(n.created_by)===lcs(uid),title:n.title||"",content:n.content||"",category_id:n.category_id||"",color:n.color||"",pinned:!!n.pinned,file_name:n.file_name||"",table:n.table?{cols:[...n.table.cols],rows:n.table.rows.map(r=>[...r])}:null};paintNote();
   setTimeout(()=>{const t=$("#nt");t&&!t.value&&t.focus()},30)}
 function paintNote(){const d=noteDraft,ro=!canWrite,n=d.id?S.notes?.get(d.id):null;const T=d.table;
-  modal(`<div class="noteed" style="--nc:${esc(d.color||S.notecats?.get(d.category_id)?.color||"#c99700")}"><div class="row"><h2 style="flex:1">${d.id?"פתק":"פתק חדש"}${d.file_name?` <small class="sub">· 📎 ${esc(d.file_name)}</small>`:""}</h2>${d.id?menuHTML("⋯",[mi('data-x="noteExp" data-f="doc"',"ייצוא ל-Word",{ic:"⬇"}),mi('data-x="noteExp" data-f="pdf"',"הדפסה / שמירה כ-PDF",{ic:"⬇"}),mi('data-x="noteExp" data-f="txt"',"ייצוא לקובץ טקסט",{ic:"⬇"}),T?mi('data-x="noteXls"',"ייצוא הטבלה ל-Excel",{ic:"⬇"}):"",canWrite&&canDel("notes",n)?mi('data-x="noteDel"',"מחיקת הפתק",{ic:"🗑",bad:true}):""],{end:true,sm:true,aria:"פעולות לפתק"}):""}</div>
+  noteShow(`<div class="noteed${NOTE_PAGE?" pagemode":""}" style="--nc:${esc(d.color||S.notecats?.get(d.category_id)?.color||"#c99700")}"><div class="row"><h2 style="flex:1">${d.id?"פתק":"פתק חדש"}${d.file_name?` <small class="sub">· 📎 ${esc(d.file_name)}</small>`:""}</h2>${d.id?menuHTML("⋯",[NOTE_PAGE?"":mi(`data-x="notePage" data-id="${d.id}"`,"פתיחה כמסך קבוע",{ic:"⤢"}),mi(`data-x="notePin" data-id="${d.id}"`,notePinned(d.id)?"הסרה מתפריט הצד":"הצמדה לתפריט הצד",{ic:"📌"}),mi('data-x="noteExp" data-f="doc"',"ייצוא ל-Word",{ic:"⬇"}),mi('data-x="noteExp" data-f="pdf"',"הדפסה / שמירה כ-PDF",{ic:"⬇"}),mi('data-x="noteExp" data-f="txt"',"ייצוא לקובץ טקסט",{ic:"⬇"}),T?mi('data-x="noteXls"',"ייצוא הטבלה ל-Excel",{ic:"⬇"}):"",canWrite&&canDel("notes",n)?mi('data-x="noteDel"',"מחיקת הפתק",{ic:"🗑",bad:true}):""],{end:true,sm:true,aria:"פעולות לפתק"}):""}</div>
    <fieldset${ro?" disabled":""} class="nf"><label class="f full">כותרת<input id="nt" value="${esc(d.title)}" placeholder="למשל: טלפונים חשובים"></label>
     <label class="f">קטגוריה<select id="nc"><option value="">ללא קטגוריה</option>${vals("notecats").map(c=>`<option value="${c._id}"${c._id===d.category_id?" selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
     <div class="f"><span>צבע</span><div class="swatches"><button type="button" data-nsw="" aria-pressed="${!d.color}" aria-label="צבע הקטגוריה" class="auto">א</button>${NOTE_COLORS.map(x=>`<button type="button" data-nsw="${x}" style="background:${x}" aria-label="צבע ${x}" aria-pressed="${x===d.color}"></button>`).join("")}</div></div>
@@ -2670,8 +2673,8 @@ function paintNote(){const d=noteDraft,ro=!canWrite,n=d.id?S.notes?.get(d.id):nu
     :ro?"":`<button class="btn ghost addtab" data-x="tAdd">${ico("sheet")}הוספת טבלת נתונים לפתק</button>`}
    ${noteFilesHTML(n,ro)}
    <p class="notice bad" id="nerr" hidden></p>
-   <div class="row">${ro?"":`<button class="btn primary" data-x="noteSave">שמירה</button>`}<button class="btn" data-close>${ro?"סגירה":"ביטול"}</button>${n?.updated_date?`<span class="spacer"></span><span class="sub">עודכן ${esc(fmtTs(n.updated_date))}${names[n.updated_by]?" ע״י "+esc(names[n.updated_by]):""}</span>`:""}</div></div>`,"wide");
-  const box=$("#modal");box.querySelectorAll("[data-nsw]").forEach(b=>b.onclick=()=>{readNote();noteDraft.color=b.dataset.nsw;paintNote()});
+   <div class="row">${ro?"":`<button class="btn primary" data-x="noteSave">שמירה</button>`}${NOTE_PAGE?`<button class="btn" data-go="notes">לכל הפתקים</button>`:`<button class="btn" data-close>${ro?"סגירה":"ביטול"}</button>`}${n?.updated_date?`<span class="spacer"></span><span class="sub">עודכן ${esc(fmtTs(n.updated_date))}${names[n.updated_by]?" ע״י "+esc(names[n.updated_by]):""}</span>`:""}</div></div>`,"wide");
+  const box=NOTE_PAGE?$("#notepage"):$("#modal");box.querySelectorAll("[data-nsw]").forEach(b=>b.onclick=()=>{readNote();noteDraft.color=b.dataset.nsw;paintNote()});
   box.querySelectorAll("[data-nsh]").forEach(b=>b.onclick=()=>{readNote();noteDraft.share=b.dataset.nsh;paintNote()})}
 function readNote(){const d=noteDraft,box=$("#modal");if(!d||!$("#nt"))return;if(d.share==="some")d.share_with=[...box.querySelectorAll("[data-nshw]:checked")].map(i=>i.value);d.title=$("#nt").value;d.content=$("#nx").value;d.category_id=$("#nc").value;d.pinned=$("#np").checked;
   if(d.table){box.querySelectorAll("[data-tc]").forEach(i=>d.table.cols[+i.dataset.tc]=i.value);box.querySelectorAll("[data-tr]").forEach(i=>{d.table.rows[+i.dataset.tr][+i.dataset.tci]=i.value})}}
@@ -2682,7 +2685,32 @@ async function noteSave(btn){readNote();const d=noteDraft;if(!d.title.trim()){co
   if(d.share==="some"&&!d.share_with.length){const e=$("#nerr");e.textContent="בחרו עם מי לשתף את הפתק";e.hidden=false;return}
   const data={...(d.owner?{share:d.share,share_with:d.share==="some"?d.share_with:[]}:{}),title:d.title.trim(),content:d.content,category_id:d.category_id,color:d.color,pinned:d.pinned?"נעוץ":"",file_name:d.file_name,table:d.table&&d.table.cols.length?{cols:d.table.cols,rows:d.table.rows.filter(r=>r.some(v=>String(v??"").trim()))}:null};
   const cut=fitNote(data);
-  return busy(btn,async()=>{try{await save({col:"notes"},d.id||null,data);closeModal();noteDraft=null;toast(cut?`הפתק נשמר. הטבלה גדולה מדי – נשמרו ${data.table.rows.length} שורות ראשונות`:"הפתק נשמר")}catch(e){toast(e.message||"השמירה נכשלה")}})}
+  return busy(btn,async()=>{try{const nid=await save({col:"notes"},d.id||null,data);if(NOTE_PAGE){d.id=d.id||nid;keepScroll=true}else{closeModal();noteDraft=null}toast(cut?`הפתק נשמר. הטבלה גדולה מדי – נשמרו ${data.table.rows.length} שורות ראשונות`:"הפתק נשמר")}catch(e){toast(e.message||"השמירה נכשלה")}})}
+/* ---------- פתק במסך קבוע + הצמדה לתפריט ---------- */
+let NOTE_PAGE=false;
+function noteShow(html,cls){if(NOTE_PAGE){const b=$("#notepage");if(b){b.innerHTML=html;b.dataset.id=noteDraft?.id||""}}else modal(html,cls)}
+function noteInit(id){const n=S.notes?.get(id);if(!n)return false;noteDraft={id,share:n.share||"all",share_with:[...(n.share_with||[])],owner:lcs(n.created_by)===lcs(uid),title:n.title||"",content:n.content||"",category_id:n.category_id||"",color:n.color||"",pinned:!!n.pinned,file_name:n.file_name||"",table:n.table?{cols:[...n.table.cols],rows:n.table.rows.map(r=>[...r])}:null};return true}
+function notePage(id){NOTE_PAGE=true;if(!ready.has("notes"))return `<p class="sub">טוען…</p>`;
+  if(!noteDraft||noteDraft.id!==id){if(!noteInit(id))return `<div class="empty"><h2>הפתק לא נמצא</h2><p>ייתכן שנמחק או שאין לך הרשאה לראות אותו.</p><button class="btn" data-go="notes">לכל הפתקים</button></div>`}
+  const pin=notePinned(id);
+  return `<div class="ph"><div><h1>${esc(noteDraft.title||"פתק")}</h1><p class="sub">פתק במסך קבוע – אפשר לשמור את הכתובת במועדפים, להצמיד לתפריט הצד ולחזור אליו בכל רגע</p></div><div class="bar"><button class="btn" data-go="notes">${ico("chevron")}לכל הפתקים</button><button class="btn${pin?" primary":""}" data-x="notePin" data-id="${id}" aria-pressed="${pin}">📌 ${pin?"מוצמד לתפריט הצד":"הצמדה לתפריט הצד"}</button></div></div><div id="notepage" class="card notepage" data-id=""></div>`}
+const NPK=()=>"kg_notepins_"+lcs(uid||"");
+function notePins(){try{return JSON.parse(localStorage.getItem(NPK())||"[]")}catch(e){return[]}}
+const notePinned=id=>notePins().includes(id);
+function notePinSet(id,on){let L=notePins().filter(x=>x!==id);if(on)L.push(id);try{localStorage.setItem(NPK(),JSON.stringify(L.slice(-12)))}catch(e){}}
+function notePinsNav(){const L=notePins().map(id=>S.notes?.get(id)).filter(Boolean);if(!L.length)return "";
+  return `<div class="navgrp">פתקים מוצמדים</div>`+L.map(n=>`<a href="#n-${n._id}"${route==="n-"+n._id?' aria-current="page"':""} class="npin"><span class="npdot" style="background:${esc(noteColor(n))}"></span>${esc(String(n.title).slice(0,26))}</a>`).join("")}
+/* ---------- ייצוא כל הפתקים / כל הטבלאות ---------- */
+async function downloadSheets(name,sheets){try{await ensureXLSX()}catch(e){toast(e.message);return}
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};const used=new Set();
+  sheets.forEach(({name:sn,aoa})=>{let n=String(sn||"גיליון").replace(/[\\/?*\[\]:]/g," ").trim().slice(0,28)||"גיליון",k=n,i=2;while(used.has(k))k=n.slice(0,25)+" ("+(i++)+")";used.add(k);const ws=XLSX.utils.aoa_to_sheet(aoa);ws["!views"]=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,k)});
+  XLSX.writeFile(wb,`${name}-${today()}.xlsx`)}
+function notesExport(kind){const ns=window.__notesL||[];if(!ns.length)return toast("אין פתקים לייצוא");const cat=n=>S.notecats?.get(n.category_id)?.name||"";
+  const shareL=n=>({private:"אישי",some:"משותף עם חלק",all:"משותף לכולם"})[n.share||"all"]||"";
+  if(kind==="xls")return downloadSheets("פתקים",[{name:"פתקים",aoa:[["כותרת","קטגוריה","תוכן","נעוץ","שיתוף","יש טבלה","מסמכים מצורפים","עודכן","נוצר ע״י"],...ns.map(n=>[n.title||"",cat(n),String(n.content||""),n.pinned?"כן":"",shareL(n),n.table?.cols?.length?`${n.table.rows.length} שורות`:"",(n.files||[]).map(f=>f.name).join(", "),fmtTs(n.updated_date||n.created_date),names[n.created_by]||n.created_by||""])]}]);
+  if(kind==="tables"){const T=ns.filter(n=>n.table&&n.table.cols?.length);if(!T.length)return toast("אין טבלאות בפתקים שמוצגים");return downloadSheets("טבלאות מהפתקים",T.map(n=>({name:n.title,aoa:[n.table.cols,...n.table.rows]})))}
+  if(kind==="doc"){const body=ns.map(n=>{const d={id:n._id,title:n.title,content:n.content,category_id:n.category_id,color:n.color,table:n.table};return noteExportHTML(d).replace(/^[\s\S]*<body>|<\/body>[\s\S]*$/g,"")}).join('<br style="page-break-before:always">');
+    const html=noteExportHTML({title:"פתקים"}).replace(/<body>[\s\S]*<\/body>/,"<body>"+body+"</body>");const u=URL.createObjectURL(new Blob(["﻿"+html],{type:"application/msword"})),a=document.createElement("a");a.href=u;a.download=`פתקים-${today()}.doc`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}}
 const readF=(file,how)=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>rej(new Error("לא ניתן לקרוא את "+file.name));how==='text'?fr.readAsText(file,'utf-8'):fr.readAsArrayBuffer(file)});
 /* ---------- מסמכים מצורפים לפתק (נשמרים ב-Drive של המערכת) ---------- */
 const fmtSize=b=>b>=1e6?(b/1e6).toFixed(1)+" MB":Math.max(1,Math.round(b/1e3))+" KB";
@@ -2760,8 +2788,11 @@ document.addEventListener("click",async e=>{const el=e.target.closest("[data-x]"
   if(x==="noteOpen")return noteOpen(id);
   if(x==="noteSave")return noteSave(el);
   if(x==="noteDel"){if(el.dataset.sure!=="1"){el.dataset.sure="1";el.lastChild.textContent="ללחוץ שוב למחיקה";e.stopPropagation();el.closest("details").open=true;return}
-    try{await del({col:"notes"},noteDraft.id);closeModal();noteDraft=null;toast("הפתק נמחק")}catch(err){toast(err.message)}return}
+    try{const wasPage=NOTE_PAGE;await del({col:"notes"},noteDraft.id);notePinSet(noteDraft.id,false);closeModal();noteDraft=null;toast("הפתק נמחק");if(wasPage)nav("notes")}catch(err){toast(err.message)}return}
   if(x==="noteExp")return noteExport(el.dataset.f);
+  if(x==="notesExp")return notesExport(el.dataset.f);
+  if(x==="notePage"){readNote();const id=el.dataset.id;closeModal();NOTE_PAGE=true;return nav("n-"+id)}
+  if(x==="notePin"){const id=el.dataset.id,on=!notePinned(id);notePinSet(id,on);toast(on?"הפתק הוצמד לתפריט הצד":"הפתק הוסר מתפריט הצד");if(!NOTE_PAGE&&$("#modal .noteed")){readNote();paintNote()}renderNav();if(NOTE_PAGE){const b=document.querySelector('.ph [data-x="notePin"]');if(b){b.classList.toggle("primary",on);b.setAttribute("aria-pressed",on);b.innerHTML="📌 "+(on?"מוצמד לתפריט הצד":"הצמדה לתפריט הצד")}}return}
   if(x==="nfOpen")return noteFileOpen(id,false);
   if(x==="nfGet")return noteFileOpen(id,true);
   if(x==="nfDel"){if(el.dataset.sure!=="1"){el.dataset.sure="1";el.textContent="להסיר?";el.classList.add("bad");return}
