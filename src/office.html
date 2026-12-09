@@ -842,9 +842,13 @@ body:has(#modal .modal) .asfab{display:none}
 (function(){if(window.google&&window.google.script&&window.google.script.run)return;var U=window.KG_API;if(!U)return;
   function runner(){var ok=null,fail=null,P=null,p={withSuccessHandler:function(f){ok=f;return P},withFailureHandler:function(f){fail=f;return P}};
     P=new Proxy(p,{get:function(t,k){if(k in t)return t[k];return function(){var a=[].slice.call(arguments);
-      var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},k==="api"&&/^(load|syncInboxNow|yemotInstall)$/.test(a[1])?280000:60000);
+      /* Google sometimes fails a request in under a second ("server error" page / 5xx) before our code runs at all.
+         Such a request did nothing, so it is retried quietly (up to 3 tries). Reads are also retried after a network drop. */
+      var rd=k!=="api"||/^(load|sync|regAll|regInfo|noteFileGet)$/.test(a[1]);
+      (function go(n){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){ac&&ac.abort()},k==="api"&&/^(load|syncInboxNow|yemotInstall)$/.test(a[1])?280000:60000);
+      var again=function(why){if(n<2){setTimeout(function(){go(n+1)},700*(n+1)+Math.random()*500);return true}return false};
       fetch(U,{method:"POST",redirect:"follow",signal:ac?ac.signal:undefined,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:k,args:a})})
-      .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(x){clearTimeout(tm);if(/^\s*</.test(x)){fail&&fail(new Error("blocked"));return}ok&&ok(x)},function(e){clearTimeout(tm);fail&&fail(new Error(e&&e.name==="AbortError"?"timeout":"network"))})}}});return P}
+      .then(function(r){if(!r.ok){var er=new Error("HTTP "+r.status);er.st=r.status;throw er}return r.text()}).then(function(x){clearTimeout(tm);if(/^\s*</.test(x)){if(again())return;fail&&fail(new Error("blocked"));return}ok&&ok(x)},function(e){clearTimeout(tm);var to=e&&e.name==="AbortError";if(!to&&((e&&e.st>=500)||rd)&&again())return;fail&&fail(new Error(to?"timeout":"network"))})})(0)}}});return P}
   window.google={script:{get run(){return runner()}}}})();
 
 (()=>{
@@ -3617,7 +3621,7 @@ PAGES.maonadmin=()=>{if(!canMaonAdmin())return `<div class="empty"><h2>אין ה
    <div class="bar"><button class="btn" data-x="maonReload">${ico("refresh")}רענון</button><button class="btn" data-x="maonPop">${ico("link")}פתיחה בחלון נפרד</button><a class="btn" href="https://maonmalchut.com/" target="_blank" rel="noopener">${ico("link")}אתר המעונות</a></div></div>
    <div class="maonbox"><p class="sub" id="maonMsg">מתחבר למערכת המעונות…</p><iframe id="maonFrame" title="ניהול המעונות" hidden allow="clipboard-write"></iframe></div>`};
 async function maonLoad(force){const f=$("#maonFrame"),m=$("#maonMsg");if(!f)return;
-  if(!force&&MAON_URL&&Date.now()-MAON_AT<5*3600e3){if(f.src!==MAON_URL&&!f.dataset.loaded){f.src=MAON_URL;f.dataset.loaded="1"}f.hidden=false;m.hidden=true;return}
+  if(f.dataset.loaded)return; /* each login code works once, so every new frame gets a fresh one */
   try{const r=await call("maonAdminLink",{});MAON_URL=r.url;MAON_AT=Date.now();f.src=MAON_URL;f.dataset.loaded="1";f.hidden=false;m.hidden=true}
   catch(e){m.hidden=false;m.className="notice bad";m.textContent="לא ניתן להתחבר למערכת המעונות: "+(e.message||"שגיאה")}}
 document.addEventListener("click",e=>{const b=e.target.closest('[data-x="maonReload"],[data-x="maonPop"]');if(!b)return;
