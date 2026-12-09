@@ -385,6 +385,7 @@ nav.rail a .ct{background:var(--mc,var(--accent));color:#fff}
 .edmode .edc.saving{background:color-mix(in srgb,#f59e0b 14%,transparent)}.edmode .edc.saved{background:color-mix(in srgb,#16a34a 16%,transparent);transition:background .8s}.edmode .edc.err{border-color:#dc2626;background:color-mix(in srgb,#dc2626 10%,transparent)}
 .edmode tr.edrow:hover td{background:color-mix(in srgb,var(--accent) 4%,transparent)}.edmode td.edopen,.edmode th.edopen{width:34px;position:sticky;left:0;background:var(--card)}.edhint{margin:0 0 8px}
 .notepage{padding:18px}.notepage .noteed textarea#nx{min-height:42vh}.npin{font-size:.92em}.npdot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.maonbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}.maonbox #maonMsg{margin:16px}.maonbox iframe{display:block;width:100%;height:calc(100vh - 210px);min-height:560px;border:0}
 .nfiles{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.nfiles h3{margin:0;font-size:1rem}.nflist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}.nflist li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px}.nflist li:hover{background:var(--raise)}.nflist .lnk{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-align:start;overflow-wrap:anywhere}.nflist .lnk:hover{text-decoration:underline}
 .noteed{display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--nc);margin:-22px -22px 0;padding:18px 22px 0;border-radius:18px 18px 0 0}
 .nf{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -3597,8 +3598,8 @@ function regRows(L,grpOf){const row=r=>`<tr data-rgopen="${r._id}" tabindex="0">
   g.fields.push({k:"kind",l:"סוג מסגרת",t:"sel",opts:()=>["","גן","מעון יום"],sec:"הרשמה ושיבוץ"},{k:"age_groups",l:"שכבות גיל",t:"multi",opts:()=>REG_AGES,sec:"הרשמה ושיבוץ"},{k:"capacity",l:"מספר מקומות",t:"num",sec:"הרשמה ושיבוץ"})})();
 
 (()=>{if(MODS.some(m=>m.k==="reg"))return;const i=MODS.findIndex(m=>m.k==="kids")+1;
-  MODS.splice(i,0,{k:"reg",l:"הרשמה",i:"spark",tabs:()=>[["reg","בקשות הרשמה",regAll().filter(r=>["חדשה","טופס הושלם"].includes(r.status)).length],...(isAdmin?[["placemgr","מנהלות מוסדות",vals("gardens").filter(g=>g.is_active!==false&&/מעון/.test(g.kind||"")&&!g.manager_email).length||""],["regset","הגדרות הרשמה"]]:[])]});
-  MOD_C.reg="#7c3aed";NEEDS.reg=["registrations","gardens","children","settings"];NEEDS.regset=["settings","gardens"];NEEDS.placemgr=["gardens","office","registrations"];TAB_AREA.placemgr="kids";MOD_AREA.reg=["kids"];TAB_AREA.reg="kids";TAB_AREA.regset="kids"})();
+  MODS.splice(i,0,{k:"reg",l:"הרשמה",i:"spark",tabs:()=>{const open=r=>["חדשה","טופס הושלם"].includes(r.status),A=regAll();return [["reg_g","גנים – בקשות",A.filter(r=>!regIsM(r)&&open(r)).length],...(isAdmin?[["regset","גנים – אתר והגדרות"]]:[]),["reg_m","מעונות – בקשות",A.filter(r=>regIsM(r)&&open(r)).length],...(canMaonAdmin()?[["maonadmin","מעונות – ניהול מלא"]]:[]),["reg","כל הבקשות"],...(isAdmin?[["placemgr","מנהלות מוסדות",vals("gardens").filter(g=>g.is_active!==false&&/מעון/.test(g.kind||"")&&!g.manager_email).length||""]]:[])]}});
+  MOD_C.reg="#7c3aed";NEEDS.reg=["registrations","gardens","children","settings"];NEEDS.reg_g=NEEDS.reg;NEEDS.reg_m=NEEDS.reg;NEEDS.maonadmin=[];NEEDS.regset=["settings","gardens"];NEEDS.placemgr=["gardens","office","registrations"];TAB_AREA.placemgr="kids";MOD_AREA.reg=["kids"];TAB_AREA.reg="kids";TAB_AREA.regset="kids"})();
 function gardenFit(r){const gs=vals("gardens"),kids=vals("children").filter(c=>isOn(c.is_active));
   return gs.map(g=>{let sc=0,why=[];const n=kids.filter(c=>c.garden_id===g._id).length,cap=+g.capacity||0;
     if(r.area&&(g.area===r.area||g.city===r.area)){sc+=4;why.push("באזור")}else if(r.city&&g.city===r.city){sc+=3;why.push("באותה עיר")}
@@ -3606,7 +3607,25 @@ function gardenFit(r){const gs=vals("gardens"),kids=vals("children").filter(c=>i
     if((g.age_groups||[]).length){if(g.age_groups.includes(r.age_group)){sc+=2;why.push(r.age_group)}else sc-=2}
     if(cap){if(n<cap){sc+=1;why.push(`${cap-n} מקומות פנויים`)}else{sc-=3;why.push("מלא")}}
     return {g,sc,n,cap,why}}).sort((a,b)=>b.sc-a.sc||String(a.g.name).localeCompare(b.g.name,"he"))}
-PAGES.reg=()=>{const all=regAll(),q=asNorm?asNorm(RG.q):RG.q.toLowerCase();
+/* ---------- מעונות – ניהול מלא: ממשק הניהול של מערכת המעונות, בתוך קל גן, בכניסה אחת ---------- */
+const regIsM=r=>/מעון/.test(r.type||"")||/מעון/.test(S.gardens?.get(r.garden_id)?.kind||"");
+const canMaonAdmin=()=>isAdmin||(!!me&&!(Array.isArray(me.places)&&me.places.length)&&me.role!=="מנהלת מוסד");
+let MAON_URL="",MAON_AT=0;
+PAGES.maonadmin=()=>{if(!canMaonAdmin())return `<div class="empty"><h2>אין הרשאה</h2><p>ניהול המעונות פתוח להנהלה ולמשרד.</p></div>`;
+  setTimeout(maonLoad,0);
+  return `<div class="ph"><div><h1>מעונות – ניהול מלא</h1><p class="sub">כל ממשק הניהול של המעונות: לוח פניות, תיק משפחה, מיילים להורים, תבניות מייל, טופס ההרשמה, אזור ההורים והגדרות האתר. הנתונים נשארים במערכת המעונות ולא נדרסים.</p></div>
+   <div class="bar"><button class="btn" data-x="maonReload">${ico("refresh")}רענון</button><button class="btn" data-x="maonPop">${ico("link")}פתיחה בחלון נפרד</button><a class="btn" href="https://maonmalchut.com/" target="_blank" rel="noopener">${ico("link")}אתר המעונות</a></div></div>
+   <div class="maonbox"><p class="sub" id="maonMsg">מתחבר למערכת המעונות…</p><iframe id="maonFrame" title="ניהול המעונות" hidden allow="clipboard-write"></iframe></div>`};
+async function maonLoad(force){const f=$("#maonFrame"),m=$("#maonMsg");if(!f)return;
+  if(!force&&MAON_URL&&Date.now()-MAON_AT<5*3600e3){if(f.src!==MAON_URL&&!f.dataset.loaded){f.src=MAON_URL;f.dataset.loaded="1"}f.hidden=false;m.hidden=true;return}
+  try{const r=await call("maonAdminLink",{});MAON_URL=r.url;MAON_AT=Date.now();f.src=MAON_URL;f.dataset.loaded="1";f.hidden=false;m.hidden=true}
+  catch(e){m.hidden=false;m.className="notice bad";m.textContent="לא ניתן להתחבר למערכת המעונות: "+(e.message||"שגיאה")}}
+document.addEventListener("click",e=>{const b=e.target.closest('[data-x="maonReload"],[data-x="maonPop"]');if(!b)return;
+  if(b.dataset.x==="maonReload"){MAON_URL="";const f=$("#maonFrame");if(f)delete f.dataset.loaded;return maonLoad(true)}
+  call("maonAdminLink",{}).then(r=>window.open(r.url,"_blank","noopener")).catch(err=>toast(err.message))});
+PAGES.reg_g=()=>{RG.kind="g";RG.place="";RG.fixed="g";try{return PAGES.reg()}finally{RG.fixed=""}};
+PAGES.reg_m=()=>{RG.kind="m";RG.place="";RG.fixed="m";try{return PAGES.reg()}finally{RG.fixed=""}};
+PAGES.reg=()=>{if(route==="reg"&&!RG.fixed&&RG._last!=="reg"){RG.kind=""}RG._last=route;const all=regAll(),q=asNorm?asNorm(RG.q):RG.q.toLowerCase();
   const cnt=Object.fromEntries(REG_ST.map(s=>[s,all.filter(r=>r.status===s).length]));
   const areas=[...new Set(all.map(r=>r.area||r.city).filter(Boolean))].sort();
   const isM=r=>/מעון/.test(r.type||"")||/מעון/.test(S.gardens?.get(r.garden_id)?.kind||"");
@@ -3617,15 +3636,15 @@ PAGES.reg=()=>{const all=regAll(),q=asNorm?asNorm(RG.q):RG.q.toLowerCase();
   const regDef=defOf("registrations");
   const viewSeg=`<div class="seg" role="group" aria-label="תצוגה"><button data-rgview="" aria-pressed="${!RG.view}">${ico("rows")}תהליך ההרשמה</button><button data-rgview="table" aria-pressed="${RG.view==="table"}">${ico("table")}טבלה מלאה ועריכה</button></div>`;
   const xlMenu=menuHTML("Excel",[mi('data-x="regXls"',`ייצוא ל-Excel (${L.length} בקשות לפי הסינון, כל השדות)`,{ic:"⬇"}),mi('data-x="regXlsAll"',`ייצוא כל הבקשות (${all.length})`,{ic:"⬇"}),canWrite?mi('data-act="import" data-key="registrations" data-list="reg_t"',"קליטה והשוואה מ-Excel (הוספה, עדכון והשוואה)",{ic:"⬆"}):"",canWrite?mi('data-act="tmpl" data-key="registrations"',"הורדת תבנית ריקה לקליטה",{ic:"▦"}):""],{end:true});
-  const head=`<div class="ph"><div><h1>הרשמת תלמידות</h1><p class="sub">כל בקשות ההרשמה מהאתר – מקליטה ועד אישור ושיבוץ בגן</p></div>
-   <div class="bar">${viewSeg}${canWrite&&RG.view!=="table"?`<button class="btn primary" data-act="new" data-key="registrations">${ico("plus")}בקשה חדשה</button>`:""}${RG.view==="table"?"":xlMenu}<a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}אתר ההרשמה</a><button class="btn" data-x="regCopy">${ico("copy")}העתקת הקישור</button>${isAdmin?`<button class="btn" data-go="regset">${ico("gear")}הגדרות</button>`:""}</div></div>`;
-  if(RG.view==="table"){LISTS.reg_t=LISTS.reg_t||{def:regDef,opts:{}};return head+`<div class="seg rgkind" role="group" aria-label="סוג מסגרת">${[["","הכל"],["m","מעונות"],["g","גנים"]].map(([k,l])=>`<button data-rgkind="${k}" aria-pressed="${(RG.kind||"")===k}">${l}</button>`).join("")}</div>`+listHTML("reg_t",{def:regDef,formKey:"registrations",pre:r=>!RG.kind||(RG.kind==="m"?isM(r):!isM(r))})}
+  const head=`<div class="ph"><div><h1>${RG.fixed==="m"?"מעונות – בקשות הרשמה":RG.fixed==="g"?"גנים – בקשות הרשמה":"כל בקשות ההרשמה"}</h1><p class="sub">${RG.fixed==="m"?"הבקשות מאתר המעונות, מתעדכנות מערכת המעונות תוך דקה. לטיפול מלא – לשונית \"מעונות – ניהול מלא\"":RG.fixed==="g"?"כל הבקשות מאתר הגנים – מקליטה ועד אישור ושיבוץ בגן":"גנים ומעונות יחד – לסינון לפי סוג המסגרת"}</p></div>
+   <div class="bar">${viewSeg}${canWrite&&RG.view!=="table"?`<button class="btn primary" data-act="new" data-key="registrations">${ico("plus")}בקשה חדשה</button>`:""}${RG.view==="table"?"":xlMenu}${RG.fixed==="m"?`<a class="btn" href="https://maonmalchut.com/" target="_blank" rel="noopener">${ico("link")}אתר המעונות</a>${canMaonAdmin()?`<button class="btn" data-go="maonadmin">${ico("gear")}ניהול מלא של המעונות</button>`:""}`:`<a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}אתר הגנים</a><button class="btn" data-x="regCopy">${ico("copy")}העתקת הקישור</button>${isAdmin?`<button class="btn" data-go="regset">${ico("gear")}הגדרות אתר הגנים</button>`:""}`}</div></div>`;
+  if(RG.view==="table"){LISTS.reg_t=LISTS.reg_t||{def:regDef,opts:{}};return head+`${RG.fixed?"":`<div class="seg rgkind" role="group" aria-label="סוג מסגרת">${[["","הכל"],["m","מעונות"],["g","גנים"]].map(([k,l])=>`<button data-rgkind="${k}" aria-pressed="${(RG.kind||"")===k}">${l}</button>`).join("")}</div>`}`+listHTML("reg_t",{def:regDef,formKey:"registrations",pre:r=>!RG.kind||(RG.kind==="m"?isM(r):!isM(r))})}
   window.__regL=L;
   return `${head}
    <div class="rgflow">${flow.map((s,i)=>`<button class="rgstep${RG.st===s?" on":""}" data-rgst="${esc(s)}" style="--c:${REG_STC[s]}"><b>${cnt[s]||0}</b><span>${esc(s)}</span>${i<flow.length-1?'<i aria-hidden="true">›</i>':""}</button>`).join("")}
     <div class="rgside">${["רשימת המתנה"].map(s=>`<button class="rgstep small${RG.st===s?" on":""}" data-rgst="${esc(s)}" style="--c:${REG_STC[s]}"><b>${cnt[s]||0}</b><span>${s}</span></button>`).join("")}<button class="rgstep small${RG.st==="__closed"?" on":""}" data-rgst="__closed" style="--c:#94a3b8"><b>${(cnt["נדחתה"]||0)+(cnt["בוטלה"]||0)}</b><span>נדחו / בוטלו</span></button></div></div>
    ${RG.st&&RG.st!=="__closed"?`<p class="sub rghint">${ico("spark")} ${esc(REG_HINT[RG.st]||"")} <button class="btn sm ghost" data-rgst="">הצגת הכל</button></p>`:""}
-   <div class="seg rgkind" role="group" aria-label="סוג מסגרת">${[["","הכל"],["m","מעונות"],["g","גנים"]].map(([k,l])=>`<button data-rgkind="${k}" aria-pressed="${(RG.kind||"")===k}">${l} <small>${k?all.filter(r=>k==="m"?isM(r):!isM(r)).length:all.length}</small></button>`).join("")}</div>
+   ${RG.fixed?"":`<div class="seg rgkind" role="group" aria-label="סוג מסגרת">${[["","הכל"],["m","מעונות"],["g","גנים"]].map(([k,l])=>`<button data-rgkind="${k}" aria-pressed="${(RG.kind||"")===k}">${l} <small>${k?all.filter(r=>k==="m"?isM(r):!isM(r)).length:all.length}</small></button>`).join("")}</div>`}
    <div class="row rgfil"><select data-rgf="place" aria-label="מוסד"><option value="">כל המוסדות</option>${(()=>{const G=vals("gardens").filter(g=>!RG.kind||(RG.kind==="m")===/מעון/.test(g.kind||"")).sort((a,b)=>String(a.name).localeCompare(b.name,"he"));const opt=g=>`<option value="${g._id}"${RG.place===g._id?" selected":""}>${esc(g.name)} (${all.filter(r=>r.garden_id===g._id).length})</option>`;if(RG.kind!=="g")return G.map(opt).join("");const A=new Map();G.forEach(g=>{const k=g.area||g.city||"ללא אזור";if(!A.has(k))A.set(k,[]);A.get(k).push(g)});return [...A.keys()].sort((a,b)=>a.localeCompare(b,"he")).map(k=>`<optgroup label="${esc(k)}">${A.get(k).map(opt).join("")}</optgroup>`).join("")})()}</select><input class="search" type="search" id="rgQ" value="${esc(RG.q)}" placeholder="חיפוש לפי שם, ת.ז., טלפון, מספר בקשה…" style="flex:1" aria-label="חיפוש הרשמות">
     <select data-rgf="type" aria-label="סוג"><option value="">כל הסוגים</option>${["גן","מעון יום","צהרון"].map(t=>`<option${RG.type===t?" selected":""}>${t}</option>`).join("")}</select>
     <select data-rgf="age" aria-label="שכבת גיל"><option value="">כל הגילאים</option>${REG_AGES.map(t=>`<option${RG.age===t?" selected":""}>${t}</option>`).join("")}</select>
@@ -3700,7 +3719,7 @@ const regCities=c=>Object.entries(c.cities&&Object.keys(c.cities).length?c.citie
 const cityRow=(n="",a=[])=>`<div class="cityrow"><input data-cn value="${esc(n)}" placeholder="שם העיר" aria-label="שם העיר"><input data-ca value="${esc((a||[]).join(", "))}" placeholder="שכונות, מופרדות בפסיק (לא חובה)" aria-label="שכונות"><button class="btn sm ghost" data-rscity="del" type="button" aria-label="הסרת העיר">הסרה</button></div>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rscity]");if(!b)return;if(b.dataset.rscity==="add"){$("#rsCities").insertAdjacentHTML("beforeend",cityRow());$("#rsCities .cityrow:last-child [data-cn]").focus()}else b.closest(".cityrow").remove()});
 PAGES.regset=()=>{const c=regCfg(),yr=c.year_start||(new Date().getMonth()>=8?new Date().getFullYear()+1:new Date().getFullYear()+1);
-  return `<div class="ph"><div><h1>הגדרות הרשמה</h1><p class="sub">מה ההורים רואים באתר ההרשמה ואיך הבקשות נקלטות</p></div><div class="bar"><a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}צפייה באתר</a></div></div>
+  return `<div class="ph"><div><h1>גנים – אתר ההרשמה והגדרות</h1><p class="sub">מה ההורים רואים באתר הגנים ואיך הבקשות נקלטות. אתר המעונות מנוהל בלשונית "מעונות – ניהול מלא".</p></div><div class="bar"><a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}צפייה באתר</a></div></div>
    <section class="card col rgset">
     <label class="row"><input type="checkbox" id="rsOpen"${c.open!==false?" checked":""}> <b>ההרשמה פתוחה</b></label>
     <label>הודעה כשההרשמה סגורה<input id="rsClosed" value="${esc(c.closed_msg||"ההרשמה סגורה כרגע. ניתן לפנות למשרד.")}"></label>
