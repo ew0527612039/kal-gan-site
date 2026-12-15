@@ -626,6 +626,13 @@ p,li{text-wrap:pretty}
 .h2{margin:0;font-weight:800;font-size:clamp(36px,4.8vw,64px);line-height:1.05;color:inherit}
 .hl{color:var(--berry)}.p-ink .hl{color:var(--berryB)}
 /*letter*/
+.gal{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,16vw,230px);gap:14px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:var(--ink2)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;right:12px;bottom:12px;background:rgba(10,19,34,.72);color:#fff;font-size:14.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+.g-a{grid-column:span 8;grid-row:span 2}.g-b{grid-column:span 4;grid-row:span 2}.g-c,.g-d,.g-e,.g-f{grid-column:span 3}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}.g-a{grid-column:span 2;grid-row:span 2}.g-b{grid-column:span 1;grid-row:span 2}.g-c,.g-d,.g-e,.g-f{grid-column:span 1}}
+
 .letter+.agecards{margin-top:clamp(32px,4vw,56px)}
 .letter{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
 .letter-q{margin:0;padding:22px 24px;border-radius:22px;background:rgba(255,255,255,.07);position:sticky;top:110px}
@@ -970,14 +977,13 @@ footer h4{font-family:var(--disp);color:#fff}
     <div class="hero-copy">
       <p id="pill" hidden><span id="pillTxt"></span></p>
       <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="mark">מקום לגדול בו<b>.</b></span></span></h1>
-      <p data-t="hero_lead" class="lead h-in" id="intro">רשת גני ילדות לבנות בחינוך חרדי. גננת שמכירה כל בת, סדר יום עם תפילה וברכות, וקשר קבוע עם הבית – עד שהיא עולה לכיתה א׳.</p>
+      <p data-t="hero_lead2" class="lead h-in" id="intro">כאן הבת שלך גדלה בשמחה, באהבה ובחינוך חרדי.<br>גננת שמכירה אותה בשמה, יום מלא בתפילה, משחק וחוויה – עד שהיא מוכנה לכיתה א׳.</p>
       <div class="hero-cta h-in"><a data-t="hero_btn3" class="btn btn-main" href="#vision">בואו להכיר</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
       <p data-t="hero_note" class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p>
     </div>
     <div class="hero-ph" aria-hidden="false">
       <figure class="hp1"><img src="img/corner.jpg" alt="פינת משחק עם מטבחון באחד מגני הרשת" width="1200" height="960" fetchpriority="high"></figure>
       <figure class="hp2"><img src="img/table.jpg" alt="שולחן יצירה עגול עם כיסאות קטנים" width="667" height="1400" loading="lazy"></figure>
-      <p data-t="hero_quote" class="hp-q">כׇּל כְּבוּדָּה בַת מֶלֶךְ פְּנִימָה</p>
     </div>
   </div></section>
 
@@ -1014,7 +1020,19 @@ footer h4{font-family:var(--disp);color:#fff}
   <section class="panel p-paper" id="vision"><div class="shade"></div><div class="wrap pad vis">
     <div class="vis-txt"><div class="sh rv"><p data-t="home_kicker" class="kicker">כל ילדה בת מלך – נסיכה</p><h2 class="h2"><span data-t="home_title">גני מלכות –</span><br><span data-t="home_title2" class="hl">הבית לנסיכה שלך.</span></h2><blockquote class="pq"><p data-t="home_quote">״הגננות המסורות, שיראתן קודמת לחוכמתן ואהבתן את הילדות היא ללא גבולות.״</p><cite>מתוך דבר המנהלת</cite></blockquote></div>
       <dl class="vals rv" id="vals"></dl></div>
-    <figure class="vis-ph rv"><img src="img/corner.jpg" alt="פינת משחק עם מטבחון באחד הגנים" loading="lazy" width="1200" height="960"><figcaption>כׇּל כְּבוּדָּה בַת מֶלֶךְ פְּנִימָה</figcaption></figure>
+    <figure class="vis-ph rv"><img src="img/corner.jpg" alt="פינת משחק עם מטבחון באחד הגנים" loading="lazy" width="1200" height="960"></figure>
+  </div></section>
+
+  <section class="panel p-ink" id="gallery"><div class="shade"></div><div class="wrap pad">
+    <div class="sh rv"><p data-t="gal_kicker" class="kicker">הצצה לגנים</p><h2 class="h2"><span data-t="gal_title">ככה זה נראה</span><br><span data-t="gal_title2" class="hl">מבפנים ומבחוץ.</span></h2></div>
+    <div class="gal rv">
+      <figure class="g-a"><img src="img/g-library.webp" alt="קיר הספר בגן: מדפי ספרים ופינת לימוד" loading="lazy" width="1179" height="660"><figcaption>קיר הספר</figcaption></figure>
+      <figure class="g-b"><img src="img/g-kitchen.webp" alt="פינה סוציו־דרמטית עם מטבחון, שולחן ועגלות" loading="lazy" width="499" height="806"><figcaption>פינה סוציו־דרמטית</figcaption></figure>
+      <figure class="g-c"><img src="img/g-reading.webp" alt="פינת קריאה עם ספות ומדפי ספרים" loading="lazy" width="970" height="546"><figcaption>פינת הקריאה</figcaption></figure>
+      <figure class="g-d"><img src="img/g-art.webp" alt="קיר יצירה משותף בנושא חורף" loading="lazy" width="1159" height="815"><figcaption>קיר יצירה משותף</figcaption></figure>
+      <figure class="g-e"><img src="img/g-yard1.webp" alt="החצר: בית משחק, דוכן מכירות ומכונית" loading="lazy" width="1269" height="846"><figcaption>בחצר שלנו</figcaption></figure>
+      <figure class="g-f"><img src="img/g-yard2.webp" alt="החצר: מגלשה, כדורי פיזיו ותיאטרון בובות" loading="lazy" width="1150" height="846"><figcaption>משחק ותנועה בחצר</figcaption></figure>
+    </div>
   </div></section>
 
   <section class="panel p-berry" id="process"><div class="shade"></div><div class="wrap pad">
@@ -1035,7 +1053,7 @@ footer h4{font-family:var(--disp);color:#fff}
               <div class="ph-f"><small>טלפון נייד</small><b data-t="052-0000000"></b></div>
               <div class="ph-f"><small>עיר ושכונה</small><b data-t="בית שמש, רמה ד׳"></b></div>
             </div>
-            <div class="lf-foot"><p class="ph-saved"><i></i>נשמר אוטומטית</p><span class="ph-btn" id="phBtn">שליחת הבקשה</span></div>
+            <div class="lf-foot"><p class="ph-saved"><i></i>נשמר כטיוטה</p><span class="ph-btn" id="phBtn">שליחת הבקשה</span></div>
           </div>
           <div class="ph-toast" id="phToast"><i><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>הבקשה נשלחה</b><small>עדכונים יגיעו למייל</small></span></div>
         </div></div>
@@ -1053,7 +1071,7 @@ footer h4{font-family:var(--disp);color:#fff}
 
 <section class="panel p-paper" id="locs"><div class="shade"></div><div class="wrap pad">
     <blockquote class="pq pq-wide rv"><p data-t="locs_quote">״בכל גן מרכזי למידה, פינות סוציו־דרמטיות מושקעות ומאובזרות, משחקי תנועה ומשחקים דידקטיים.״</p><cite>מתוך דבר המנהלת</cite></blockquote>
-    <div class="sh rv"><p class="kicker">הגנים שלנו</p><h2 data-t="locs_title" class="h2">גני הרשת בערים.<br><span data-t="locs_title2" class="hl">בחרו עיר.</span></h2><p data-t="locs_lead" class="lead">בכל עיר גנים בשכונות שונות. בחרו את העיר שלכם, ותמשיכו ישר לטופס ההרשמה.</p></div>
+    <div class="sh rv"><p class="kicker">הגנים שלנו</p><h2 data-t="locs_title" class="h2">גני הרשת בערים.<br><span data-t="locs_title2" class="hl">בחרו עיר.</span></h2><p data-t="locs_lead" class="lead">בכל עיר פועלים גנים בכמה שכונות. בוחרים עיר וממשיכים ישירות לטופס ההרשמה.</p></div>
     <div class="lc rv"><div class="lc-tabs" role="tablist" aria-label="ערים" id="lcTabs"></div><div class="lc-card" role="tabpanel" id="locList" aria-live="polite"></div></div>
   </div></section>
 
@@ -1086,7 +1104,7 @@ footer h4{font-family:var(--disp);color:#fff}
         <div class="sidecard quiet"><h4>פרטיות</h4><ul>
           <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>נשמרים במערכת המאובטחת של הרשת בלבד</span></li>
           <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>משמשים רק להרשמה ולשיבוץ</span></li>
-          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>הטופס נשמר אוטומטית במכשיר שלכם, כך שאפשר להפסיק ולהמשיך</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>הטופס נשמר כטיוטה, וניתן להמשיך את המילוי בכל עת</span></li>
         </ul></div>
       </aside>
     </div>
@@ -1124,12 +1142,18 @@ const rpc=(fn,...args)=>new Promise((res,rej)=>{if(!API)return rej(new Error("ה
 /* ---------- configuration (set by the office) ---------- */
 const now=new Date();
 let INFO={year_start:now.getMonth()>=8?now.getFullYear()+1:now.getFullYear(),year_label:"",types:["גן"],soon:["צהרון"],areas:[],cities:{"בית שמש":[],"מודיעין עילית":[],"אחיסמך":[]},open:true,faq:[],form:{},texts:{}};
-const DEF_L={type:"סוג המסגרת",city:"עיר מגורים",area:"אזור / שכונה",first_name:"שם פרטי",last_name:"שם משפחה",id_number:"מספר זהות של הילדה",birth_date:"תאריך לידה",parent1_first_name:"שם פרטי",parent1_last_name:"שם משפחה",parent1_phone:"טלפון נייד",email:"מייל לעדכונים",parent2_first_name:"שם פרטי",parent2_last_name:"שם משפחה",parent2_phone:"טלפון נייד",street:"רחוב",house_number:"מספר בית",notes:"משהו שחשוב שנדע?"};
-const DEF_H={id_number:"9 ספרות, כולל ספרת ביקורת",email:"של האב או של האם – לכאן יישלחו האישורים והעדכונים"};
+const DEF_L={type:"סוג המסגרת",city:"עיר מגורים",area:"אזור / שכונה",first_name:"שם פרטי",last_name:"שם משפחה",id_number:"מספר זהות של הילדה",birth_date:"תאריך לידה",parent1_first_name:"שם פרטי",parent1_last_name:"שם משפחה",parent1_phone:"טלפון נייד",email:"מייל לעדכונים",parent2_first_name:"שם פרטי",parent2_last_name:"שם משפחה",parent2_phone:"טלפון נייד",street:"רחוב",house_number:"מספר בית",notes:"משהו שחשוב שנדע?",prev_frame:"איפה הייתה הילדה בשנה שעברה?",prev_frame_name:"שם המסגרת",prev_address:"כתובת קודמת",pref_street:"גן מבוקש – באיזה רחוב?",parent1_id:"מספר זהות",f_job:"עיסוק",f_work:"מקום העיסוק",f_yeshiva:"הישיבה שבה למד האב",f_shul:"בית הכנסת שבו מתפלל האב",parent2_id:"מספר זהות",m_maiden:"שם משפחה לפני הנישואין",m_study:"מקום לימודים לפני הנישואין",m_job:"עיסוק",m_work:"מקום העיסוק",home_phone:"טלפון בבית",ref_name:"כתובת לבירורים – שם",ref_phone:"כתובת לבירורים – טלפון",siblings:"פרטי האחים"};
+const DEF_H={siblings:"שם, גיל ומוסד לימודים – שורה לכל אחד",ref_name:"משפחה או רב שאפשר לברר אצלם",pref_street:"אם יש גן מסוים שאתם מבקשים",id_number:"9 ספרות, כולל ספרת ביקורת",email:"של האב או של האם – לכאן יישלחו האישורים והעדכונים"};
 const CORE=["type","city","first_name","last_name","id_number","birth_date","parent1_first_name","parent1_last_name","parent1_phone","parent2_first_name","parent2_last_name","parent2_phone","email"];
 const FC=k=>(INFO.form||{})[k]||{};
 const LBL=k=>FC(k).label||DEF_L[k]||k,HLP=k=>FC(k).help||DEF_H[k]||"";
-const REQ=k=>CORE.includes(k)||("req" in FC(k)?!!FC(k).req:(k==="area"||k==="parent1_last_name"));
+const QREQ=["prev_frame","parent1_id","f_job","f_yeshiva","f_shul","parent2_id","m_maiden","m_study","m_job"];
+/* שדות משאלון ההרשמה שנשלחים כתשובות נוספות (עם הכותרת שלהם) */
+const QX=["prev_frame","prev_frame_name","prev_address","pref_street","f_job","f_work","f_yeshiva","f_shul","m_maiden","m_study","m_job","m_work","home_phone","ref_name","ref_phone","siblings"];
+const QXL={f_job:"עיסוק האב",f_work:"מקום העיסוק של האב",m_job:"עיסוק האם",m_work:"מקום העיסוק של האם",parent1_id:"מספר זהות – האב",parent2_id:"מספר זהות – האם"};
+const gem=n=>{const L=[[400,"ת"],[300,"ש"],[200,"ר"],[100,"ק"],[90,"צ"],[80,"פ"],[70,"ע"],[60,"ס"],[50,"נ"],[40,"מ"],[30,"ל"],[20,"כ"],[10,"י"],[9,"ט"],[8,"ח"],[7,"ז"],[6,"ו"],[5,"ה"],[4,"ד"],[3,"ג"],[2,"ב"],[1,"א"]];let r="";n%=1000;for(const[v,c]of L)while(n>=v){if(n===15){r+="טו";n=0;break}if(n===16){r+="טז";n=0;break}r+=c;n-=v}return r.length>1?r.slice(0,-1)+"״"+r.slice(-1):r+"׳"};
+const hebDate=iso=>{try{const P=new Intl.DateTimeFormat("he-IL-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).formatToParts(new Date(iso+"T12:00:00")),g=t=>(P.find(x=>x.type===t)||{}).value||"";return `${gem(+g("day"))} ${g("month")} ${gem(+g("year"))}`.replace(/\s+/g," ").trim()}catch(e){return ""}};
+const REQ=k=>CORE.includes(k)||("req" in FC(k)?!!FC(k).req:(k==="area"||k==="parent1_last_name"||QREQ.includes(k)));
 const HID=k=>!CORE.includes(k)&&!!FC(k).hide;
 const FIXT=v=>String(v).replace(/תורני/g,"חרדי");const TX=(k,d)=>{const v=(INFO.texts||{})[k];return v?FIXT(v):d};
 const EXQ=()=>((INFO.form||{}).__extra||[]).filter(q=>q&&q.id&&q.label).slice(0,20);
@@ -1191,7 +1215,7 @@ function paintStages(){const Y=INFO.year_start;$("#stGan").innerHTML=[["טרום
   const w=[...W.children],t=[...S.children];let i=0;w[0].classList.add("on");t[0].classList.add("on");const fitW=k=>{W.style.width=w[k].scrollWidth+"px"};fitW(0);addEventListener("resize",()=>fitW(i));if(document.fonts)document.fonts.ready.then(()=>fitW(i));if(RM)return;
   setInterval(()=>{if(document.hidden)return;const j=(i+1)%P.length;[w,t].forEach(L=>{const n=L[j];n.style.transition="none";n.classList.remove("out");void n.offsetWidth;n.style.transition="";L[i].classList.replace("on","out");n.classList.add("on")});fitW(j);i=j},2800)})();
 /* ---------- values ---------- */
-const VAL_DEF=[["צוות מסור","גננות שיראתן קודמת לחוכמתן, בהדרכה פדגוגית צמודה."],["התנסות ומשחק","מרכזי למידה, פינות סוציו־דרמטיות מאובזרות, משחקי תנועה ומשחקים דידקטיים."],["חוויה ושמחה","פעילות חברתית ענפה: ריתמיקה, מסיבות וחוויות מיוחדות."]];
+const VAL_DEF=[["צוות מסור","גננות מסורות ומקצועיות, בהדרכה פדגוגית צמודה."],["התנסות ומשחק","מרכזי למידה, פינות סוציו־דרמטיות מאובזרות, משחקי תנועה ומשחקים דידקטיים."],["חוויה ושמחה","פעילות חברתית ענפה: ריתמיקה, מסיבות וחוויות מיוחדות."]];
 function paintVals(){const t=(INFO.texts||{}).home_values,L=t?t.split(/\n+/).map(l=>l.split("|").map(x=>x.trim())).filter(x=>x[0]).slice(0,6):VAL_DEF;
   $("#vals").innerHTML=L.slice(0,4).map(([h,p])=>`<dt>${esc(h)}</dt><dd>${esc(p||"")}</dd>`).join("")}
 
@@ -1203,7 +1227,7 @@ function paintLocs(){const L=INFO.locs||{};let C=Object.keys(L);
   const cnt=c=>{const x=L[c];return x&&x.gan?`${x.gan} ${x.gan>1?"גנים":"גן"}`:""};
   $("#lcTabs").innerHTML=C.map((c,i)=>`<button role="tab" id="lct${i}" aria-controls="locList" aria-selected="${i?"false":"true"}" tabindex="${i?-1:0}" data-lc="${esc(c)}">${esc(c)}<small>${esc(cnt(c)||(areasOf(c).length?areasOf(c).length+" שכונות":""))}</small></button>`).join("");
   const show=(c,anim)=>{const ar=areasOf(c),k=$("#locList"),n=cnt(c);
-    k.innerHTML=`<svg class="crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/></svg><h3>${esc(c)}</h3><p class="sub">${n?esc(n)+" של הרשת בעיר":"גני הרשת בעיר"}${ar.length?" · בשכונות:":""}</p>${ar.length?`<div class="ars">${ar.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`:`<div class="ars"><span>השיבוץ לגן לפי השכונה שלכם</span></div>`}${INFO.open?`<a class="btn btn-main" href="#register" data-city="${esc(c)}">להרשמה בגני ${esc(c)}</a>`:`<p class="sub">ההרשמה תיפתח בקרוב.</p>`}`;
+    k.innerHTML=`<svg class="crown" viewBox="0 0 32 24" aria-hidden="true"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/></svg><h3>${esc(c)}</h3><p class="sub">${n?esc(n)+" של הרשת בעיר":"גני הרשת בעיר"}${ar.length?" · בשכונות:":""}</p>${ar.length?`<div class="ars">${ar.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`:`<div class="ars"><span>שיבוץ לגן לפי שכונת המגורים</span></div>`}${INFO.open?`<a class="btn btn-main" href="#register" data-city="${esc(c)}">להרשמה בגני ${esc(c)}</a>`:`<p class="sub">ההרשמה תיפתח בקרוב.</p>`}`;
     k.setAttribute("aria-labelledby","lct"+C.indexOf(c));
     if(anim){k.classList.remove("sw");void k.offsetWidth;k.classList.add("sw")}};
   show(C[0],false);
@@ -1218,7 +1242,7 @@ const FAQ_DEF=[{q:"מתי מתחילה שנת הלימודים?",a:"ב-1 בספ�
  {q:"מתי נדע לאיזה גן שובצנו?",a:"אחרי השלמת הפרטים המשרד משבץ לגן המתאים ושולח אישור במייל. בכל רגע אפשר לבדוק את מצב הבקשה בקישור האישי."},
  {q:"האם אפשר לקבל סבסוד למעון?",a:"כן. במעון מוכר אפשר לבקש דרגת סבסוד ממשרד העבודה. ההסבר המלא נמצא במדריך \"דרגה במעון יום\" במרכז המידע."},
  {q:"ההרשמה כאן מחליפה את הרישום בעירייה?",a:"לגני ילדות – לא תמיד. בחלק מהמקרים צריך להירשם גם ברשות המקומית. הפרטים במדריך \"מועדי רישום\"."},
- {q:"טעיתי בפרטים בטופס. מה עושים?",a:"פונים למשרד ונתקן. את פרטי ההורים והכתובת אפשר לעדכן גם בטופס השלמת הפרטים שיישלח אליכם."}];
+ {q:"טעיתי בפרטים בטופס. מה עושים?",a:"פונים למשרד ונתקן. את את פרטי ההורים והכתובת ניתן לעדכן גם בטופס השלמת הפרטים, שיישלח במייל."}];
 const faqList=()=>(INFO.faq||[]).length?INFO.faq:FAQ_DEF;
 function paintFaq(){$("#faq").hidden=false;$("#navFaq").hidden=false;$("#faqList").innerHTML=faqList().map(f=>`<details class="glass"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");watch()}
 function paintVisit(){const ph=INFO.phone,em=INFO.email;$("#visit").hidden=!(ph||em);if(!ph&&!em)return;$("#visitTxt").textContent=TX("visit_text","אפשר לתאם ביקור בגן או במעון, לראות את המקום ולהכיר את הצוות.");
@@ -1234,52 +1258,52 @@ const ICN={first:'<path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2
 const TC={first:["var(--mint-s)","var(--mint-d)"],register:["var(--blush)","var(--rose-d)"],dates:["var(--mint-s)","var(--mint-d)"],subsidy:["var(--butter-s)","var(--gold-d)"],ages:["var(--blush)","var(--rose-d)"],docs:["var(--mint-s)","var(--mint-d)"],after:["var(--butter-s)","var(--gold-d)"],privacy:["rgba(47,37,66,.08)","var(--ink)"]};
 const G=[
  {id:"register",t:"איך נרשמים אצלנו",s:"מילוי הטופס באתר, צעד אחר צעד",min:2,
-  sum:()=>`ההרשמה לגני מלכות נעשית כאן באתר, בטופס קצר של ארבעה שלבים. לא צריך לצרף מסמכים בשלב הזה, והטופס נשמר אוטומטית במכשיר שלכם.`,
+  sum:()=>`ההרשמה לגני מלכות נעשית כאן באתר, בטופס קצר בארבעה שלבים. בשלב האחרון מצרפים צילום תעודת זהות עם ספח. הטופס נשמר כטיוטה, וניתן להמשיך את המילוי בכל עת.`,
   steps:()=>[["בוחרים מסגרת, עיר ואזור",`ב${IN("#register","טופס ההרשמה")} בוחרים גן ילדות, ואחר כך את העיר מהרשימה. להרשמה למעון יום יש אתר נפרד – <a href="https://maonmalchut.com" target="_blank" rel="noopener">מעון מלכות</a>. אם בעיר יש כמה אזורים, נפתחת רשימה נוספת לבחירת האזור.`],
-   ["ממלאים את פרטי הילדה",`שם, מספר זהות ותאריך לידה – כפי שמופיעים בתעודת הזהות. הטופס מחשב לבד את שכבת הגיל לשנת ${esc(yl())}, ואם המסגרת שבחרתם לא מתאימה לגיל, הוא מציע להחליף בלחיצה.`,`<b>טיפ:</b> אם מספר הזהות מסומן באדום, כנראה שחסרה או התחלפה ספרה. כדאי להעתיק אותו מהספח.`],
+   ["ממלאים את פרטי הילדה",`שם, מספר זהות ותאריך לידה – כפי שמופיעים בתעודת הזהות. המערכת מחשבת את שכבת הגיל לשנת ${esc(yl())}, ואם המסגרת שנבחרה אינה מתאימה לגיל, היא מציעה להחליף בלחיצה.`],
    ["ממלאים את פרטי ההורים","טלפון נייד ומייל. לכתובת המייל יישלחו האישור, הקישור למעקב וטופס ההשלמה, ולכן חשוב לוודא שהיא נכונה."],
    ["בודקים ושולחים","במסך האחרון מוצג סיכום של כל הפרטים, עם אפשרות לערוך כל חלק. אחרי האישור והשליחה מקבלים מספר בקשה ומייל עם קישור אישי."]],
   src:()=>[]},
  {id:"dates",t:"מועדי רישום",s:"מתי נרשמים, ולאן",min:3,
-  sum:()=>`יש שני רישומים נפרדים: <b>הרישום אצלנו</b>, לשיבוץ בגן או במעון של הרשת, ו<b>הרישום לגני ילדים ברשות המקומית</b>, שמתקיים בדרך כלל בינואר–פברואר. לגיל מעון אין רישום ברשות.`,
-  steps:()=>[["נרשמים אצלנו",`הרישום לגני מלכות לשנת ${esc(yl())} ${INFO.open?`פתוח עכשיו ב${IN("#register","טופס ההרשמה")}`:"סגור כרגע, ונעדכן כאן כשייפתח"}. כדאי להירשם מוקדם, כי השיבוץ נעשה לפי המקומות הפנויים בכל אזור.`],
-   ["לגן ילדות: נרשמים גם ברשות המקומית",`בתקופת הרישום הארצית נרשמים גם באתר העירייה או במחלקת החינוך. בשנת תשפ"ז הרישום התקיים בין 19.1.2026 ל-8.2.2026; המועד לשנה הבאה יפורסם על ידי משרד החינוך והרשויות. פירוט ב${X(U.kzReg,"מדריך הרישום לגן באתר כל זכות")}.`,`<b>חשוב לדעת:</b> אם הרשות מבקשת אישור קבלה מהגן, פנו למשרד ונשלח לכם.`],
-   ["למעון יום: מבקשים דרגה",`במעון אין רישום ברשות, אבל כדאי לבקש סבסוד של שכר הלימוד. איך עושים את זה – ב${IN("#guide/subsidy","מדריך הדרגה במעון")}.`],
+  sum:()=>`יש שני רישומים נפרדים:<br><b>1. רישום לגני מלכות</b> – לשיבוץ בגן של הרשת.<br><b>2. רישום ברשות המקומית</b> – בדרך כלל בינואר–פברואר.<br>לגיל מעון אין רישום ברשות.`,
+  steps:()=>[["נרשמים אצלנו",`הרישום לגני מלכות לשנת ${esc(yl())} ${INFO.open?`פתוח עכשיו ב${IN("#register","טופס ההרשמה")}`:"סגור כרגע, ונעדכן כאן כשייפתח"}. מומלץ להירשם מוקדם, כי השיבוץ נעשה לפי המקומות הפנויים בכל אזור.`],
+   ["לגן ילדות: נרשמים גם ברשות המקומית",`בתקופת הרישום הארצית נרשמים גם באתר העירייה או במחלקת החינוך. בשנת תשפ"ז הרישום התקיים בין 19.1.2026 ל-8.2.2026; המועד לשנה הבאה יפורסם על ידי משרד החינוך והרשויות. פירוט ב${X(U.kzReg,"מדריך הרישום לגן באתר כל זכות")}.`,`<b>חשוב לדעת:</b> אם הרשות מבקשת אישור קבלה מהגן, המשרד ישלח אותו לפי בקשה.`],
+   ["למעון יום: מבקשים דרגה",`במעון אין רישום ברשות, אבל מומלץ לבקש סבסוד של שכר הלימוד. איך עושים את זה – ב${IN("#guide/subsidy","מדריך הדרגה במעון")}.`],
    ["1 בספטמבר – פותחים שנה","שנת הלימודים בגנים ובמעונות מתחילה ב-1 בספטמבר. פרטים על יום הפתיחה יישלחו במייל לקראת סוף הקיץ."]],
   src:()=>[[U.kzReg,"כל זכות – רישום לגן ילדים"]]},
  {id:"subsidy",t:"דרגה במעון יום",s:"סבסוד שכר הלימוד – איך מבקשים",min:4,
   sum:()=>`הדרגה קובעת כמה תשלמו בפועל למעון. היא נקבעת לפי ההכנסה לנפש במשפחה ולפי מספר הילדים במעונות – מדרגה 3 (השתתפות גבוהה של המדינה) ועד דרגה 12 (ללא סבסוד). מגישים את הבקשה באתר הממשלתי, בלי לצאת מהבית.`,
   steps:()=>[["נרשמים למעון מוכר","מעונות גני מלכות מוכרים ומפוקחים, ולכן אפשר לבקש עבורם סבסוד."],
-   ["המעון מדווח שהילדה נקלטה","אחרי אישור ההרשמה אנחנו מדווחים על הילדה במערכת של משרד העבודה. בלי הדיווח הזה הבקשה לא מתקדמת, ואם עבר זמן רב כדאי לפנות למשרד."],
+   ["המעון מדווח שהילדה נקלטה","אחרי אישור ההרשמה אנחנו מדווחים על הילדה במערכת של משרד העבודה. בלי הדיווח הזה הבקשה לא מתקדמת, ואם עבר זמן רב מומלץ לפנות למשרד."],
    ["הורה אחד פותח בקשה",`נכנסים ל${X(U.gov,"דף הבקשה לסבסוד באתר gov.il")}, מזדהים בהזדהות הלאומית (קוד לטלפון או תעודה ביומטרית), וממלאים את פרטי המשפחה והעבודה.`],
    ["ההורה השני משלים","במשפחה עם שני הורים נשלח להורה השני קישור, ובו הוא משלים את הפרטים שלו. הבקשה נבדקת רק אחרי ששני ההורים סיימו."],
-   ["מצרפים מסמכים, אם מבקשים","בדרך כלל: תלושי שכר אחרונים, או אישור לימודים או עבודה. כדאי לבדוק בתיבת המייל ובאתר אם ביקשו השלמות."],
+   ["מצרפים מסמכים, אם מבקשים","בדרך כלל: תלושי שכר אחרונים, או אישור לימודים או עבודה. מומלץ לבדוק בתיבת המייל ובאתר אם ביקשו השלמות."],
    ["בודקים את הדרגה שנקבעה",`את הדרגה רואים ב${X(U.check,"מערכת בירור הדרגה של משרד העבודה")}. עד שהדרגה נקבעת ייתכן שתשלמו מחיר מלא, וההפרש יוחזר בהמשך.`,`<b>הדרגה לא נכונה?</b> אפשר להגיש בקשה לתיקון דרגה עד 31 באוגוסט של אותה שנת לימודים. מוקד המידע: <bdi dir="ltr">*2969</bdi>.`]],
   extra:()=>`<div class="tip" style="margin-top:22px"><b>ילדה נוספת במעון?</b> כשיש במשפחה שני ילדים ויותר במעונות, הדרגה יורדת באחת – כלומר הנחה גדולה יותר. פירוט ב${X(U.kzDeg,"טבלת הדרגות באתר כל זכות")}.</div>`,
   src:()=>[[U.gov,"gov.il – בקשה לסבסוד שכר לימוד במעונות"],[U.check,"משרד העבודה – בירור דרגת הזכאות"],[U.kzSub,"כל זכות – השתתפות בשכר הלימוד"],[U.dept,"משרד העבודה – אגף מעונות יום"]]},
- {id:"ages",t:"גילאים ושכבות",s:"לאיזו שכבה הבת שלכם שייכת",min:1,
+ {id:"ages",t:"גילאים ושכבות",s:"לאיזו שכבת גיל הבת שייכת",min:1,
   sum:()=>`בגני הילדים השכבה נקבעת לפי <b>שנת הלידה הלועזית</b> בלבד. במעון היום הקבלה היא מגיל 3 חודשים בתחילת שנת הלימודים.`,
   table:()=>{const Y=INFO.year_start,r=(a,c,y,f)=>`<tr><td><span class="tg ${c}">${a}</span></td><td>${y}</td><td>${f}</td></tr>`;return `<table class="atable"><thead><tr><th>שכבה בשנת ${esc(yl())}</th><th>שנת לידה</th><th>מסגרת</th></tr></thead><tbody>${r("חובה","tg-g",Y-5,"גן ילדות")}${r("טרום חובה","tg-g",Y-4,"גן ילדות")}${r("טרום טרום חובה","tg-g",Y-3,"גן ילדות")}${r("מעון יום","tg-m",`${Y-2} ואילך`,"מעון יום")}</tbody></table>`},
   steps:()=>[["מוצאים את שנת הלידה בטבלה",`השכבה מופיעה בשורה של שנת הלידה. בנות שנולדו לפני ${INFO.year_start-5} עולות בשנה זו לכיתה א׳.`],
    ["ממלאים בטופס",`ב${IN("#register","טופס ההרשמה")} השכבה מחושבת אוטומטית לפי תאריך הלידה, ומוצגת לפני השליחה.`]],
   src:()=>[]},
  {id:"docs",t:"מסמכים",s:"מה צריך, ומתי",min:2,
-  sum:()=>`בטופס ההרשמה לא צריך לצרף כלום. את המסמכים מעלים רק בשלב "השלמת הפרטים", ואפשר פשוט לצלם בטלפון.`,
+  sum:()=>`בטופס ההרשמה מצרפים צילום תעודת זהות של ההורים, כולל הספח. אין צורך בסורק – אפשר לצלם בטלפון.`,
   steps:()=>[["להרשמה אצלנו","צילום תעודת זהות של ההורים, כולל הספח שבו רשומה הילדה."],
    ["לרישום לגן ברשות המקומית",`בדרך כלל: תעודת זהות עם ספח, ואישור כתובת מגורים (למשל חשבון ארנונה או חוזה שכירות). הרשימה המדויקת באתר הרשות או ב${X(U.kzReg,"כל זכות")}.`],
    ["לבקשת דרגה במעון",`בדרך כלל: תלושי שכר אחרונים, או אישור לימודים או עבודה. ראו ${IN("#guide/subsidy","מדריך הדרגה")}.`],
    ["איך מצלמים נכון","צילום ישר ומואר, שכל הספרות נראות. אפשר להעלות תמונה או PDF – עד 6 קבצים, עד 7MB לכל קובץ. תמונות גדולות מוקטנות אוטומטית."]],
   src:()=>[[U.kzReg,"כל זכות – רישום לגן ילדים"]]},
  {id:"after",t:"אחרי ההרשמה",s:"מה קורה מרגע השליחה",min:2,
-  sum:()=>`בכל שלב יוצא אליכם מייל, ובקישור האישי שקיבלתם אפשר לראות בכל רגע איפה הבקשה עומדת.`,
-  steps:()=>[["אישור קבלה במייל","מספר בקשה וקישור אישי למעקב. כדאי לשמור את המייל."],
-   ["טופס השלמת פרטים","נשלח אליכם במייל: פרטי ההורים, כתובת, איש קשר לחירום וצילום ת.ז. עם ספח."],
-   ["שיבוץ לגן","המשרד משבץ לגן המתאים לפי העיר והאזור שבחרתם, הגיל והמקומות הפנויים."],
+  sum:()=>`בכל שלב נשלח מייל עדכון, ובקישור האישי ניתן לבדוק בכל רגע את מצב הבקשה.`,
+  steps:()=>[["אישור קבלה במייל","מספר בקשה וקישור אישי למעקב. מומלץ לשמור את המייל."],
+   ["טופס השלמת פרטים","נשלח במייל: פרטי ההורים, כתובת ואיש קשר לחירום."],
+   ["שיבוץ לגן","המשרד משבץ לגן המתאים לפי העיר, האזור, הגיל והמקומות הפנויים."],
    ["אישור הרשמה","מכתב אישור במייל עם שם הגן, הכתובת והטלפון. אם אין כרגע מקום, הבקשה עוברת לרשימת המתנה ונעדכן ברגע שמתפנה.",`<b>לא מצאתם את המייל?</b> בדקו בתיקיית הספאם או ב"קידומי מכירות", או פנו למשרד.`]],
   src:()=>[]},
  {id:"first",t:"לקראת היום הראשון",s:"הסתגלות, תיק, בריאות והיעדרויות",min:3,
-  sum:()=>`כמה הכנות פשוטות שעושות את ההתחלה רגועה יותר – לבת ולכם. ההמלצות מבוססות על הנחיות משרד החינוך להורים בגני הילדים, והצוות שלנו ימסור לכם את הפרטים של המסגרת שלכם.`,
-  steps:()=>[["מגיעים למפגש ההיכרות","לפני הפתיחה או בימים הראשונים הצוות מזמין למפגש היכרות. כדאי מאוד להגיע – הבת מכירה את המקום ואת הצוות לפני היום הגדול."],
+  sum:()=>`כמה הכנות פשוטות שעושות את ההתחלה רגועה יותר – לבת ולמשפחה. ההמלצות מבוססות על הנחיות משרד החינוך להורים בגני הילדים, והצוות ימסור את הפרטים של כל גן.`,
+  steps:()=>[["מגיעים למפגש ההיכרות","לפני הפתיחה או בימים הראשונים הצוות מזמין למפגש היכרות. מומלץ מאוד להגיע – הבת מכירה את המקום ואת הצוות לפני היום הגדול."],
    ["ממלאים הצהרת בריאות ושאלון","בתחילת כל שנה ממלאים הצהרת בריאות חתומה ושאלון פרטים: אלרגיות, רגישויות וכל מה שחשוב שהצוות יידע. ילדה שצריכה תרופה במסגרת – ממלאים טופס ייעודי בחתימת ההורים והרופא."],
    ["הסתגלות הדרגתית","בימים הראשונים היום מתארך בהדרגה. נפרדים בקצרה ובחיוך, ומבטיחים לחזור – ומקיימים. ילדה שזקוקה לעוד זמן יכולה לצאת מוקדם יותר, בתיאום עם הצוות.",`<b>טיפ:</b> חפץ מוכר מהבית (בובה קטנה או שמיכה) עוזר לקטנטנות במעון.`],
    ["מה מכינים בתיק","בגדי החלפה מסומנים בשם, בקבוק מים, ולמעון גם חיתולים, מגבונים ומוצץ אם צריך. הרשימה המדויקת נמסרת על ידי הצוות לפני הפתיחה."],
@@ -1305,7 +1329,7 @@ function showGuide(id){const g=G.find(x=>x.id===id)||G[0],i=G.indexOf(g),prev=G[
      <div class="tldr"><b>בקצרה</b><p>${g.sum()}</p></div>${g.table?g.table():""}
      <ol class="tl">${g.steps().map(([h,p,tip])=>`<li><div><h3>${h}</h3><p>${p}</p>${tip?`<div class="tip">${tip}</div>`:""}</div></li>`).join("")}</ol>${g.extra?g.extra():""}
      ${g.src().length?`<div class="srcs"><h4>מקורות רשמיים</h4><ul>${g.src().map(([u,t])=>`<li>${X(u,t)}</li>`).join("")}</ul><p class="note">המידע כאן הוא הסבר כללי ומתעדכן לפי הפרסומים הרשמיים. במקרה של סתירה, הקובע הוא האתר הרשמי.</p></div>`:""}
-     <div class="g-cta"><div><b>מוכנים להירשם?</b><p>ארבעה שלבים קצרים, ואנחנו ממשיכים מכאן.</p></div><a class="btn" href="#register">להתחלת ההרשמה</a></div>
+     <div class="g-cta"><div><b>מתחילים את השנה בגני מלכות?</b><p>כמה דקות של הרשמה – והשאר עלינו.</p></div><a class="btn" href="#register">להרשמה</a></div>
      <nav class="gnav" aria-label="מעבר בין מדריכים">${prev?`<a class="gprev" href="#guide/${prev.id}"><small>המדריך הקודם</small><b>${prev.t}</b></a>`:"<span></span>"}${next?`<a class="gnext" href="#guide/${next.id}"><small>המדריך הבא · ${i+2} מתוך ${G.length}</small><b>${next.t}</b><i aria-hidden="true">←</i></a>`:`<a class="gnext" href="#info"><small>סיימתם את כל המדריכים</small><b>חזרה למידע להורים</b><i aria-hidden="true">←</i></a>`}</nav></article></div>`;
   toTop()}
 function toTop(){if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);requestAnimationFrame(()=>{if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0)})}
@@ -1324,11 +1348,12 @@ $("#icQ").addEventListener("input",e=>{const q=e.target.value.trim(),box=$("#hit
 const DKEY="gm_reg_draft_v3";
 const F={step:0,dir:1,data:{type:"",area:"",city:""},t0:Date.now(),busy:false,err:"",restored:false,touched:{}};
 const STEPS=[{t:"מסגרת ומקום",h:"באיזו מסגרת, ובאיזו עיר ואזור?"},{t:"פרטי הילדה",h:"כפי שמופיעים בתעודת הזהות"},{t:"פרטי ההורים",h:"לכאן נשלח את כל העדכונים"},{t:"אישור ושליחה",h:"בודקים שהכול נכון – ושולחים"}];
-function save(){const d=Object.assign({},F.data);delete d.id_number;delete d.consent;store.set(DKEY,{ts:Date.now(),step:F.step,data:d});const s=$("#savedNote");if(s)s.hidden=false}
+function save(){const d=Object.assign({},F.data);delete d.id_number;delete d.parent1_id;delete d.parent2_id;delete d.consent;store.set(DKEY,{ts:Date.now(),step:F.step,data:d});const s=$("#savedNote");if(s)s.hidden=false}
 (function restore(){const r=store.get(DKEY);if(!r||Date.now()-r.ts>7*864e5){store.del(DKEY);return}if(r.data&&(r.data.first_name||r.data.type||r.data.parent1_first_name)){Object.assign(F.data,r.data);F.step=Math.min(r.step||0,2);F.restored=true}})();
 const okI=`<span class="ok-i"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>`;
 function fld(k,o={}){if(HID(k))return "";const v=F.data[k]||"",help=HLP(k),opt=!REQ(k);const attrs=[`name="${k}"`,`id="f_${k}"`,`type="${o.type||"text"}"`,o.mode&&`inputmode="${o.mode}"`,o.ac&&`autocomplete="${o.ac}"`,o.dir&&`dir="${o.dir}"`,o.max&&`maxlength="${o.max}"`,o.ph&&`placeholder="${esc(o.ph)}"`,!opt&&'aria-required="true"',`aria-describedby="m_${k}${help?" h_"+k:""}"`].filter(Boolean).join(" ");
   return `<div class="fld${o.full?" full":""}" data-f="${k}"><label class="l" for="f_${k}">${esc(LBL(k))}${opt?"<em>לא חובה</em>":""}</label><div class="box">${o.area?`<textarea ${attrs.replace(/type="[^"]*"/,"")}>${esc(v)}</textarea>`:`<input ${attrs} value="${esc(v)}">`}${o.ok?okI:""}</div>${help?`<span class="help" id="h_${k}">${esc(help)}</span>`:""}<span class="msg" id="m_${k}" role="alert"></span></div>`}
+function pfSel(){const k="prev_frame",v=F.data[k]||"";return `<div class="fld" data-f="${k}"><label class="l" for="f_${k}">${esc(LBL(k))}</label><select name="${k}" id="f_${k}" aria-required="true" aria-describedby="m_${k}"><option value="">בחירה…</option>${["גן","מעון","משפחתון","בבית"].map(o=>`<option${v===o?" selected":""}>${o}</option>`).join("")}</select><span class="msg" id="m_${k}" role="alert"></span></div>`}
 function placeFields(){const d=F.data,cl=cityList(),other=!!d.city_other;
   if(!cl.length)return `<div class="g2" style="margin-top:20px">${fld("city",{ac:"address-level2",ok:1})}</div>`;
   const city=`<div class="fld" data-f="city"><label class="l" for="f_city">${esc(LBL("city"))}</label><select name="city" id="f_city" aria-required="true" aria-describedby="m_city"><option value="">בחירת עיר…</option>${cl.map(c=>`<option${!other&&d.city===c?" selected":""}>${esc(c)}</option>`).join("")}<option value="__other"${other?" selected":""}>עיר אחרת</option></select>${HLP("city")?`<span class="help">${esc(HLP("city"))}</span>`:""}<span class="msg" id="m_city" role="alert"></span></div>`;
@@ -1362,21 +1387,21 @@ function paint(){const s=F.step,d=F.data;paintProg();
   if(s===0){const types=[...INFO.types,...INFO.soon.filter(x=>!INFO.types.includes(x))],sub={"גן":"בנות בגילאי 3–6","מעון יום":"מגיל 3 חודשים עד 3 שנים","צהרון":"ההרשמה תיפתח בקרוב"};
     h+=`<fieldset class="fbox"><legend><i>א</i>סוג המסגרת</legend><div class="fld" data-f="type"><span class="l vh" id="l_type">${esc(LBL("type"))}</span><div class="cards" role="radiogroup" aria-labelledby="l_type">${types.map(t=>{const soon=!INFO.types.includes(t);return `<label><input type="radio" name="type" value="${esc(t)}"${d.type===t?" checked":""}${soon?" disabled":""}><span class="opt"><span class="chk"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><b>${esc(frameName(t))}</b><small>${esc(soon?"ההרשמה תיפתח בקרוב":sub[t]||"")}</small></span></label>`}).join("")}</div><a class="maon-link" href="https://maonmalchut.com" target="_blank" rel="noopener"><span><b>מחפשים מעון יום?</b><small>לגילאי 3 חודשים עד 3 – ההרשמה למעונות נעשית באתר מעון מלכות</small></span><span class="arr" aria-hidden="true">←</span></a><span class="msg" id="m_type" role="alert"></span></div></fieldset>
     <fieldset class="fbox"><legend><i>ב</i>מקום מגורים</legend><div id="placeBox">${placeFields()}</div></fieldset>`}
-  if(s===1){h+=`<fieldset class="fbox"><legend><i>א</i>פרטי הילדה</legend><div class="g3">${fld("first_name",{ac:"off",ok:1})}${fld("last_name",{ac:"family-name",ok:1})}${fld("id_number",{mode:"numeric",max:9,dir:"ltr",ok:1,ac:"off"})}</div></fieldset><fieldset class="fbox"><legend><i>ב</i>תאריך לידה</legend>${dobSel()}</fieldset>`}
+  if(s===1){h+=`<fieldset class="fbox"><legend><i>א</i>פרטי הילדה</legend><div class="g3">${fld("first_name",{ac:"off",ok:1})}${fld("last_name",{ac:"family-name",ok:1})}${fld("id_number",{mode:"numeric",max:9,dir:"ltr",ok:1,ac:"off"})}</div></fieldset><fieldset class="fbox"><legend><i>ב</i>תאריך לידה</legend>${dobSel()}</fieldset><fieldset class="fbox"><legend><i>ג</i>לפני הגן</legend><div class="g2">${pfSel()}${fld("prev_frame_name",{ac:"off"})}${fld("prev_address",{ac:"off"})}${fld("pref_street",{ac:"off"})}</div></fieldset>`}
   if(s===2){const ad=["street","house_number","notes"].filter(k=>!HID(k));
-    h+=`<fieldset class="fbox"><legend><i>א</i>פרטי האב</legend><div class="g3">${fld("parent1_first_name",{ac:"off",ok:1})}${fld("parent1_last_name",{ac:"off",ok:1})}${fld("parent1_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
-      <fieldset class="fbox"><legend><i>ב</i>פרטי האם</legend><div class="g3">${fld("parent2_first_name",{ac:"off",ok:1})}${fld("parent2_last_name",{ac:"off",ok:1})}${fld("parent2_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}</div></fieldset>
-      <fieldset class="fbox"><legend><i>ג</i>פרטי קשר וכתובת</legend><div class="g3">${fld("email",{type:"email",dir:"ltr",ac:"email",ok:1,ph:"name@gmail.com"})}${ad.includes("street")?fld("street",{ac:"address-line1"}):""}${ad.includes("house_number")?fld("house_number",{mode:"numeric",max:6}):""}</div>${ad.includes("notes")?`<div class="g1">${fld("notes",{area:1,full:1})}</div>`:""}</fieldset>`}
+    h+=`<fieldset class="fbox"><legend><i>א</i>פרטי האב</legend><div class="g3">${fld("parent1_first_name",{ac:"off",ok:1})}${fld("parent1_last_name",{ac:"off",ok:1})}${fld("parent1_id",{mode:"numeric",max:9,dir:"ltr",ac:"off",ok:1})}${fld("parent1_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}${fld("f_job",{ac:"off"})}${fld("f_work",{ac:"off"})}${fld("f_yeshiva",{ac:"off"})}${fld("f_shul",{ac:"off"})}</div></fieldset>
+      <fieldset class="fbox"><legend><i>ב</i>פרטי האם</legend><div class="g3">${fld("parent2_first_name",{ac:"off",ok:1})}${fld("parent2_last_name",{ac:"off",ok:1})}${fld("parent2_id",{mode:"numeric",max:9,dir:"ltr",ac:"off",ok:1})}${fld("parent2_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ok:1,ph:"050-0000000"})}${fld("m_maiden",{ac:"off"})}${fld("m_study",{ac:"off"})}${fld("m_job",{ac:"off"})}${fld("m_work",{ac:"off"})}</div></fieldset>
+      <fieldset class="fbox"><legend><i>ג</i>פרטי קשר וכתובת</legend><div class="g3">${fld("email",{type:"email",dir:"ltr",ac:"email",ok:1,ph:"name@gmail.com"})}${ad.includes("street")?fld("street",{ac:"address-line1"}):""}${ad.includes("house_number")?fld("house_number",{mode:"numeric",max:6}):""}${fld("home_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off",ph:"02-0000000"})}${fld("ref_name",{ac:"off"})}${fld("ref_phone",{type:"tel",mode:"tel",dir:"ltr",ac:"off"})}</div><div class="g1">${fld("siblings",{area:1,full:1})}</div>${ad.includes("notes")?`<div class="g1">${fld("notes",{area:1,full:1})}</div>`:""}</fieldset>`}
   if(s===2&&EXQ().length)h+=`<fieldset class="fbox"><legend><i>ד</i>${esc(TX("extra_title","שאלות נוספות"))}</legend><div class="g1">${EXQ().map(exField).join("")}</div></fieldset>`;
   if(s===3){const a=ageGroup(d.birth_date),miss=`<span style="color:var(--bad)">חסר – לחצו ״עריכה״ להשלמה</span>`,row=(k,v,req)=>v?`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`:req?`<dt>${esc(k)}</dt><dd>${miss}</dd>`:"",ed=i=>`<button type="button" class="lnk" data-jump="${i}">עריכה</button>`;
     h+=`<div class="review">
       <section class="rsec"><header><b><i>א</i>מסגרת ומקום</b>${ed(0)}</header><dl>${row(LBL("type"),frameName(d.type))}${row(LBL("city"),d.city)}${row(LBL("area"),d.area)}</dl></section>
-      <section class="rsec"><header><b><i>ב</i>פרטי הילדה</b>${ed(1)}</header><dl>${row("שם",[d.first_name,d.last_name].join(" "))}${row(LBL("id_number"),d.id_number,1)}${row(LBL("birth_date"),fmtDate(d.birth_date))}${row("שכבת גיל",a)}${row("שנת לימודים",yl())}</dl></section>
-      <section class="rsec"><header><b><i>ג</i>ההורים ופרטי קשר</b>${ed(2)}</header><dl>${row("האב",[[d.parent1_first_name,d.parent1_last_name].join(" "),fmtPh(d.parent1_phone)].filter(Boolean).join(" · "))}${row("האם",[[d.parent2_first_name,d.parent2_last_name].join(" "),fmtPh(d.parent2_phone)].filter(Boolean).join(" · "))}${row("מייל",d.email)}${row("כתובת",[d.street,d.house_number].filter(Boolean).join(" "))}${row(LBL("notes"),d.notes)}</dl></section>${EXQ().length?`<section class="rsec"><header><b><i>ד</i>${esc(TX("extra_title","שאלות נוספות"))}</b>${ed(2)}</header><dl>${EXQ().map(q=>row(q.label,exShow(q),q.req)).join("")}</dl></section>`:""}</div>
+      <section class="rsec"><header><b><i>ב</i>פרטי הילדה</b>${ed(1)}</header><dl>${row("שם",[d.first_name,d.last_name].join(" "))}${row(LBL("id_number"),d.id_number,1)}${row(LBL("birth_date"),fmtDate(d.birth_date))}${row("תאריך לידה עברי",hebDate(d.birth_date))}${row(LBL("prev_frame"),[d.prev_frame,d.prev_frame_name].filter(Boolean).join(" · "),1)}${row(LBL("prev_address"),d.prev_address)}${row(LBL("pref_street"),d.pref_street)}${row("שכבת גיל",a)}${row("שנת לימודים",yl())}</dl></section>
+      <section class="rsec"><header><b><i>ג</i>ההורים ופרטי קשר</b>${ed(2)}</header><dl>${row("האב",[[d.parent1_first_name,d.parent1_last_name].join(" "),fmtPh(d.parent1_phone)].filter(Boolean).join(" · "))}${row("האם",[[d.parent2_first_name,d.parent2_last_name].join(" "),fmtPh(d.parent2_phone)].filter(Boolean).join(" · "))}${row("ת.ז. האב",d.parent1_id,1)}${row("עיסוק האב",[d.f_job,d.f_work].filter(Boolean).join(" · "),1)}${row("ישיבה",d.f_yeshiva,1)}${row("בית כנסת",d.f_shul,1)}${row("ת.ז. האם",d.parent2_id,1)}${row("שם משפחה לפני הנישואין",d.m_maiden,1)}${row("מקום לימודים לפני הנישואין",d.m_study,1)}${row("עיסוק האם",[d.m_job,d.m_work].filter(Boolean).join(" · "),1)}${row("מייל",d.email)}${row("טלפון בבית",d.home_phone)}${row("לבירורים",[d.ref_name,d.ref_phone].filter(Boolean).join(" · "))}${row("אחים",d.siblings)}${row("כתובת",[d.street,d.house_number].filter(Boolean).join(" "))}${row(LBL("notes"),d.notes)}</dl></section>${EXQ().length?`<section class="rsec"><header><b><i>ד</i>${esc(TX("extra_title","שאלות נוספות"))}</b>${ed(2)}</header><dl>${EXQ().map(q=>row(q.label,exShow(q),q.req)).join("")}</dl></section>`:""}</div>
      <fieldset class="fbox" data-f="rfiles"><legend><i>ה</i>צילום תעודת זהות</legend><p class="phint" style="margin:0 0 10px">צילום תעודת הזהות של ההורים, כולל הספח שבו רשומה הילדה. חובה לצרף.</p><div class="drop" id="rDrop" tabindex="0" role="button" aria-label="בחירת צילום תעודת זהות להעלאה"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>צילום או בחירת קובץ</b><br><span class="help">תמונה או PDF · עד 4 קבצים · עד 7MB לקובץ</span><input type="file" id="rFile" accept="image/*,application/pdf" multiple hidden></div><ul class="files" id="rFiles"></ul><span class="msg" id="m_rfiles" role="alert" style="color:var(--bad);font-weight:700;font-size:14.5px"></span></fieldset>
-     <label class="consent" data-f="consent"><input type="checkbox" name="consent"${d.consent?" checked":""}><span>אני מאשר/ת שהפרטים נכונים, ושיישמרו במערכת הרשת לצורך הטיפול בהרשמה ובשיבוץ. הפרטים לא יועברו לגורם חיצוני.</span></label><span class="msg" id="m_consent" role="alert" style="color:var(--bad);font-weight:700;font-size:14.5px"></span>`}
+     <label class="consent" data-f="consent"><input type="checkbox" name="consent"${d.consent?" checked":""}><span>אני מאשר/ת שהפרטים נכונים, ושיישמרו במערכת הרשת לצורך הטיפול בהרשמה ובשיבוץ. הפרטים לא יועברו לגורם חיצוני.<br><small style="color:var(--mute)">השאלון מועבר לוועדת הקבלה לבדיקת הבקשה, והודעת הוועדה תימסר להורים. מילוי השאלון אינו מהווה הסכמה לקבלת הילדה למסגרת.</small></span></label><span class="msg" id="m_consent" role="alert" style="color:var(--bad);font-weight:700;font-size:14.5px"></span>`}
   h+=`<div class="vh" aria-hidden="true"><label>אתר<input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="nav2">${s?`<button type="button" class="btn btn-glass" data-back>→ חזרה</button>`:`<span class="saved" id="savedNote"${F.restored||F.data.type?"":" hidden"}><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>הטופס נשמר אוטומטית</span></span>`}
+    <div class="nav2">${s?`<button type="button" class="btn btn-glass" data-back>→ חזרה</button>`:`<span class="saved" id="savedNote"${F.restored||F.data.type?"":" hidden"}><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span>הטופס נשמר כטיוטה</span></span>`}
     <button class="btn btn-rose" ${F.busy?"disabled":""}>${F.busy?'<span class="spin"></span> שולחים…':s<3?'המשך <span class="arr">←</span>':"שליחת הבקשה"}</button></div></div>`;
   $("#regForm").innerHTML=h;
   if(s===3)bindRegFiles();
@@ -1390,10 +1415,12 @@ function errsOf(step){const d=F.data,e={},need=k=>REQ(k)&&!HID(k);
   if(step===2)EXQ().forEach(q=>{if(q.req&&!String(d["x_"+q.id]||"").trim())e["x_"+q.id]="נא לענות על השאלה"});
   if(step===0){if(!d.type)e.type="נא לבחור מסגרת";if(!d.city)e[d.city_other?"city_name":"city"]=d.city_other?"נא לכתוב את שם העיר":"נא לבחור עיר";
     if(!d.city_other&&areasOf(d.city).length&&need("area")&&!d.area)e.area="נא לבחור אזור"}
+  if(step===1&&!d.prev_frame)e.prev_frame="נא לבחור";
+  if(step===2){["parent1_id","parent2_id"].forEach(k=>{const x=String(d[k]||"").replace(/\D/g,"");if(!x)e[k]="נא למלא מספר זהות";else if(!tzOk(x))e[k]="מספר הזהות אינו תקין"});["f_job","f_yeshiva","f_shul","m_maiden","m_study","m_job"].forEach(k=>{if(need(k)&&!String(d[k]||"").trim())e[k]="נא למלא"});["home_phone","ref_phone"].forEach(k=>{if(d[k]&&!/^0\d{8,9}$/.test(String(d[k]).replace(/\D/g,"")))e[k]="מספר הטלפון אינו תקין"})}
   if(step===1){if(!d.first_name)e.first_name="נא למלא שם פרטי";if(!d.last_name)e.last_name="נא למלא שם משפחה";
     const idd=String(d.id_number||"").replace(/\D/g,"");if(!idd)e.id_number="נא למלא מספר זהות";else if(!tzOk(idd))e.id_number="מספר הזהות אינו תקין – בדקו את הספרות";
     if(!d.dob_d||!d.dob_m||!d.dob_y)e.birth_date="נא לבחור יום, חודש ושנה";else if(d.birth_date==="bad")e.birth_date="התאריך אינו תקין";
-    else{const a=ageGroup(d.birth_date);if(a==="מעל גיל גן")e.birth_date="לפי תאריך הלידה הילדה מעל גיל הגן לשנה זו";else if(a==="צעירה מדי")e.birth_date="הילדה צעירה מדי לשנה זו";else if(frameOf(a)==="מעון יום")e.birth_date="לפי הגיל הילדה מתאימה למעון יום – ההרשמה למעונות נעשית באתר מעון מלכות";else if(frameOf(a)!==d.type)e.birth_date="המסגרת שבחרתם לא מתאימה לגיל – אפשר להחליף בלחיצה למטה"}}
+    else{const a=ageGroup(d.birth_date);if(a==="מעל גיל גן")e.birth_date="לפי תאריך הלידה הילדה מעל גיל הגן לשנה זו";else if(a==="צעירה מדי")e.birth_date="הילדה צעירה מדי לשנה זו";else if(frameOf(a)==="מעון יום")e.birth_date="לפי הגיל הילדה מתאימה למעון יום – ההרשמה למעונות נעשית באתר מעון מלכות";else if(frameOf(a)!==d.type)e.birth_date="המסגרת שנבחרה אינה מתאימה לגיל – ניתן להחליף בלחיצה למטה"}}
   if(step===2){if(!d.parent1_first_name)e.parent1_first_name="נא למלא את שם האב";if(need("parent1_last_name")&&!d.parent1_last_name)e.parent1_last_name="נא למלא שם משפחה";if(!phoneOk(d.parent1_phone))e.parent1_phone=d.parent1_phone?"מספר הטלפון אינו תקין":"נא למלא טלפון נייד";
     if(!mailOk(d.email))e.email=d.email?"כתובת המייל אינה תקינה":"נא למלא מייל";if(!d.parent2_first_name)e.parent2_first_name="נא למלא את שם האם";if(!d.parent2_last_name)e.parent2_last_name="נא למלא שם משפחה";if(!phoneOk(d.parent2_phone))e.parent2_phone=d.parent2_phone?"מספר הטלפון אינו תקין":"נא למלא טלפון נייד";
     ["street","house_number","notes"].forEach(k=>{if(need(k)&&!d[k]&&!e[k])e[k]="נא למלא"})}
@@ -1437,8 +1464,10 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(F.busy)return;if(
   for(let i=0;i<3;i++){if(Object.keys(errsOf(i)).length){go(i);setTimeout(check,50);return}}
   F.busy=true;F.err="";paint();
   const d=F.data,payload={type:d.type,area:d.area||"",city:d.city,first_name:d.first_name,last_name:d.last_name,id_number:String(d.id_number).replace(/\D/g,""),birth_date:d.birth_date,parent1_first_name:d.parent1_first_name,parent1_last_name:d.parent1_last_name||"",parent1_phone:normPh(d.parent1_phone),email:d.email.trim(),parent2_first_name:d.parent2_first_name||"",parent2_last_name:d.parent2_last_name||"",parent2_phone:d.parent2_phone?normPh(d.parent2_phone):"",street:d.street||"",house_number:d.house_number||"",notes:d.notes||"",consent:d.consent===true,t0:F.t0,website:F.hp||""};
-  try{payload.files=[];for(const f of F.files||[])payload.files.push({name:f.name,mime:f.type,b64:await b64(f)})}catch(x){F.err="לא הצלחנו לקרוא את הקובץ שצירפתם. נסו לצרף אותו שוב.";F.busy=false;paint();return}
-  if(EXQ().length){payload.extra={};EXQ().forEach(q=>{const v=exShow(q);if(v)payload.extra[q.label.slice(0,80)]=v.slice(0,500)})}
+  try{payload.files=[];for(const f of F.files||[])payload.files.push({name:f.name,mime:f.type,b64:await b64(f)})}catch(x){F.err="לא ניתן היה לקרוא את הקובץ המצורף. יש לצרף אותו שוב.";F.busy=false;paint();return}
+  payload.parent1_id=String(d.parent1_id||"").replace(/\D/g,"");payload.parent2_id=String(d.parent2_id||"").replace(/\D/g,"");
+  payload.extra={};const hd=hebDate(d.birth_date);if(hd)payload.extra["תאריך לידה עברי"]=hd;QX.forEach(k=>{const v=String(d[k]||"").trim();if(v)payload.extra[(QXL[k]||LBL(k)).slice(0,80)]=v.slice(0,500)});
+  if(EXQ().length){EXQ().forEach(q=>{const v=exShow(q);if(v)payload.extra[q.label.slice(0,80)]=v.slice(0,500)})}
   try{const r=await rpc("regSubmit",payload);store.del(DKEY);showDone(r)}catch(err){F.err=err.message;F.busy=false;paint();$("#regForm .alert")?.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})}});
 /* ---------- צילום ת.ז. בטופס הבקשה (חובה) ---------- */
 function bindRegFiles(){F.files=F.files||[];const drop=$("#rDrop"),inp=$("#rFile");if(!drop)return;paintRegFiles();
@@ -1449,9 +1478,9 @@ async function addRegFiles(list){const msgs=[];for(const f0 of list){if(!/^(imag
 function paintRegFiles(){const ul=$("#rFiles");if(!ul)return;ul.innerHTML=F.files.map((f,i)=>`<li><span>${esc(f.name)} · ${Math.max(1,Math.round(f.size/1024))}KB</span><button type="button" data-rrm="${i}" aria-label="הסרת ${esc(f.name)}">✕</button></li>`).join("");ul.querySelectorAll("[data-rrm]").forEach(b=>b.onclick=e=>{e.stopPropagation();F.files.splice(+b.dataset.rrm,1);paintRegFiles()})}
 function showDone(r){$("#prog").innerHTML=STEPS.map(s=>`<li class="done"><b></b><span>${s.t}</span></li>`).join("");const pm=$("#progm");if(pm)pm.textContent="הבקשה נשלחה";
   $("#regForm").innerHTML=`<div class="pane-in fin"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M38 62 54 77 84 45"/></svg>
-   <h3 style="font-size:32px">הבקשה התקבלה</h3><p class="phint" style="margin:0">מספר הבקשה שלכם:</p>
+   <h3 style="font-size:32px">הבקשה התקבלה</h3><p class="phint" style="margin:0">מספר הבקשה:</p>
    <span class="refbox"><span>${esc(r.ref)}</span><button type="button" class="btn btn-glass btn-sm" id="copyRef">העתקה</button></span>
-   <p style="max-width:48ch">${esc(TX("done_text","שלחנו אישור עם קישור אישי למעקב. בשלב הבא נשלח אליכם טופס השלמת פרטים קצר."))}<br><span class="phint">המייל נשלח ל-<b dir="ltr">${esc(F.data.email)}</b></span></p>
+   <p style="max-width:48ch">${esc(TX("done_text","אישור עם קישור אישי למעקב נשלח במייל. בשלב הבא יישלח טופס קצר להשלמת הפרטים."))}<br><span class="phint">המייל נשלח ל-<b dir="ltr">${esc(F.data.email)}</b></span></p>
    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-rose" href="${esc(r.status_url)}">מעקב אחרי הבקשה</a><button type="button" class="btn btn-glass" id="another">הרשמה של ילדה נוספת</button></div></div>`;
   $("#copyRef").onclick=e=>{navigator.clipboard?.writeText(r.ref).then(()=>e.target.textContent="הועתק ✓",()=>{})};
   $("#another").onclick=()=>{const keep={};["type","area","city","city_other","parent1_first_name","parent1_last_name","parent1_phone","email","parent2_first_name","parent2_last_name","parent2_phone","street","house_number","last_name"].forEach(x=>keep[x]=F.data[x]);
@@ -1467,7 +1496,7 @@ async function statusPage(tok){solo(`<p><span class="spin"></span> טוענים 
   try{const r=await rpc("regStatus",tok),closed=["נדחתה","בוטלה"].includes(r.status);
     solo(`<p class="phint" style="margin:0 0 6px">מעקב אחרי הבקשה</p><h2>ההרשמה של ${esc(r.child)}</h2><p class="phint" style="margin-top:8px">מספר בקשה <b dir="ltr">${esc(r.ref)}</b> · ${esc(frameName(r.type))}${r.year?` · ${esc(r.year)}`:""}</p>
      <ol class="track">${TRACK.map(([t,s],i)=>{const n=i+1,st=closed?"":n<r.step||(r.status==="אושרה"&&n<=4)?"done":n===r.step?"cur":"";return `<li class="${st}"><i>${st==="done"?"✓":n}</i><div><b>${t}</b><span>${s}</span></div></li>`}).join("")}</ol>
-     ${r.need_form&&r.form_url?`<div class="restore" style="background:var(--blush);color:var(--rose-d)">מחכה לכם טופס השלמת פרטים <a class="btn btn-rose btn-sm" href="${esc(r.form_url)}">למילוי הטופס</a></div>`:""}
+     ${r.need_form&&r.form_url?`<div class="restore" style="background:var(--blush);color:var(--rose-d)">טופס השלמת הפרטים ממתין למילוי <a class="btn btn-rose btn-sm" href="${esc(r.form_url)}">למילוי הטופס</a></div>`:""}
      ${r.status==="אושרה"&&r.garden?`<div class="okbox"><h3>ההרשמה אושרה</h3><p><b>${esc(r.garden.name)}</b></p>${r.garden.address?`<p>${esc(r.garden.address)}</p>`:""}${r.garden.phone?`<p><a href="tel:${esc(r.garden.phone)}" dir="ltr">${esc(r.garden.phone)}</a></p>`:""}</div>`:""}
      ${r.status==="רשימת המתנה"?`<div class="restore" style="background:var(--butter-s);color:var(--gold-d)">הבקשה ברשימת ההמתנה. נעדכן ברגע שיתפנה מקום.${r.note?"<br>"+esc(r.note):""}</div>`:""}
      ${closed?`<div class="alert">הבקשה ${esc(r.status)}.${r.note?"<br>"+esc(r.note):""}</div>`:""}
@@ -1487,7 +1516,7 @@ function paintComplete(err){const d=C.data,f=(k,l,o={})=>`<div class="fld${o.ful
     <h3 class="sub3">חשוב שנדע</h3>${f("emergency_name","איש קשר לשעת חירום")}${f("emergency_phone","טלפון לשעת חירום",{dir:"ltr",type:"tel"})}
     ${f("health_notes","רגישויות או מצב בריאותי",{opt:1,area:1,full:1})}${f("allergies","אלרגיות",{opt:1})}${f("prev_framework","מסגרת קודמת",{opt:1})}${f("siblings","אחיות שלומדות ברשת",{opt:1,full:1})}
     <h3 class="sub3">מסמכים</h3>
-    <div class="full fld" data-f="files"><span class="l">צילום תעודת זהות של ההורים, כולל הספח</span>${C.docs?`<p class="phint" style="margin:0 0 8px">כבר צירפתם ${C.docs} ${C.docs>1?"קבצים":"קובץ"} בטופס הבקשה. אפשר להוסיף כאן עוד מסמכים, אם צריך.</p>`:""}<div class="drop" id="drop" tabindex="0" role="button" aria-label="בחירת קבצים להעלאה"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>גררו לכאן או לחצו לבחירה</b><br><span class="help">תמונה או PDF · עד 6 קבצים · עד 7MB לקובץ</span><input type="file" id="cFile" accept="image/*,application/pdf" multiple hidden></div><ul class="files" id="cFiles"></ul><span class="msg" id="m_files" role="alert"></span></div>
+    <div class="full fld" data-f="files"><span class="l">צילום תעודת זהות של ההורים, כולל הספח</span>${C.docs?`<p class="phint" style="margin:0 0 8px">${C.docs>1?C.docs+" קבצים כבר צורפו":"קובץ אחד כבר צורף"} בטופס הבקשה. ניתן להוסיף כאן מסמכים נוספים לפי הצורך.</p>`:""}<div class="drop" id="drop" tabindex="0" role="button" aria-label="בחירת קבצים להעלאה"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>גררו לכאן או לחצו לבחירה</b><br><span class="help">תמונה או PDF · עד 6 קבצים · עד 7MB לקובץ</span><input type="file" id="cFile" accept="image/*,application/pdf" multiple hidden></div><ul class="files" id="cFiles"></ul><span class="msg" id="m_files" role="alert"></span></div>
    </div><div class="nav2"><span></span><button class="btn btn-rose" id="cGo">שליחת הטופס</button></div></form>`);
   paintFiles();const drop=$("#drop"),inp=$("#cFile");drop.onclick=()=>inp.click();drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click()}};
   inp.onchange=()=>{addFiles(inp.files);inp.value=""};drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};drop.ondragleave=()=>drop.classList.remove("over");drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");addFiles(e.dataTransfer.files)};
@@ -1504,7 +1533,7 @@ async function submitComplete(e){e.preventDefault();const fm=$("#cForm"),d={};fm
   const go=$("#cGo");go.disabled=true;go.innerHTML='<span class="spin"></span> שולחים…';
   try{const files=[];for(const f of C.files)files.push({name:f.name,mime:f.type,b64:await b64(f)});d.parent1_phone=normPh(d.parent1_phone);d.emergency_phone=normPh(d.emergency_phone);if(d.parent2_phone)d.parent2_phone=normPh(d.parent2_phone);
     await rpc("regFormSubmit",C.tok,Object.assign({},d,{files}));
-    solo(`<div class="fin"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M38 62 54 77 84 45"/></svg><h2>תודה! הטופס התקבל</h2><p class="phint">הצוות יבדוק את הפרטים ויעדכן אתכם במייל על השיבוץ.</p><a class="btn btn-glass" href="./">לאתר ההרשמה</a></div>`);confetti()}
+    solo(`<div class="fin"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M38 62 54 77 84 45"/></svg><h2>תודה! הטופס התקבל</h2><p class="phint">הצוות יבדוק את הפרטים, ועדכון על השיבוץ יישלח במייל.</p><a class="btn btn-glass" href="./">לאתר ההרשמה</a></div>`);confetti()}
   catch(err){paintComplete(err.message)}}
 function solo(h){$("#landing").hidden=true;$("#guideView").hidden=true;$("#solo").hidden=false;mcta.classList.remove("show");$("#soloBox").innerHTML=h;scrollTo(0,0)}
 
@@ -1525,7 +1554,6 @@ addEventListener("hashchange",route);
 addEventListener("pagehide",()=>{if(!F.busy&&formLive()&&$("#regForm .nav2")){collect();save()}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&!F.busy&&formLive()){collect();save()}});
 rpc("regInfo").then(i=>{i=i||{};i.phone=i.phone||"08-9799009";if(!i.email||/g9799009/i.test(i.email))i.email="rishumganim27@gmail.com";INFO=Object.assign(INFO,i);INFO.types=(INFO.types||[]).filter(t=>t!=="מעון יום");if(!INFO.types.length)INFO.types=["גן"];INFO.soon=(INFO.soon||[]).filter(t=>t!=="מעון יום");INFO.areas=INFO.areas||[];INFO.cities=INFO.cities&&Object.keys(INFO.cities).length?INFO.cities:{"בית שמש":[],"מודיעין עילית":[],"אחיסמך":[]};INFO.form=INFO.form||{};INFO.texts=INFO.texts||{};
-  if(i.intro)$("#intro").textContent=i.intro;
 
   const ct=[i.phone&&`<a href="tel:${esc(i.phone)}"><small>טלפון</small><span dir="ltr">${esc(i.phone)}</span></a>`,i.email&&`<a href="mailto:${esc(i.email)}"><small>מייל</small><span dir="ltr">${esc(i.email)}</span></a>`].filter(Boolean);
   $("#contact").innerHTML=ct.join("");if(ct.length)$("#fContact").innerHTML=[i.phone&&`<li><a href="tel:${esc(i.phone)}" dir="ltr">${esc(i.phone)}</a></li>`,i.email&&`<li><a href="mailto:${esc(i.email)}" dir="ltr">${esc(i.email)}</a></li>`].filter(Boolean).join("");
