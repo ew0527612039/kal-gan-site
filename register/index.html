@@ -626,6 +626,7 @@ p,li{text-wrap:pretty}
 .h2{margin:0;font-weight:800;font-size:clamp(36px,4.8vw,64px);line-height:1.05;color:inherit}
 .hl{color:var(--berry)}.p-ink .hl{color:var(--berryB)}
 /*letter*/
+.letter+.agecards{margin-top:clamp(32px,4vw,56px)}
 .letter{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
 .letter-q{margin:0;padding:22px 24px;border-radius:22px;background:rgba(255,255,255,.07);position:sticky;top:110px}
 .letter-q p{margin:0;font-family:var(--disp);font-weight:700;font-size:clamp(19px,1.6vw,23px);line-height:1.6;color:#fff}
@@ -970,7 +971,7 @@ footer h4{font-family:var(--disp);color:#fff}
       <p id="pill" hidden><span id="pillTxt"></span></p>
       <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="mark">מקום לגדול בו<b>.</b></span></span></h1>
       <p data-t="hero_lead" class="lead h-in" id="intro">רשת גני ילדות לבנות בחינוך חרדי. גננת שמכירה כל בת, סדר יום עם תפילה וברכות, וקשר קבוע עם הבית – עד שהיא עולה לכיתה א׳.</p>
-      <div class="hero-cta h-in"><a data-t="hero_btn2" class="btn btn-main" href="#about">דבר המנהלת</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
+      <div class="hero-cta h-in"><a data-t="hero_btn3" class="btn btn-main" href="#vision">בואו להכיר</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
       <p data-t="hero_note" class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p>
     </div>
     <div class="hero-ph" aria-hidden="false">
@@ -1003,6 +1004,11 @@ footer h4{font-family:var(--disp);color:#fff}
         <p class="letter-sig"><b>גילה מלכובסקי</b><span>מנהלת הרשת</span></p>
       </div>
     </article>
+    <ul class="agecards bigcards rv">
+      <li><span class="ag">מעונות יום</span><em>0–3</em><b data-t="about_c2_t">מעונות מלכות</b><span>מגיל 3 חודשים. ההרשמה באתר <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a>.</span></li>
+      <li><span class="ag">גני ילדות</span><em>3–6</em><b data-t="about_c1_t">גני הרשת</b><span data-t="about_c1_d">בנות בגילאי 3 עד 6. ההרשמה לגנים נעשית כאן.</span></li>
+      <li><span class="ag">היעד</span><em>א׳</em><b data-t="about_c3_t">מוכנות לכיתה א׳</b><span data-t="about_c3_d">הבנות יוצאות מהגן שמחות, בטוחות בעצמן ומוכנות לבית הספר.</span></li>
+    </ul>
   </div></section>
 
   <section class="panel p-paper" id="vision"><div class="shade"></div><div class="wrap pad vis">
@@ -1504,7 +1510,10 @@ async function submitComplete(e){e.preventDefault();const fm=$("#cForm"),d={};fm
 function solo(h){$("#landing").hidden=true;$("#guideView").hidden=true;$("#solo").hidden=false;mcta.classList.remove("show");$("#soloBox").innerHTML=h;scrollTo(0,0)}
 
 /* ---------- boot ---------- */
-function applyTexts(){const X=INFO.texts||{};document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(!(k in el.dataset)&&el.dataset.tdef===undefined)el.dataset.tdef=el.textContent;const v=X[k];el.textContent=v&&String(v).trim()?FIXT(String(v).trim()):el.dataset.tdef})}
+/* טקסט שנערך בקל גן מחליף רק את הטקסט עצמו: קישורים, ירידות שורה וחלקים מודגשים שבתוך האלמנט נשמרים */
+function applyTexts(){const X=INFO.texts||{};document.querySelectorAll("[data-t]").forEach(el=>{const v=X[el.dataset.t];if(!v||!String(v).trim())return;const txt=FIXT(String(v).trim());
+  if(el.querySelector("[data-t],a,br")){const tn=[...el.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(tn)tn.textContent=txt+(/\s$/.test(tn.textContent)?" ":"");return}
+  el.innerHTML=esc(txt).replace(/\n/g,"<br>")})}
 function applyInfo(){applyTexts();$("#pillTxt").textContent=INFO.open?(INFO.texts?.hero_badge||`ההרשמה לשנת ${yl()} פתוחה`):TX("closed_title","ההרשמה סגורה כרגע");$("#pill").classList.toggle("closed",!INFO.open);
   const ht=(INFO.texts||{}).hero_title;if(ht)$("#heroTitle").innerHTML=ht.split(/\n+/).map(l=>esc(l.trim())).filter(Boolean).slice(0,3).join("<br>");$("#heroCta").textContent=INFO.open?`להרשמה לשנת ${yl()}`:"פרטים על ההרשמה";$("#finalTxt").textContent=INFO.open?`ההרשמה לשנת ${yl()} פתוחה.`:"ההרשמה תיפתח בקרוב.";
   $("#regTitle").textContent=`${TX("reg_title","נרשמים לשנת הלימודים")} ${yl()}`;if((INFO.texts||{}).reg_sub)$("#regSub").textContent=INFO.texts.reg_sub;
