@@ -1,4 +1,5 @@
-/* ---------- הרשמה לגנים: מה חסר, תזכורות ושליחת נספח ד׳ ----------
+/* נפרס בשרת בגרסה 39.
+ ---------- הרשמה לגנים: מה חסר, תזכורות ושליחת נספח ד׳ ----------
    התקנה (code.gs בפרויקט קל גן):
    1. להדביק את כל הקובץ הזה בסוף code.gs.
    2. ב-regFormSubmit, בתוך files.forEach, לשנות את docs.push(...) כך שיכלול kind:
@@ -30,7 +31,7 @@ API.regAppendixSet = (s, a) => {
   const bytes = Utilities.base64Decode(String(a.b64 || '')); if (!bytes.length || bytes.length > 8 * 1024 * 1024) throw new Error('הקובץ ריק או גדול מדי (עד 8MB)');
   const old = P.getProperty('REG_APPENDIX'); if (old) { try { DRV_().getFileById(old).setTrashed(true); } catch (e) { } }
   const root = regFolder_({ year_start: 'כללי', ref: 'נספח ד' }), f = root.createFile(Utilities.newBlob(bytes, mime, name));
-  f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  const D = DRV_(); f.setSharing(D.Access.ANYONE_WITH_LINK, D.Permission.VIEW);
   P.setProperty('REG_APPENDIX', f.getId()); P.setProperty('REG_APPENDIX_SENT', '0');
   auditRow_(s, 'הרשמה: העלאת נספח ד׳', 'הרשמה', name, '');
   return regAppendix_();
@@ -56,7 +57,7 @@ API.regBulk = (s, a) => {
     const hi = '<p>שלום ' + esc_(r.parent1_first_name || '') + ',</p>', nt = note ? '<p>' + esc_(note).replace(/\n/g, '<br>') + '</p>' : '';
     const up = {};
     let url = '';
-    const formLink = () => { if (r.form_done_at) return ''; if (r.status === 'נשלח טופס השלמה' && r.form_link_tok) return regLink_('f', r.form_link_tok); const t = randKey_(40); up.tok_form = sha_(t); up.form_link_tok = t; up.form_sent_at = new Date().toISOString(); if (r.status === 'חדשה') up.status = 'נשלח טופס השלמה'; return regLink_('f', t); };
+    const formLink = () => { if (r.form_done_at || ['חדשה', 'נשלח טופס השלמה'].indexOf(r.status) < 0) return ''; if (r.status === 'נשלח טופס השלמה' && r.form_link_tok) return regLink_('f', r.form_link_tok); const t = randKey_(40); up.tok_form = sha_(t); up.form_link_tok = t; up.form_sent_at = new Date().toISOString(); up.status = 'נשלח טופס השלמה'; return regLink_('f', t); };
     let subj, body;
     if (kind === 'appendix') {
       url = formLink();
