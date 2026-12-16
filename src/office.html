@@ -173,6 +173,7 @@ label.f input,label.f select,label.f textarea{width:100%}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 10px;font-size:.84rem;background:var(--raise);color:var(--fg);text-decoration:none}
 a.chip,button.chip{cursor:pointer;font:inherit;font-size:.84rem}
 a.chip:hover,button.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}.chip b{font-weight:700;margin-inline-start:2px}.tag.warn{display:inline-block;margin:2px 0;padding:2px 8px;border-radius:999px;background:#fff4e5;color:#9a5b00;font-size:.8rem;font-weight:600}.rmt td{vertical-align:middle;white-space:normal}.rmt td:nth-child(4){max-width:440px}.rmt .tag.warn{white-space:nowrap}.rmap{margin-bottom:12px}
 .chip.in{border-color:var(--ok);color:var(--ok)} .chip.out{border-color:var(--info);color:var(--info)}
 .chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:1rem;line-height:1;padding:0 4px}
 .reveal{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;padding:0}
@@ -3602,8 +3603,8 @@ function regRows(L,grpOf){const row=r=>`<tr data-rgopen="${r._id}" tabindex="0">
   g.fields.push({k:"kind",l:"סוג מסגרת",t:"sel",opts:()=>["","גן","מעון יום"],sec:"הרשמה ושיבוץ"},{k:"age_groups",l:"שכבות גיל",t:"multi",opts:()=>REG_AGES,sec:"הרשמה ושיבוץ"},{k:"capacity",l:"מספר מקומות",t:"num",sec:"הרשמה ושיבוץ"})})();
 
 (()=>{if(MODS.some(m=>m.k==="reg"))return;const i=MODS.findIndex(m=>m.k==="kids")+1;
-  MODS.splice(i,0,{k:"reg",l:"הרשמה",i:"spark",tabs:()=>{const open=r=>["חדשה","טופס הושלם"].includes(r.status),A=regAll();return [["reg_g","גנים – בקשות",A.filter(r=>!regIsM(r)&&open(r)).length],...(isAdmin?[["regset","גנים – אתר והגדרות"]]:[]),["reg_m","מעונות – בקשות",A.filter(r=>regIsM(r)&&open(r)).length],...(canMaonAdmin()?[["maonadmin","מעונות – ניהול מלא"]]:[]),["reg","כל הבקשות"],...(isAdmin?[["placemgr","מנהלות מוסדות",vals("gardens").filter(g=>g.is_active!==false&&/מעון/.test(g.kind||"")&&!g.manager_email).length||""]]:[])]}});
-  MOD_C.reg="#7c3aed";NEEDS.reg=["registrations","gardens","children","settings"];NEEDS.reg_g=NEEDS.reg;NEEDS.reg_m=NEEDS.reg;NEEDS.maonadmin=[];NEEDS.regset=["settings","gardens"];NEEDS.placemgr=["gardens","office","registrations"];TAB_AREA.placemgr="kids";MOD_AREA.reg=["kids"];TAB_AREA.reg="kids";TAB_AREA.regset="kids"})();
+  MODS.splice(i,0,{k:"reg",l:"הרשמה",i:"spark",tabs:()=>{const open=r=>["חדשה","טופס הושלם"].includes(r.status),A=regAll();return [["reg_g","גנים – בקשות",A.filter(r=>!regIsM(r)&&open(r)).length],["regmiss","גנים – מה חסר",regAll().filter(r=>!regIsM(r)&&regMiss(r).length).length||""],...(isAdmin?[["regset","גנים – אתר והגדרות"]]:[]),["reg_m","מעונות – בקשות",A.filter(r=>regIsM(r)&&open(r)).length],...(canMaonAdmin()?[["maonadmin","מעונות – ניהול מלא"]]:[]),["reg","כל הבקשות"],...(isAdmin?[["placemgr","מנהלות מוסדות",vals("gardens").filter(g=>g.is_active!==false&&/מעון/.test(g.kind||"")&&!g.manager_email).length||""]]:[])]}});
+  MOD_C.reg="#7c3aed";NEEDS.reg=["registrations","gardens","children","settings"];NEEDS.reg_g=NEEDS.reg;NEEDS.reg_m=NEEDS.reg;NEEDS.maonadmin=[];NEEDS.regset=["settings","gardens"];NEEDS.regmiss=["registrations","gardens","settings"];NEEDS.placemgr=["gardens","office","registrations"];TAB_AREA.placemgr="kids";MOD_AREA.reg=["kids"];TAB_AREA.reg="kids";TAB_AREA.regset="kids"})();
 function gardenFit(r){const gs=vals("gardens"),kids=vals("children").filter(c=>isOn(c.is_active));
   return gs.map(g=>{let sc=0,why=[];const n=kids.filter(c=>c.garden_id===g._id).length,cap=+g.capacity||0;
     if(r.area&&(g.area===r.area||g.city===r.area)){sc+=4;why.push("באזור")}else if(r.city&&g.city===r.city){sc+=3;why.push("באותה עיר")}
@@ -3627,6 +3628,44 @@ async function maonLoad(force){const f=$("#maonFrame"),m=$("#maonMsg");if(!f)ret
 document.addEventListener("click",e=>{const b=e.target.closest('[data-x="maonReload"],[data-x="maonPop"]');if(!b)return;
   if(b.dataset.x==="maonReload"){MAON_URL="";const f=$("#maonFrame");if(f)delete f.dataset.loaded;return maonLoad(true)}
   call("maonAdminLink",{}).then(r=>window.open(r.url,"_blank","noopener")).catch(err=>toast(err.message))});
+/* ===== גנים – מה חסר בהרשמה: דשבורד חוסרים, תזכורות ושליחת נספח ד׳ ===== */
+const REG_MISS_ITEMS=[["form","טופס השלמת פרטים"],["id","צילום ת.ז. עם ספח"],["appendix","נספח ד׳ חתום"],["pids","מספרי זהות של ההורים"],["address","כתובת מגורים"],["emerg","איש קשר לחירום"]];
+function regMiss(r){if(!r||["נדחתה","בוטלה"].includes(r.status))return[];const D=Array.isArray(r.docs)?r.docs:[],m=[];
+  if(!r.form_done_at)m.push("form");if(!D.some(d=>d.kind!=="appendix"))m.push("id");if(!r.appendix_ok&&!D.some(d=>d.kind==="appendix"))m.push("appendix");
+  if(!r.parent1_id||!r.parent2_id)m.push("pids");if(!r.street)m.push("address");if(!r.emergency_phone)m.push("emerg");return m}
+const RM={sel:new Set(),f:"",ap:null,apLoaded:false};
+function regMissLbl(k){return(REG_MISS_ITEMS.find(x=>x[0]===k)||[])[1]||k}
+PAGES.regmiss=()=>{const all=regAll().filter(r=>!regIsM(r)&&!["נדחתה","בוטלה"].includes(r.status));
+  if(!RM.apLoaded){RM.apLoaded=true;call("regAppendixGet",{}).then(x=>{RM.ap=x||{};render()}).catch(()=>{RM.ap={off:1};render()})}
+  const withM=all.filter(r=>regMiss(r).length),L=(RM.f?withM.filter(r=>regMiss(r).includes(RM.f)):withM).sort((a,b)=>regMiss(b).length-regMiss(a).length||regName(a).localeCompare(regName(b),"he"));
+  [...RM.sel].forEach(id=>{if(!L.some(r=>r._id===id))RM.sel.delete(id)});
+  const cnt=k=>withM.filter(r=>regMiss(r).includes(k)).length,noMail=r=>!r.email;
+  const ap=RM.ap,apBox=ap===null?`<span class="sub">טוען…</span>`:ap.off?`<span class="sub">שליחת נספח ד׳ תהיה זמינה אחרי עדכון השרת.</span>`:ap.url?`<a href="${esc(ap.url)}" target="_blank" rel="noopener">${ico("clip")} ${esc(ap.name||"נספח ד׳")}</a> <small class="sub">${ap.sent?`נשלח ${ap.sent} פעמים`:""}</small>`:`<span class="sub">עוד לא הועלה קובץ.</span>`;
+  return `<div class="pghead"><div><h2>גנים – מה חסר בהרשמה</h2><p class="sub">כל הבקשות לגנים שחסר בהן משהו. מסמנים ושולחים להורים תזכורת עם רשימת החוסרים וקישור להשלמה.</p></div></div>
+  <section class="card col rmap"><h3>${ico("clip")} נספח ד׳</h3><div class="row wrap" style="gap:10px;align-items:center">${apBox}
+    <label class="btn">${ico("upload")} ${ap&&ap.url?"החלפת הקובץ":"העלאת נספח ד׳"}<input type="file" data-rm="apfile" accept=".pdf,.doc,.docx,image/*" hidden></label>
+    <button class="btn btn-primary" data-rm="apsend" ${ap&&ap.url?"":"disabled"}>${ico("send")} שליחת נספח ד׳ לכל ההורים (${all.filter(r=>r.email).length})</button></div>
+    <p class="sub" style="margin:6px 0 0">ההורים מקבלים מייל עם קישור להורדת הנספח. את הנספח החתום הם מעלים בטופס השלמת הפרטים, ואפשר גם לסמן כאן ידנית שהתקבל.</p></section>
+  <div class="chips rmf" role="group" aria-label="סינון לפי חוסר"><button class="chip ${RM.f?"":"on"}" data-rm="f" data-v="">הכול <b>${withM.length}</b></button>${REG_MISS_ITEMS.map(([k,l])=>`<button class="chip ${RM.f===k?"on":""}" data-rm="f" data-v="${k}">${esc(l)} <b>${cnt(k)}</b></button>`).join("")}</div>
+  <div class="row wrap rmbar" style="gap:10px;margin:10px 0"><button class="btn" data-rm="all">${RM.sel.size&&RM.sel.size===L.length?"ביטול הסימון":"סימון כל הרשימה"} (${L.length})</button>
+    <button class="btn btn-primary" data-rm="remind" ${RM.sel.size?"":"disabled"}>${ico("mail")} שליחת תזכורת על החוסרים (${RM.sel.size})</button></div>
+  ${L.length?`<div class="tbox"><table class="rmt"><thead><tr><th></th><th>הילדה</th><th>סטטוס</th><th>מה חסר</th><th>נספח ד׳ התקבל</th><th>תזכורת אחרונה</th></tr></thead><tbody>${L.map(r=>`<tr><td><input type="checkbox" data-rm="sel" data-id="${r._id}" ${RM.sel.has(r._id)?"checked":""} ${noMail(r)?"disabled title='אין מייל להורים'":""} aria-label="סימון ${esc(regName(r))}"></td>
+    <td><a href="#" data-act="edit" data-key="registrations" data-id="${r._id}"><b>${esc(regName(r))}</b></a><small class="sub"> ${esc(r.ref||"")}${noMail(r)?" · אין מייל":""}</small></td><td>${regPill(r.status)}</td>
+    <td>${regMiss(r).map(k=>`<span class="tag warn">${esc(regMissLbl(k))}</span>`).join(" ")}</td>
+    <td><input type="checkbox" data-rm="apok" data-id="${r._id}" ${r.appendix_ok?"checked":""} aria-label="נספח ד׳ התקבל"></td><td><small class="sub">${r.remind_at?esc(fmtTs(r.remind_at)):"–"}</small></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><b>אין חוסרים</b><p>בכל הבקשות לגנים יש את כל הפרטים והמסמכים.</p></div>`}`};
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-rm]");if(!b||b.tagName==="INPUT")return;const k=b.dataset.rm;
+  if(k==="f"){RM.f=b.dataset.v;RM.sel.clear();render();return}
+  if(k==="all"){const L=[...document.querySelectorAll('[data-rm="sel"]:not(:disabled)')].map(x=>x.dataset.id);if(RM.sel.size===L.length)RM.sel.clear();else L.forEach(id=>RM.sel.add(id));render();return}
+  if(k==="remind"){const n=RM.sel.size;if(!n)return;const note=prompt(`תזכורת תישלח ל-${n} משפחות, עם רשימת מה שחסר אצל כל ילדה וקישור להשלמה.\nאפשר להוסיף הודעה (לא חובה):`,"");if(note==null)return;
+    await busy(b,async()=>{try{const r=await call("regBulk",{kind:"missing",ids:[...RM.sel],note});RM.sel.clear();await syncNow();toast(`נשלחו ${r.sent} תזכורות${r.skipped?` · ${r.skipped} דולגו (אין מייל או אין חוסרים)`:""}`)}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}});return}
+  if(k==="apsend"){const ids=regAll().filter(r=>!regIsM(r)&&!["נדחתה","בוטלה"].includes(r.status)&&r.email).map(r=>r._id);if(!ids.length)return toast("אין הורים עם מייל");const note=prompt(`נספח ד׳ יישלח ל-${ids.length} משפחות.\nאפשר להוסיף הודעה (לא חובה):`,"");if(note==null)return;
+    await busy(b,async()=>{try{const r=await call("regBulk",{kind:"appendix",ids,note});RM.apLoaded=false;await syncNow();toast(`נספח ד׳ נשלח ל-${r.sent} משפחות`)}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}});return}});
+document.addEventListener("change",async e=>{const el=e.target.closest("[data-rm]");if(!el)return;const k=el.dataset.rm;
+  if(k==="sel"){el.checked?RM.sel.add(el.dataset.id):RM.sel.delete(el.dataset.id);render();return}
+  if(k==="apok"){try{await call("regMark",{id:el.dataset.id,appendix_ok:el.checked});await syncNow();toast(el.checked?"סומן שנספח ד׳ התקבל":"הסימון הוסר")}catch(x){el.checked=!el.checked;toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}return}
+  if(k==="apfile"){const f=el.files&&el.files[0];if(!f)return;if(f.size>8*1024*1024)return toast("הקובץ גדול מדי (עד 8MB)");
+    try{const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});const x=await call("regAppendixSet",{name:f.name,mime:f.type||"application/pdf",b64});RM.ap=x;render();toast("נספח ד׳ הועלה")}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"העלאת הנספח תהיה זמינה אחרי עדכון השרת":x.message)}}});
+
 PAGES.reg_g=()=>{RG.kind="g";RG.place="";RG.fixed="g";try{return PAGES.reg()}finally{RG.fixed=""}};
 PAGES.reg_m=()=>{RG.kind="m";RG.place="";RG.fixed="m";try{return PAGES.reg()}finally{RG.fixed=""}};
 PAGES.reg=()=>{if(route==="reg"&&!RG.fixed&&RG._last!=="reg"){RG.kind=""}RG._last=route;const all=regAll(),q=asNorm?asNorm(RG.q):RG.q.toLowerCase();
@@ -3741,7 +3780,7 @@ PAGES.regset=()=>{const c=regCfg(),yr=c.year_start||(new Date().getMonth()>=8?ne
    ${regTextsEditor(c)}
    <div class="rgsavebar"><span class="sub">השינויים מופיעים באתר ההרשמה מיד אחרי השמירה.</span><a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}תצוגה באתר</a><button class="btn primary" data-rgsave>${ico("check")}שמירת כל ההגדרות</button></div>`};
 /* ---------- עריכת הטקסטים והשדות של אתר ההרשמה לגנים ---------- */
-const REG_TEXTS=[["פתיחה",[["hero_badge","תגית מעל הכותרת (כשההרשמה פתוחה)",""],["hero_title","כותרת ראשית (שורה בכל שורה)","גני מלכות.\nמקום לגדול בו."],["hero_lead2","פסקת פתיחה","כאן הבת שלך גדלה בשמחה, באהבה ובחינוך חרדי.\nגננת שמכירה אותה בשמה, יום מלא בתפילה, משחק וחוויה – עד שהיא מוכנה לכיתה א׳."],["hero_btn3","כפתור ראשי","בואו להכיר"],["hero_note","שורה על המעונות","מחפשים מעון לגיל 3 חודשים עד 3?"]]],
+const REG_TEXTS=[["פתיחה",[["hero_badge","תגית מעל הכותרת (כשההרשמה פתוחה)",""],["hero_title","כותרת ראשית (שורה בכל שורה)","גני מלכות.\nמקום לגדול בו."],["hero_lead3","פסקת פתיחה","המקום שבו ערכים ויראת שמיים פוגשים מצוינות חינוכית.\nעם צוות גננות מוביל, וציוד למידה מתקדם."],["hero_btn3","כפתור ראשי","בואו להכיר"],["hero_note","שורה על המעונות","מחפשים מעון לגיל 3 חודשים עד 3?"]]],
  ["דבר המנהלת",[["letter_kicker","כותרת קטנה","דבר המנהלת"],["letter_title","כותרת","כי בחינוך"],["letter_title2","המשך הכותרת (מודגש)","לא מתפשרים."],["about_c2_ag","כרטיס מעונות – תווית","מעונות יום"],["about_c2_t","כרטיס מעונות – כותרת","מעונות מלכות"],["about_c2_d","כרטיס מעונות – טקסט (לפני הקישור)","מגיל 3 חודשים. ההרשמה באתר"],["about_c1_ag","כרטיס גנים – תווית","גני ילדות"],["about_c1_t","כרטיס גנים – כותרת","גני הרשת"],["about_c1_d","כרטיס גנים – טקסט","בנות בגילאי 3 עד 6. ההרשמה לגנים נעשית כאן."]]],
  ["הבית לנסיכה שלך",[["home_kicker","כותרת קטנה","כל ילדה בת מלך – נסיכה"],["home_title","כותרת","גני מלכות –"],["home_title2","המשך הכותרת (מודגש)","הבית לנסיכה שלך."],["home_quote","ציטוט מדבר המנהלת","״הגננות המסורות, שיראתן קודמת לחוכמתן ואהבתן את הילדות היא ללא גבולות.״"],["home_values","נקודות (שורה לכל נקודה: כותרת | הסבר)","צוות מסור | גננות מסורות ומקצועיות, בהדרכה פדגוגית צמודה."]]],
  ["הצצה לגנים (תמונות)",[["gal_kicker","כותרת קטנה","הצצה לגנים"],["gal_title","כותרת","ככה זה נראה"],["gal_title2","המשך הכותרת (מודגש)","מבפנים ומבחוץ."],["locs_quote","ציטוט מדבר המנהלת","״בכל גן מרכזי למידה, פינות סוציו־דרמטיות מושקעות ומאובזרות…״"]]],

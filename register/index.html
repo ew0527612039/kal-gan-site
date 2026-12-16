@@ -626,6 +626,15 @@ p,li{text-wrap:pretty}
 .h2{margin:0;font-weight:800;font-size:clamp(36px,4.8vw,64px);line-height:1.05;color:inherit}
 .hl{color:var(--berry)}.p-ink .hl{color:var(--berryB)}
 /*letter*/
+.gal2{margin-top:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:12px;overflow:hidden;margin-inline:calc(var(--padx,24px) * -1);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gtrack{overflow:hidden}.grow{display:flex;gap:12px;width:max-content;animation:gscroll 70s linear infinite}
+.gtrack.rev .grow{animation-direction:reverse;animation-duration:80s}
+.gal2:hover .grow{animation-play-state:paused}
+.grow img{height:clamp(130px,15vw,200px);width:auto;border-radius:18px;object-fit:cover;display:block;transition:transform .4s}
+.grow img:hover{transform:scale(1.04)}
+@keyframes gscroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.grow{animation:none}.gtrack{overflow-x:auto}}
+
 .gal{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,16vw,230px);gap:14px}
 .gal figure{margin:0;position:relative;overflow:hidden;border-radius:22px;background:var(--ink2)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.gal figure:hover img{transform:scale(1.04)}
@@ -968,7 +977,7 @@ footer h4{font-family:var(--disp);color:#fff}
 
 <header class="top" id="top"><div class="wrap"><div class="bar">
   <a class="brand" href="#" data-home aria-label="גני מלכות – לדף הבית"><img class="brand-logo" src="img/logo-dark.webp" alt="גני מלכות" width="108" height="45"></a>
-  <nav id="mainNav" aria-label="ניווט באתר"><a href="#about">דבר המנהלת</a><a href="#process">איך נרשמים</a><a href="#gallery" id="navLocs">הצצה לגנים</a><a href="#info" id="navInfo">מידע להורים</a><a href="#faq" id="navFaq">שאלות</a><a href="https://ganim.gmalchut.com/phones">טלפונים</a><a href="https://maonmalchut.com" class="xnav" rel="noopener">מעונות יום</a></nav>
+  <nav id="mainNav" aria-label="ניווט באתר"><a href="#about">דבר המנהלת</a><a href="#process">איך נרשמים</a><a href="#gallery" id="navLocs">הצצה לגנים</a><a href="#info" id="navInfo">מידע להורים</a><a href="#faq" id="navFaq">שאלות</a><a href="https://ganim.gmalchut.com/phones" target="_blank" rel="noopener">טלפונים</a><a href="https://maonmalchut.com" class="xnav" rel="noopener" target="_blank">מעונות יום</a></nav>
   <div class="acts"><a class="btn btn-dark btn-sm" href="#register">להרשמה</a>
     <button class="menu-btn" id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></div><span class="nprog" id="nprog" aria-hidden="true"></span></header>
@@ -978,9 +987,9 @@ footer h4{font-family:var(--disp);color:#fff}
     <div class="hero-copy">
       <p id="pill" hidden><span id="pillTxt"></span></p>
       <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="mark">מקום לגדול בו<b>.</b></span></span></h1>
-      <p data-t="hero_lead2" class="lead h-in" id="intro">כאן הבת שלך גדלה בשמחה, באהבה ובחינוך חרדי.<br>גננת שמכירה אותה בשמה, יום מלא בתפילה, משחק וחוויה – עד שהיא מוכנה לכיתה א׳.</p>
+      <p data-t="hero_lead3" class="lead h-in" id="intro">המקום שבו ערכים ויראת שמיים פוגשים מצוינות חינוכית.<br>עם צוות גננות מוביל, וציוד למידה מתקדם.</p>
       <div class="hero-cta h-in"><a data-t="hero_btn3" class="btn btn-main" href="#vision">בואו להכיר</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
-      <p data-t="hero_note" class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p>
+      <p data-t="hero_note" class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener" target="_blank">מעונות מלכות</a></p>
     </div>
     <div class="hero-ph" aria-hidden="false">
       <figure class="hp1"><img src="img/corner.jpg" alt="פינת משחק עם מטבחון באחד מגני הרשת" width="1200" height="960" fetchpriority="high"></figure>
@@ -1012,7 +1021,7 @@ footer h4{font-family:var(--disp);color:#fff}
       </div>
     </article>
     <ul class="agecards bigcards rv">
-      <li><span class="ag" data-t="about_c2_ag">מעונות יום</span><em>0–3</em><b data-t="about_c2_t">מעונות מלכות</b><span data-t="about_c2_d">מגיל 3 חודשים. ההרשמה באתר <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a>.</span></li>
+      <li><span class="ag" data-t="about_c2_ag">מעונות יום</span><em>0–3</em><b data-t="about_c2_t">מעונות מלכות</b><span data-t="about_c2_d">מגיל 3 חודשים. ההרשמה באתר <a href="https://maonmalchut.com" rel="noopener" target="_blank">מעונות מלכות</a>.</span></li>
       <li><span class="ag" data-t="about_c1_ag">גני ילדות</span><em>3–6</em><b data-t="about_c1_t">גני הרשת</b><span data-t="about_c1_d">בנות בגילאי 3 עד 6. ההרשמה לגנים נעשית כאן.</span></li>
     </ul>
   </div></section>
@@ -1025,14 +1034,7 @@ footer h4{font-family:var(--disp);color:#fff}
 
   <section class="panel p-ink" id="gallery"><div class="shade"></div><div class="wrap pad">
     <div class="sh rv"><p data-t="gal_kicker" class="kicker">הצצה לגנים</p><h2 class="h2"><span data-t="gal_title">ככה זה נראה</span><br><span data-t="gal_title2" class="hl">מבפנים ומבחוץ.</span></h2><blockquote class="pq"><p data-t="locs_quote">״בכל גן מרכזי למידה, פינות סוציו־דרמטיות מושקעות ומאובזרות, משחקי תנועה ומשחקים דידקטיים.״</p><cite>מתוך דבר המנהלת</cite></blockquote></div>
-    <div class="gal rv">
-      <figure class="g-a"><img src="img/g-library.webp" alt="קיר הספר בגן: מדפי ספרים ופינת לימוד" loading="lazy" width="1060" height="555"><figcaption>קיר הספר</figcaption></figure>
-      <figure class="g-b"><img src="img/g-kitchen.webp" alt="פינה סוציו־דרמטית עם מטבחון, שולחן ועגלות" loading="lazy" width="667" height="716"><figcaption>פינה סוציו־דרמטית</figcaption></figure>
-      <figure class="g-c"><img src="img/g-reading.webp" alt="פינת קריאה עם ספות ומדפי ספרים" loading="lazy" width="1040" height="737"><figcaption>פינת הקריאה</figcaption></figure>
-      <figure class="g-d"><img src="img/g-art.webp" alt="קיר יצירה משותף בנושא חורף" loading="lazy" width="1174" height="1094"><figcaption>קיר יצירה משותף</figcaption></figure>
-      <figure class="g-e"><img src="img/g-yard1.webp" alt="החצר: בית משחק, דוכן מכירות ומכונית" loading="lazy" width="1269" height="751"><figcaption>בחצר שלנו</figcaption></figure>
-      <figure class="g-f"><img src="img/g-yard2.webp" alt="החצר: מגלשה, כדורי פיזיו ותיאטרון בובות" loading="lazy" width="1150" height="806"><figcaption>משחק ותנועה בחצר</figcaption></figure>
-    </div>
+    <div class="gal2 rv" aria-label="תמונות מהגנים ומהמעונות"><div class="gtrack"><div class="grow"><img src="img/s-library.webp" alt="קיר הספר בגן" loading="lazy" width="993" height="520"><img src="img/m-room.webp" alt="חדר הפעילות במעון מלכות" loading="lazy" width="527" height="520"><img src="img/s-kitchen.webp" alt="פינה סוציו־דרמטית בגן" loading="lazy" width="484" height="520"><img src="img/s-yard1.webp" alt="החצר בגן" loading="lazy" width="879" height="520"><img src="img/m-rainbow.webp" alt="קיר הקשת במעון מלכות" loading="lazy" width="781" height="520"><img src="img/s-art.webp" alt="קיר יצירה בגן" loading="lazy" width="558" height="520"><img src="img/s-library.webp" alt="קיר הספר בגן" loading="lazy" width="993" height="520"><img src="img/m-room.webp" alt="חדר הפעילות במעון מלכות" loading="lazy" width="527" height="520"><img src="img/s-kitchen.webp" alt="פינה סוציו־דרמטית בגן" loading="lazy" width="484" height="520"><img src="img/s-yard1.webp" alt="החצר בגן" loading="lazy" width="879" height="520"><img src="img/m-rainbow.webp" alt="קיר הקשת במעון מלכות" loading="lazy" width="781" height="520"><img src="img/s-art.webp" alt="קיר יצירה בגן" loading="lazy" width="558" height="520"></div></div><div class="gtrack rev"><div class="grow"><img src="img/s-reading.webp" alt="פינת קריאה בגן" loading="lazy" width="734" height="520"><img src="img/m-kitchen.webp" alt="המטבחון במעון מלכות" loading="lazy" width="650" height="520"><img src="img/s-yard2.webp" alt="מתקני משחק בחצר הגן" loading="lazy" width="742" height="520"><img src="img/m-art.webp" alt="פינת יצירה במעון מלכות" loading="lazy" width="405" height="520"><img src="img/m-sleep.webp" alt="חדר השינה במעון מלכות" loading="lazy" width="541" height="520"><img src="img/s-reading.webp" alt="פינת קריאה בגן" loading="lazy" width="734" height="520"><img src="img/m-kitchen.webp" alt="המטבחון במעון מלכות" loading="lazy" width="650" height="520"><img src="img/s-yard2.webp" alt="מתקני משחק בחצר הגן" loading="lazy" width="742" height="520"><img src="img/m-art.webp" alt="פינת יצירה במעון מלכות" loading="lazy" width="405" height="520"><img src="img/m-sleep.webp" alt="חדר השינה במעון מלכות" loading="lazy" width="541" height="520"></div></div></div>
   </div></section>
 
   <section class="panel p-berry" id="process"><div class="shade"></div><div class="wrap pad">
@@ -1114,9 +1116,9 @@ footer h4{font-family:var(--disp);color:#fff}
 
 <footer><div class="wrap">
   <div class="fg">
-    <div><img class="f-logo" src="img/logo-white.webp" alt="גני מלכות" width="139" height="58" loading="lazy"><p>רשת גני ילדות לבנות.<br>מעונות היום של הרשת: <a href="https://maonmalchut.com" rel="noopener">מעונות מלכות</a></p><p class="f-org">מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר)<br>מס׳ עמותה 580428266<br>רח׳ קצות החושן 7, מודיעין עילית</p></div>
-    <div><h4>ניווט מהיר</h4><ul><li><a href="#register">טופס הרשמה</a></li><li><a href="#info">מרכז מידע להורים</a></li><li><a href="#guide/docs">אילו מסמכים צריך</a></li><li><a href="https://ganim.gmalchut.com/phones">טלפונים חשובים</a></li><li><a href="https://ganim.gmalchut.com/reviews">הורים מספרים</a></li><li><a href="https://ganim.gmalchut.com/jobs">מחפשות עבודה</a></li></ul></div>
-    <div><h4>הגנים בערים</h4><ul><li><a href="https://ganim.gmalchut.com/beit-shemesh">גני ילדים בבית שמש</a></li><li><a href="https://ganim.gmalchut.com/modiin-illit">גני ילדים במודיעין עילית</a></li><li><a href="https://ganim.gmalchut.com/ahisamach">גני ילדים באחיסמך</a></li></ul></div>
+    <div><img class="f-logo" src="img/logo-white.webp" alt="גני מלכות" width="139" height="58" loading="lazy"><p>רשת גני ילדות לבנות.<br>מעונות היום של הרשת: <a href="https://maonmalchut.com" rel="noopener" target="_blank">מעונות מלכות</a></p><p class="f-org">מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר)<br>מס׳ עמותה 580428266<br>רח׳ קצות החושן 7, מודיעין עילית</p></div>
+    <div><h4>ניווט מהיר</h4><ul><li><a href="#register">טופס הרשמה</a></li><li><a href="#info">מרכז מידע להורים</a></li><li><a href="#guide/docs">אילו מסמכים צריך</a></li><li><a href="https://ganim.gmalchut.com/phones" target="_blank" rel="noopener">טלפונים חשובים</a></li><li><a href="https://ganim.gmalchut.com/reviews" target="_blank" rel="noopener">הורים מספרים</a></li><li><a href="https://ganim.gmalchut.com/jobs" target="_blank" rel="noopener">מחפשות עבודה</a></li></ul></div>
+    <div><h4>הגנים בערים</h4><ul><li><a href="https://ganim.gmalchut.com/beit-shemesh" target="_blank" rel="noopener">גני ילדים בבית שמש</a></li><li><a href="https://ganim.gmalchut.com/modiin-illit" target="_blank" rel="noopener">גני ילדים במודיעין עילית</a></li><li><a href="https://ganim.gmalchut.com/ahisamach" target="_blank" rel="noopener">גני ילדים באחיסמך</a></li></ul></div>
     <div><h4>יצירת קשר</h4><ul id="fContact"><li><a href="tel:08-9799009" dir="ltr">08-9799009</a></li><li><a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a></li></ul></div>
   </div>
   <div class="fb"><span>© <span id="yr"></span> גני מלכות · קהילה חינוכית קצות החושן (ע״ר) · כל הזכויות שמורות</span><span>המידע במרכז המידע כללי בלבד ואינו מחליף את הפרסומים הרשמיים.</span></div>
@@ -1499,7 +1501,7 @@ async function statusPage(tok){solo(`<p><span class="spin"></span> טוענים 
 /* ---------- completion form (?f=) ---------- */
 const C={files:[],tok:"",data:{}};
 async function completePage(tok){C.tok=tok;solo(`<p><span class="spin"></span> טוענים את הטופס…</p>`);
-  try{const r=await rpc("regFormLoad",tok);C.data=r.fields;C.ref=r.ref;C.docs=+r.docs_have||0;paintComplete()}catch(e){solo(`<h2>הטופס לא זמין</h2><p class="phint" style="margin-top:10px">${esc(e.message)}</p><a class="btn btn-glass" href="./">לאתר ההרשמה</a>`)}}
+  try{const r=await rpc("regFormLoad",tok);C.data=r.fields;C.ref=r.ref;C.docs=+r.docs_have||0;C.appendix=r.appendix||"";paintComplete()}catch(e){solo(`<h2>הטופס לא זמין</h2><p class="phint" style="margin-top:10px">${esc(e.message)}</p><a class="btn btn-glass" href="./">לאתר ההרשמה</a>`)}}
 function paintComplete(err){const d=C.data,f=(k,l,o={})=>`<div class="fld${o.full?" full":""}" data-f="${k}"><label class="l" for="c_${k}">${l}${o.opt?"<em>לא חובה</em>":""}</label>${o.area?`<textarea id="c_${k}" name="${k}" rows="3">${esc(d[k]||"")}</textarea>`:`<input id="c_${k}" name="${k}" value="${esc(d[k]||"")}"${o.mode?` inputmode="${o.mode}"`:""}${o.dir?` dir="${o.dir}"`:""}${o.type?` type="${o.type}"`:""}${o.max?` maxlength="${o.max}"`:""}>`}<span class="msg" role="alert"></span></div>`;
   solo(`<p class="phint" style="margin:0 0 6px">השלמת פרטים</p><h2>${esc(d.first_name)} ${esc(d.last_name)}</h2><p class="phint" style="margin-top:8px">בקשה <b dir="ltr">${esc(C.ref)}</b> · עוד כמה פרטים, ומעבירים לשיבוץ</p>${err?`<div class="alert" role="alert">${esc(err)}</div>`:""}
    <form id="cForm" novalidate><div class="g2">
@@ -1510,9 +1512,12 @@ function paintComplete(err){const d=C.data,f=(k,l,o={})=>`<div class="fld${o.ful
     ${f("health_notes","רגישויות או מצב בריאותי",{opt:1,area:1,full:1})}${f("allergies","אלרגיות",{opt:1})}${f("prev_framework","מסגרת קודמת",{opt:1})}${f("siblings","אחיות שלומדות ברשת",{opt:1,full:1})}
     <h3 class="sub3">מסמכים</h3>
     <div class="full fld" data-f="files"><span class="l">צילום תעודת זהות של ההורים, כולל הספח</span>${C.docs?`<p class="phint" style="margin:0 0 8px">${C.docs>1?C.docs+" קבצים כבר צורפו":"קובץ אחד כבר צורף"} בטופס הבקשה. ניתן להוסיף כאן מסמכים נוספים לפי הצורך.</p>`:""}<div class="drop" id="drop" tabindex="0" role="button" aria-label="בחירת קבצים להעלאה"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>גררו לכאן או לחצו לבחירה</b><br><span class="help">תמונה או PDF · עד 6 קבצים · עד 7MB לקובץ</span><input type="file" id="cFile" accept="image/*,application/pdf" multiple hidden></div><ul class="files" id="cFiles"></ul><span class="msg" id="m_files" role="alert"></span></div>
+    <div class="full fld" data-f="apfiles"><span class="l">נספח ד׳ חתום</span><p class="phint" style="margin:0 0 8px">${C.appendix?`<a href="${esc(C.appendix)}" target="_blank" rel="noopener">להורדת נספח ד׳</a> – ממלאים, חותמים, מצלמים או סורקים ומצרפים כאן.`:"אם קיבלתם את נספח ד׳ במייל, אפשר לצרף כאן את הנספח החתום."}</p><div class="drop" id="apDrop" tabindex="0" role="button" aria-label="בחירת נספח ד׳ חתום להעלאה"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><b>צירוף נספח ד׳ חתום</b><br><span class="help">תמונה או PDF · עד 7MB</span><input type="file" id="apFile" accept="image/*,application/pdf" multiple hidden></div><ul class="files" id="apFiles"></ul></div>
    </div><div class="nav2"><span></span><button class="btn btn-rose" id="cGo">שליחת הטופס</button></div></form>`);
   paintFiles();const drop=$("#drop"),inp=$("#cFile");drop.onclick=()=>inp.click();drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click()}};
   inp.onchange=()=>{addFiles(inp.files);inp.value=""};drop.ondragover=e=>{e.preventDefault();drop.classList.add("over")};drop.ondragleave=()=>drop.classList.remove("over");drop.ondrop=e=>{e.preventDefault();drop.classList.remove("over");addFiles(e.dataTransfer.files)};
+  C.ap=C.ap||[];const apd=$("#apDrop"),api=$("#apFile");const paintAp=()=>{const ul=$("#apFiles");ul.innerHTML=C.ap.map((f,i)=>`<li><span>${esc(f.name)} · ${Math.max(1,Math.round(f.size/1024))}KB</span><button type="button" data-aprm="${i}" aria-label="הסרת ${esc(f.name)}">✕</button></li>`).join("");ul.querySelectorAll("[data-aprm]").forEach(b=>b.onclick=()=>{C.ap.splice(+b.dataset.aprm,1);paintAp()})};paintAp();
+  apd.onclick=()=>api.click();apd.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();api.click()}};api.onchange=async()=>{for(const f0 of api.files){if(!/^(image\/|application\/pdf)/.test(f0.type))continue;const f=await shrink(f0);if(f.size<=7*1024*1024&&C.ap.length<3)C.ap.push(f)}api.value="";paintAp()};
   $("#cForm").onsubmit=submitComplete}
 async function shrink(file){if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size<1.2e6)return file;try{const bmp=await createImageBitmap(file),k=Math.min(1,2200/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");c.width=bmp.width*k;c.height=bmp.height*k;c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
   const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));return b?new File([b],file.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):file}catch(e){return file}}
@@ -1524,7 +1529,7 @@ async function submitComplete(e){e.preventDefault();const fm=$("#cForm"),d={};fm
   fm.querySelectorAll("[data-f]").forEach(x=>{const k=x.dataset.f;x.classList.remove("err");void x.offsetWidth;x.classList.toggle("err",!!er[k]);const m=x.querySelector(".msg");if(m)m.textContent=er[k]||""});
   const k0=Object.keys(er)[0];if(k0){(fm.querySelector(`[name="${k0}"]`)||$("#drop")).focus();return}
   const go=$("#cGo");go.disabled=true;go.innerHTML='<span class="spin"></span> שולחים…';
-  try{const files=[];for(const f of C.files)files.push({name:f.name,mime:f.type,b64:await b64(f)});d.parent1_phone=normPh(d.parent1_phone);d.emergency_phone=normPh(d.emergency_phone);if(d.parent2_phone)d.parent2_phone=normPh(d.parent2_phone);
+  try{const files=[];for(const f of C.files)files.push({name:f.name,mime:f.type,b64:await b64(f),kind:"id"});for(const f of C.ap||[])files.push({name:f.name,mime:f.type,b64:await b64(f),kind:"appendix"});d.parent1_phone=normPh(d.parent1_phone);d.emergency_phone=normPh(d.emergency_phone);if(d.parent2_phone)d.parent2_phone=normPh(d.parent2_phone);
     await rpc("regFormSubmit",C.tok,Object.assign({},d,{files}));
     solo(`<div class="fin"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M38 62 54 77 84 45"/></svg><h2>תודה! הטופס התקבל</h2><p class="phint">הצוות יבדוק את הפרטים, ועדכון על השיבוץ יישלח במייל.</p><a class="btn btn-glass" href="./">לאתר ההרשמה</a></div>`);confetti()}
   catch(err){paintComplete(err.message)}}
@@ -1679,5 +1684,6 @@ rpc("regInfo").then(i=>{i=i||{};i.phone=i.phone||"08-9799009";if(!i.email||/g979
   ScrollTrigger.batch('.agecards li',{start:'top 88%',onEnter:function(b){gsap.fromTo(b,{y:50,opacity:0},{y:0,opacity:1,duration:.9,stagger:.1,ease:'expo.out',overwrite:true})}});
 })();
 </script>
+<script>/* קישורים בין אתרי הרשת נפתחים בכרטיסייה חדשה */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.host!==location.host&&/(^|\.)(maonmalchut\.com|gmalchut\.com|kal-gan\.online)$/.test(u.hostname)){e.preventDefault();window.open(u.href,"_blank","noopener")}},true);</script>
 </body>
 </html>
