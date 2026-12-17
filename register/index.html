@@ -840,6 +840,32 @@ footer h4{font-family:var(--disp);color:#fff}
 .hp1{inset:0 0 70px 90px}.hp1 img{object-position:85% 70%}
 .hp2{left:0;bottom:0;width:42%;height:52%;border:8px solid var(--paper)}.hp2 img{object-position:50% 88%}
 .hp-q{position:absolute;right:22px;bottom:92px;margin:0;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-radius:14px;padding:10px 16px;font-family:"Noto Rashi Hebrew",var(--disp);font-size:16px;color:var(--ink)}
+
+
+.site-notice{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--berryL),0 18px 40px -26px rgba(10,19,34,.45);font-size:17px;line-height:1.5;max-width:560px}
+.site-notice b{display:block;font-family:var(--disp);font-size:18px;color:var(--ink)}.site-notice p{margin:0;color:var(--ink2t)}.site-notice .sn-i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--berryL);color:var(--berry);font-weight:800}
+.site-notice a{margin-inline-start:auto;align-self:center;background:var(--berry);color:#fff;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;font-size:15px}
+.site-notice.warn{box-shadow:inset 0 0 0 1.5px #F6C36B,0 18px 40px -26px rgba(10,19,34,.45)}.site-notice.warn .sn-i{background:#FFF1D6;color:#9A6400}
+.site-notice.happy .sn-i{background:#FFF4CC;color:#B07A00}
+/* hero: חלון ארמון מתחלף + חותם מסתובב */
+.hero-arch{position:relative;height:600px;max-width:520px;margin-inline-start:auto;width:100%}
+.arch-frame{position:absolute;inset:-14px -14px 14px 14px;border:2px solid var(--sun);border-radius:260px 260px 30px 30px;opacity:.9}
+.arch-win{position:absolute;inset:0;border-radius:260px 260px 30px 30px;overflow:hidden;background:var(--berryL);box-shadow:0 60px 90px -45px rgba(10,19,34,.55)}
+.arch-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 7s ease-out}
+.arch-win img.on{opacity:1;transform:scale(1)}
+.arch-cap{position:absolute;inset:auto 18px 18px 18px;margin:0;padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--disp);font-weight:700;font-size:21px;color:var(--ink);text-align:center}
+.arch-cap span{display:inline-block;transition:opacity .5s,transform .5s}.arch-cap span.out{opacity:0;transform:translateY(8px)}
+.arch-seal{position:absolute;inset-inline-start:-46px;top:64px;width:150px;height:150px;border-radius:50%;background:var(--berry);color:#fff;display:grid;place-items:center;box-shadow:0 24px 44px -18px rgba(201,42,98,.75)}
+.arch-seal>svg:first-child{position:absolute;inset:0;width:100%;height:100%;animation:sealspin 26s linear infinite}
+.arch-seal text{fill:#fff;font-family:var(--disp);font-size:14.5px;font-weight:600}
+.arch-seal .crown{width:46px;height:36px;color:var(--sun)}
+@keyframes sealspin{to{transform:rotate(-360deg)}}
+.arch-dots{position:absolute;bottom:-34px;inset-inline:0;display:flex;justify-content:center;gap:8px}
+.arch-dots button{width:9px;height:9px;padding:0;border:0;border-radius:9px;background:rgba(10,19,34,.22);cursor:pointer;transition:width .3s,background .3s}
+.arch-dots button[aria-pressed="true"]{width:26px;background:var(--berry)}
+@media (max-width:980px){.hero-arch{height:480px;margin:0 auto 30px;max-width:420px}.arch-seal{width:120px;height:120px;inset-inline-start:-18px;top:40px}}
+@media (max-width:600px){.hero-arch{height:400px;max-width:330px}.arch-cap{font-size:17px;padding:10px 14px}.arch-seal{width:98px;height:98px;top:26px;inset-inline-start:-10px}.arch-seal .crown{width:34px;height:26px}}
+@media (prefers-reduced-motion:reduce){.arch-seal>svg:first-child{animation:none}.arch-win img{transition:none;transform:none}}
 /* laptop inside the registration section */
 #process .stage{margin:0 auto 70px;max-width:760px}
 @media (max-width:980px){.hero-ph{height:440px}.hp1{inset:0 0 50px 60px}}
@@ -977,7 +1003,7 @@ footer h4{font-family:var(--disp);color:#fff}
 
 <header class="top" id="top"><div class="wrap"><div class="bar">
   <a class="brand" href="#" data-home aria-label="גני מלכות – לדף הבית"><img class="brand-logo" src="img/logo-dark.webp" alt="גני מלכות" width="108" height="45"></a>
-  <nav id="mainNav" aria-label="ניווט באתר"><a href="#about">דבר המנהלת</a><a href="#process">איך נרשמים</a><a href="#gallery" id="navLocs">הצצה לגנים</a><a href="#info" id="navInfo">מידע להורים</a><a href="#faq" id="navFaq">שאלות</a><a href="https://ganim.gmalchut.com/phones">טלפונים</a><a href="https://maonmalchut.com" class="xnav" rel="noopener" target="_blank">מעונות יום</a></nav>
+  <nav id="mainNav" aria-label="ניווט באתר"><a href="#about">דבר המנהלת</a><a href="#process">איך נרשמים</a><a href="#gallery" id="navLocs">הצצה לגנים</a><a href="#info" id="navInfo">מידע להורים</a><a href="https://ganim.gmalchut.com/updates">עדכונים</a><a href="https://ganim.gmalchut.com/corner">פינת הבנות וההורים</a><a href="#faq" id="navFaq">שאלות</a><a href="https://ganim.gmalchut.com/phones">טלפונים</a><a href="https://maonmalchut.com" class="xnav" rel="noopener" target="_blank">מעונות יום</a></nav>
   <div class="acts"><a class="btn btn-dark btn-sm" href="#register">להרשמה</a>
     <button class="menu-btn" id="menuBtn" aria-label="תפריט" aria-expanded="false" aria-controls="mainNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></div><span class="nprog" id="nprog" aria-hidden="true"></span></header>
@@ -985,15 +1011,18 @@ footer h4{font-family:var(--disp);color:#fff}
 <main id="landing">
   <section class="panel first p-paper" id="hero"><div class="wrap hero-grid">
     <div class="hero-copy">
+      <div id="siteNotice" class="site-notice" hidden role="status"></div>
       <p id="pill" hidden><span id="pillTxt"></span></p>
       <h1 class="h1" id="heroTitle"><span class="ln"><span>גני מלכות.</span></span><span class="ln"><span class="mark">מקום לגדול בו<b>.</b></span></span></h1>
       <p data-t="hero_lead3" class="lead h-in" id="intro">המקום שבו ערכים ויראת שמיים פוגשים מצוינות חינוכית.<br>עם צוות גננות מוביל, וציוד למידה מתקדם.</p>
       <div class="hero-cta h-in"><a data-t="hero_btn3" class="btn btn-main" href="#vision">בואו להכיר</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
       <p data-t="hero_note" class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener" target="_blank">מעונות מלכות</a></p>
     </div>
-    <div class="hero-ph" aria-hidden="false">
-      <figure class="hp1"><img src="img/corner.jpg" alt="פינת משחק עם מטבחון באחד מגני הרשת" width="1200" height="960" fetchpriority="high"></figure>
-      <figure class="hp2"><img src="img/table.jpg" alt="שולחן יצירה עגול עם כיסאות קטנים" width="667" height="1400" loading="lazy"></figure>
+    <div class="hero-arch" aria-label="הצצה לגני מלכות">
+      <div class="arch-frame" aria-hidden="true"></div>
+      <div class="arch-win"><img src="img/s-art.webp" alt="פינת יצירה מאובזרת" width="1100" height="1300" fetchpriority="high" class="on" data-cap="יצירה שמתחילה בידיים קטנות"><img src="img/s-reading.webp" alt="פינת קריאה רכה ומזמינה" width="1100" height="1300" loading="lazy" class="" data-cap="סיפור טוב, ועוד אחד"><img src="img/s-kitchen.webp" alt="מטבחון משחק בגן" width="1100" height="1300" loading="lazy" class="" data-cap="משחק דמיון שמרגיש אמיתי"><img src="img/s-yard1.webp" alt="חצר משחקים מוצלת" width="1100" height="1300" loading="lazy" class="" data-cap="חצר שמחכה לצחוק"><img src="img/m-rainbow.webp" alt="פינת משחק צבעונית" width="1100" height="1300" loading="lazy" class="" data-cap="צבעים, שמחה וחום של בית"><p class="arch-cap" aria-live="polite"><span id="archCap">יצירה שמתחילה בידיים קטנות</span></p></div>
+      <div class="arch-seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text direction="ltr" style="direction:ltr" textLength="458" lengthAdjust="spacing"><textPath href="#sealPath" textLength="458" lengthAdjust="spacing">גני מלכות · הבית לנסיכה שלך · גני מלכות · הבית לנסיכה שלך ·</textPath></text></svg><svg class="crown" viewBox="0 0 64 48"><path d="M6 40 2 12l16 12L32 4l14 20 16-12-4 28z" fill="currentColor"/><rect x="6" y="42" width="52" height="5" rx="2.5" fill="currentColor"/></svg></div>
+      <div class="arch-dots" role="group" aria-label="בחירת תמונה"><button type="button" aria-label="תמונה 1" aria-pressed="true" data-i="0"></button><button type="button" aria-label="תמונה 2" aria-pressed="false" data-i="1"></button><button type="button" aria-label="תמונה 3" aria-pressed="false" data-i="2"></button><button type="button" aria-label="תמונה 4" aria-pressed="false" data-i="3"></button><button type="button" aria-label="תמונה 5" aria-pressed="false" data-i="4"></button></div>
     </div>
   </div></section>
 
@@ -1086,7 +1115,7 @@ footer h4{font-family:var(--disp);color:#fff}
   </div></section>
 
   <section class="panel p-berry" id="register"><div class="wrap pad">
-    <div class="sh center rv"><p class="kicker" data-t="reg_kicker">טופס הרשמה</p><h2 class="h2" id="regTitle">נרשמים לשנת הלימודים</h2><p data-t="reg_lead" class="lead" id="regSub">כחמש דקות. הטופס נשמר, אפשר להמשיך אחר כך.</p></div>
+    <div class="sh center rv"><p class="kicker" data-t="reg_kicker">טופס הרשמה</p><h2 class="h2" id="regTitle">הרשמה לשנת הלימודים</h2><p data-t="reg_lead" class="lead" id="regSub">כחמש דקות. הטופס נשמר, אפשר להמשיך אחר כך.</p></div>
     <div class="reg-shell">
       <div class="reg-card">
         <header class="fhead"><span class="fh-logo" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/><rect x="4" y="19.5" width="24" height="2.5" rx="1.2" fill="currentColor"/></svg></span><div><small>רשת גני מלכות</small><b>טופס בקשה להרשמה לגן</b></div><span class="fh-year">שנה״ל <b id="fYear"></b></span></header>
@@ -1117,7 +1146,7 @@ footer h4{font-family:var(--disp);color:#fff}
 <footer><div class="wrap">
   <div class="fg">
     <div><img class="f-logo" src="img/logo-white.webp" alt="גני מלכות" width="139" height="58" loading="lazy"><p>רשת גני ילדות לבנות.<br>מעונות היום של הרשת: <a href="https://maonmalchut.com" rel="noopener" target="_blank">מעונות מלכות</a></p><p class="f-org">מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר)<br>מס׳ עמותה 580428266<br>רח׳ קצות החושן 7, מודיעין עילית</p></div>
-    <div><h4>ניווט מהיר</h4><ul><li><a href="#register">טופס הרשמה</a></li><li><a href="#info">מרכז מידע להורים</a></li><li><a href="#guide/docs">אילו מסמכים צריך</a></li><li><a href="https://ganim.gmalchut.com/phones">טלפונים חשובים</a></li><li><a href="https://ganim.gmalchut.com/reviews">הורים מספרים</a></li><li><a href="https://ganim.gmalchut.com/jobs">מחפשות עבודה</a></li></ul></div>
+    <div><h4>ניווט מהיר</h4><ul><li><a href="#register">טופס הרשמה</a></li><li><a href="#info">מרכז מידע להורים</a></li><li><a href="#guide/docs">אילו מסמכים צריך</a></li><li><a href="https://ganim.gmalchut.com/phones">טלפונים חשובים</a></li><li><a href="https://ganim.gmalchut.com/reviews">הורים מספרים</a></li><li><a href="https://ganim.gmalchut.com/updates">עדכונים מהגנים</a></li><li><a href="https://ganim.gmalchut.com/corner">פינת הבנות וההורים</a></li><li><a href="https://ganim.gmalchut.com/jobs">הצטרפי לצוות גני מלכות</a></li></ul></div>
     <div><h4>הגנים בערים</h4><ul><li><a href="https://ganim.gmalchut.com/beit-shemesh">גני ילדים בבית שמש</a></li><li><a href="https://ganim.gmalchut.com/modiin-illit">גני ילדים במודיעין עילית</a></li><li><a href="https://ganim.gmalchut.com/ahisamach">גני ילדים באחיסמך</a></li></ul></div>
     <div><h4>יצירת קשר</h4><ul id="fContact"><li><a href="tel:08-9799009" dir="ltr">08-9799009</a></li><li><a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a></li></ul></div>
   </div>
@@ -1542,7 +1571,7 @@ function applyTexts(){const X=INFO.texts||{};document.querySelectorAll("[data-t]
   el.innerHTML=esc(txt).replace(/\n/g,"<br>")})}
 function applyInfo(){applyTexts();$("#pillTxt").textContent=INFO.open?(INFO.texts?.hero_badge||`ההרשמה לשנת ${yl()} פתוחה`):TX("closed_title","ההרשמה סגורה כרגע");$("#pill").classList.toggle("closed",!INFO.open);
   const ht=(INFO.texts||{}).hero_title;if(ht){const L=FIXT(ht).split(/\n+/).map(l=>l.trim()).filter(Boolean).slice(0,3);$("#heroTitle").innerHTML=L.map((l,i)=>`<span class="ln"><span${i===L.length-1&&L.length>1?' class="mark"':""}>${esc(l)}</span></span>`).join("")}$("#heroCta").textContent=INFO.open?`להרשמה לשנת ${yl()}`:"פרטים על ההרשמה";$("#finalTxt").textContent=INFO.open?`ההרשמה לשנת ${yl()} פתוחה.`:"ההרשמה תיפתח בקרוב.";
-  $("#regTitle").textContent=`${TX("reg_title","נרשמים לשנת הלימודים")} ${yl()}`;
+  $("#regTitle").textContent=`${TX("reg_title","הרשמה לשנת הלימודים").replace(/^נרשמים לשנת/,"הרשמה לשנת")} ${yl()}`;
   paintHub();paintStages();paintVals();paintLocs();paintFaq();paintVisit()}
 const sp=new URLSearchParams(location.search),Q={s:sp.get("s"),f:sp.get("f")};
 if(Q.s)statusPage(Q.s);else if(Q.f)completePage(Q.f);
@@ -1642,8 +1671,9 @@ rpc("regInfo").then(i=>{i=i||{};i.phone=i.phone||"08-9799009";if(!i.email||/g979
   var tl=gsap.timeline({defaults:{ease:'expo.out'}});
   tl.from('.h1 .ln>span',{yPercent:110,duration:1.2,stagger:.12})
     .from('.h-in',{y:24,opacity:0,duration:.9,stagger:.08},'-=.9')
-    .from('.hp1',{y:60,opacity:0,rotation:-2,duration:1.5},.15)
-    .from('.hp2',{y:80,opacity:0,rotation:4,duration:1.5},.35)
+    .from('.arch-win',{y:60,opacity:0,duration:1.4},.15)
+    .from('.arch-frame',{opacity:0,scale:.96,duration:1.4},.35)
+    .from('.arch-seal',{scale:0,rotation:-90,duration:1.1,ease:'back.out(1.6)'},.6)
     .from('.hp-q',{y:16,opacity:0,duration:.9},.9);
   gsap.from('#app',{rotationX:24,y:70,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.stage',start:'top 85%',toggleActions:'play none none reverse'}});
   var mk=$('.h1 .mark');if(mk){gsap.set(mk,{'--mw':'0%'});tl.to(mk,{'--mw':'100%',duration:1.1,ease:'power3.inOut'},.75)}
@@ -1698,5 +1728,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 function add(){document.querySelectorAll('a[href^="mailto:"]:not([data-mc])').forEach(function(a){a.setAttribute('data-mc','1');if(a.classList.contains('btn')||a.id)return;var to=parts(a.getAttribute('href')).to;if(!/@/.test(a.textContent))return;var b=document.createElement('button');b.type='button';b.className='mcopy';b.title='העתקת כתובת המייל';b.setAttribute('aria-label','העתקת כתובת המייל '+to);b.innerHTML=ICON;b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy(to,b)});var sp=a.querySelector('span[dir=ltr]')||a.lastElementChild;if(a.children.length&&sp){b.style.marginInlineStart='auto';b.style.alignSelf='center';b.style.marginInlineEnd='8px';a.insertBefore(b,sp)}else if(a.children.length){a.appendChild(b)}else a.insertAdjacentElement('afterend',b)})}
 add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
 })();</script>
+<script>(function(){var w=document.querySelector(".arch-win");if(!w)return;var I=[].slice.call(w.querySelectorAll("img")),D=[].slice.call(document.querySelectorAll(".arch-dots button")),c=document.getElementById("archCap"),k=0,t;
+function show(n){if(n===k)return;I[k].classList.remove("on");D[k].setAttribute("aria-pressed","false");k=n;I[k].classList.add("on");D[k].setAttribute("aria-pressed","true");c.classList.add("out");setTimeout(function(){c.textContent=I[k].dataset.cap;c.classList.remove("out")},350)}
+function go(){clearInterval(t);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;t=setInterval(function(){show((k+1)%I.length)},5200)}
+D.forEach(function(b){b.addEventListener("click",function(){show(+b.dataset.i);go()})});go();
+document.addEventListener("visibilitychange",function(){document.hidden?clearInterval(t):go()})})();</script>
+<script>(function(){var api=window.KG_API;if(!api||!window.fetch)return;var e=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"sitePub",args:["ganim"]})}).then(function(r){return r.json()}).then(function(r){var n=r&&r.ok&&r.ok.notice,b=document.getElementById("siteNotice");if(!n||!b)return;
+b.className="site-notice "+(n.tone||"info");b.innerHTML='<span class="sn-i" aria-hidden="true">'+(n.tone==="warn"?"!":n.tone==="happy"?"★":"i")+'</span><div>'+(n.title?"<b>"+e(n.title)+"</b>":"")+(n.text?"<p>"+e(n.text)+"</p>":"")+"</div>"+(n.link&&/^https:\/\//.test(n.link)?'<a href="'+e(n.link)+'"'+(/gmalchut\.com/.test(n.link)?"":' target="_blank" rel="noopener"')+">"+e(n.link_text||"לפרטים")+"</a>":"");b.hidden=false}).catch(function(){})})();</script>
 </body>
 </html>
