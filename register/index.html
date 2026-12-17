@@ -1086,7 +1086,7 @@ footer h4{font-family:var(--disp);color:#fff}
   </div></section>
 
   <section class="panel p-berry" id="register"><div class="wrap pad">
-    <div class="sh center rv"><p class="kicker" data-t="reg_kicker">טופס הרשמה</p><h2 class="h2" id="regTitle">נרשמים לשנת הלימודים</h2><p data-t="reg_lead" class="lead" id="regSub">כחמש דקות. הטופס נשמר במכשיר, אפשר להמשיך אחר כך.</p></div>
+    <div class="sh center rv"><p class="kicker" data-t="reg_kicker">טופס הרשמה</p><h2 class="h2" id="regTitle">נרשמים לשנת הלימודים</h2><p data-t="reg_lead" class="lead" id="regSub">כחמש דקות. הטופס נשמר, אפשר להמשיך אחר כך.</p></div>
     <div class="reg-shell">
       <div class="reg-card">
         <header class="fhead"><span class="fh-logo" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/><rect x="4" y="19.5" width="24" height="2.5" rx="1.2" fill="currentColor"/></svg></span><div><small>רשת גני מלכות</small><b>טופס בקשה להרשמה לגן</b></div><span class="fh-year">שנה״ל <b id="fYear"></b></span></header>
@@ -1324,7 +1324,7 @@ function showGuide(id){const g=G.find(x=>x.id===id)||G[0],i=G.indexOf(g),prev=G[
      <div class="tldr"><b>בקצרה</b><p>${g.sum()}</p></div>${g.table?g.table():""}
      <ol class="tl">${g.steps().map(([h,p,tip])=>`<li><div><h3>${h}</h3><p>${p}</p>${tip?`<div class="tip">${tip}</div>`:""}</div></li>`).join("")}</ol>${g.extra?g.extra():""}
      ${g.src().length?`<div class="srcs"><h4>מקורות רשמיים</h4><ul>${g.src().map(([u,t])=>`<li>${X(u,t)}</li>`).join("")}</ul><p class="note">המידע כאן הוא הסבר כללי ומתעדכן לפי הפרסומים הרשמיים. במקרה של סתירה, הקובע הוא האתר הרשמי.</p></div>`:""}
-     <div class="g-cta"><div><b>מתחילים את השנה בגני מלכות?</b><p>כמה דקות של הרשמה – והשאר עלינו.</p></div><a class="btn" href="#register">להרשמה</a></div>
+     <div class="g-cta"><div><b>המקומות לשנה הבאה מתמלאים</b><p>שריינו מקום לבת שלכם בגני מלכות. ההרשמה לוקחת כמה דקות.</p></div><a class="btn" href="#register">להרשמה</a></div>
      <nav class="gnav" aria-label="מעבר בין מדריכים">${prev?`<a class="gprev" href="#guide/${prev.id}"><small>המדריך הקודם</small><b>${prev.t}</b></a>`:"<span></span>"}${next?`<a class="gnext" href="#guide/${next.id}"><small>המדריך הבא · ${i+2} מתוך ${G.length}</small><b>${next.t}</b><i aria-hidden="true">←</i></a>`:`<a class="gnext" href="#info"><small>סיימתם את כל המדריכים</small><b>חזרה למידע להורים</b><i aria-hidden="true">←</i></a>`}</nav></article></div>`;
   toTop()}
 function toTop(){if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);requestAnimationFrame(()=>{if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0)})}
@@ -1685,5 +1685,18 @@ rpc("regInfo").then(i=>{i=i||{};i.phone=i.phone||"08-9799009";if(!i.email||/g979
 })();
 </script>
 <script>/* קישורים בין אתרי הרשת נפתחים בכרטיסייה חדשה */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.host!==location.host&&/(^|\.)(maonmalchut\.com|gmalchut\.com|kal-gan\.online)$/.test(u.hostname)){e.preventDefault();window.open(u.href,"_blank","noopener")}},true);</script>
+<!-- mailfix -->
+<style>.mcopy{display:inline-grid;place-items:center;width:26px;height:26px;margin-inline-start:6px;padding:0;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;opacity:.65;cursor:pointer;vertical-align:middle;position:relative;font:inherit}.mcopy:hover,.mcopy:focus-visible{opacity:1}.mcopy svg{width:14px;height:14px}.mcopy.ok::after{content:"הועתק";position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#1f1a2e;color:#fff;font-size:12px;line-height:1;padding:6px 8px;border-radius:6px;white-space:nowrap}</style>
+<script>(function(){
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function parts(h){var r=h.replace(/^mailto:/i,'').split('?');return{to:decodeURIComponent(r[0]),q:new URLSearchParams(r[1]||'')}}
+function gmail(h){var p=parts(h),u='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(p.to);if(p.q.get('subject'))u+='&su='+encodeURIComponent(p.q.get('subject'));if(p.q.get('body'))u+='&body='+encodeURIComponent(p.q.get('body'));return u}
+function copy(t,b){function done(){b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1400)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb)}else fb();
+ function fb(){var x=document.createElement('textarea');x.value=t;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){}x.remove()}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;e.preventDefault();window.open(gmail(a.getAttribute('href')),'_blank','noopener')},true);
+function add(){document.querySelectorAll('a[href^="mailto:"]:not([data-mc])').forEach(function(a){a.setAttribute('data-mc','1');if(a.classList.contains('btn')||a.id)return;var to=parts(a.getAttribute('href')).to;if(!/@/.test(a.textContent))return;var b=document.createElement('button');b.type='button';b.className='mcopy';b.title='העתקת כתובת המייל';b.setAttribute('aria-label','העתקת כתובת המייל '+to);b.innerHTML=ICON;b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();copy(to,b)});if(a.children.length){b.style.marginInlineStart='0';b.style.alignSelf='center';a.appendChild(b)}else a.insertAdjacentElement('afterend',b)})}
+add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+})();</script>
 </body>
 </html>
