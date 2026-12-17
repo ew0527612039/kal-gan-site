@@ -2288,6 +2288,8 @@ function render(){
   if(!db)return;
   const r=route;(NEEDS[r.startsWith("n-")?"notes":r]||[]).forEach(c=>live(c));
   if(r.startsWith("n-")&&$("#notepage")?.dataset.id===r.slice(2)&&noteDraft){renderNav();return}
+  /* מסך המעונות רץ בתוך מסגרת: בנייה מחדש טוענת אותה מחדש ומוחקת את מה שסומן בה – לכן לא נוגעים בה בזמן רענון */
+  if(r==="maonadmin"){const mf=$("#maonFrame");if(mf&&mf.dataset.loaded&&$("#view").contains(mf)){renderNav();return}}
   const ae=document.activeElement,aid=ae?.id,sel=ae&&"selectionStart" in ae?(()=>{try{return[ae.selectionStart,ae.selectionEnd]}catch(e){return null}})():null;
   const box=$(".tbox"),st=box?.scrollTop,ml=$("#mlist"),atBottom=!ml||ml.scrollHeight-ml.scrollTop-ml.clientHeight<40;
   if($("#modal .modal")?.dataset.mail)refreshMailModal();
@@ -3634,6 +3636,10 @@ function regMiss(r){if(!r||["נדחתה","בוטלה"].includes(r.status))return
   if(!r.form_done_at)m.push("form");if(!D.some(d=>d.kind!=="appendix"))m.push("id");if(!r.appendix_ok&&!D.some(d=>d.kind==="appendix"))m.push("appendix");
   if(!r.parent1_id||!r.parent2_id)m.push("pids");if(!r.street)m.push("address");if(!r.emergency_phone)m.push("emerg");return m}
 const RM={sel:new Set(),f:"",ap:null,apLoaded:false};
+/* עדכון כפתורי הסימון והשליחה בלי לבנות את המסך מחדש (כדי שהדף לא יקפוץ) */
+function rmBar(){const n=[...document.querySelectorAll('[data-rm="sel"]:not(:disabled)')].length,a=document.querySelector('[data-rm="all"]'),b=document.querySelector('[data-rm="remind"]');
+  if(a)a.textContent=`${RM.sel.size&&RM.sel.size===n?"ביטול הסימון":"סימון כל הרשימה"} (${n})`;
+  if(b){b.disabled=!RM.sel.size;const t=[...b.childNodes].filter(x=>x.nodeType===3).pop();if(t)t.textContent=` שליחת תזכורת על החוסרים (${RM.sel.size})`}}
 function regMissLbl(k){return(REG_MISS_ITEMS.find(x=>x[0]===k)||[])[1]||k}
 PAGES.regmiss=()=>{const all=regAll().filter(r=>!regIsM(r)&&!["נדחתה","בוטלה"].includes(r.status));
   if(!RM.apLoaded){RM.apLoaded=true;call("regAppendixGet",{}).then(x=>{RM.ap=x||{};render()}).catch(()=>{RM.ap={off:1};render()})}
@@ -3655,13 +3661,13 @@ PAGES.regmiss=()=>{const all=regAll().filter(r=>!regIsM(r)&&!["נדחתה","בו
     <td><input type="checkbox" data-rm="apok" data-id="${r._id}" ${r.appendix_ok?"checked":""} aria-label="נספח ד׳ התקבל"></td><td><small class="sub">${r.remind_at?esc(fmtTs(r.remind_at)):"–"}</small></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><b>אין חוסרים</b><p>בכל הבקשות לגנים יש את כל הפרטים והמסמכים.</p></div>`}`};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-rm]");if(!b||b.tagName==="INPUT")return;const k=b.dataset.rm;
   if(k==="f"){RM.f=b.dataset.v;RM.sel.clear();render();return}
-  if(k==="all"){const L=[...document.querySelectorAll('[data-rm="sel"]:not(:disabled)')].map(x=>x.dataset.id);if(RM.sel.size===L.length)RM.sel.clear();else L.forEach(id=>RM.sel.add(id));render();return}
+  if(k==="all"){const C=[...document.querySelectorAll('[data-rm="sel"]:not(:disabled)')],L=C.map(x=>x.dataset.id);if(RM.sel.size===L.length)RM.sel.clear();else L.forEach(id=>RM.sel.add(id));C.forEach(x=>x.checked=RM.sel.has(x.dataset.id));rmBar();return}
   if(k==="remind"){const n=RM.sel.size;if(!n)return;const note=prompt(`תזכורת תישלח ל-${n} משפחות, עם רשימת מה שחסר אצל כל ילדה וקישור להשלמה.\nאפשר להוסיף הודעה (לא חובה):`,"");if(note==null)return;
     await busy(b,async()=>{try{const r=await call("regBulk",{kind:"missing",ids:[...RM.sel],note});RM.sel.clear();await syncNow();toast(`נשלחו ${r.sent} תזכורות${r.skipped?` · ${r.skipped} דולגו (אין מייל או אין חוסרים)`:""}`)}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}});return}
   if(k==="apsend"){const ids=regAll().filter(r=>!regIsM(r)&&!["נדחתה","בוטלה"].includes(r.status)&&r.email).map(r=>r._id);if(!ids.length)return toast("אין הורים עם מייל");const note=prompt(`נספח ד׳ יישלח ל-${ids.length} משפחות.\nאפשר להוסיף הודעה (לא חובה):`,"");if(note==null)return;
     await busy(b,async()=>{try{const r=await call("regBulk",{kind:"appendix",ids,note});RM.apLoaded=false;await syncNow();toast(`נספח ד׳ נשלח ל-${r.sent} משפחות`)}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}});return}});
 document.addEventListener("change",async e=>{const el=e.target.closest("[data-rm]");if(!el)return;const k=el.dataset.rm;
-  if(k==="sel"){el.checked?RM.sel.add(el.dataset.id):RM.sel.delete(el.dataset.id);render();return}
+  if(k==="sel"){el.checked?RM.sel.add(el.dataset.id):RM.sel.delete(el.dataset.id);rmBar();return}
   if(k==="apok"){try{await call("regMark",{id:el.dataset.id,appendix_ok:el.checked});await syncNow();toast(el.checked?"סומן שנספח ד׳ התקבל":"הסימון הוסר")}catch(x){el.checked=!el.checked;toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}return}
   if(k==="apfile"){const f=el.files&&el.files[0];if(!f)return;if(f.size>8*1024*1024)return toast("הקובץ גדול מדי (עד 8MB)");
     try{const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});const x=await call("regAppendixSet",{name:f.name,mime:f.type||"application/pdf",b64});RM.ap=x;render();toast("נספח ד׳ הועלה")}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"העלאת הנספח תהיה זמינה אחרי עדכון השרת":x.message)}}});
