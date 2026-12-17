@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if("scrollRestoration" in history)history.scrollRestoration="manual";document.documentElement.classList.add("pre");setTimeout(function(){document.documentElement.classList.remove("pre")},1800);</script>
+<style>html.pre body{opacity:0}body{transition:opacity .35s ease}</style>
 <title>קל גן | מערכת ניהול ו-CRM לרשתות גנים ומעונות יום</title>
 <meta name="description" content="קל גן: CRM ילדים, נוכחות בשיחת טלפון, תיבת מיילים משותפת והרשמה מקוונת שמגיעה ישר למסגרת הנכונה. מערכת אחת לכל הרשת.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -807,7 +809,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
   function regStop(){ regTimers.forEach(clearTimeout); }
 
   if (!window.gsap || reduce) {
-    document.documentElement.classList.add('no-lenis');
+    document.documentElement.classList.add('no-lenis'); document.documentElement.classList.remove('pre');
     document.getElementById('one').style.opacity = 1;
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){
       if (e.target.id === 'phone') e.isIntersecting ? phPlay() : phStop();
@@ -848,7 +850,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
   /* hero intro */
   var sq = document.getElementById('squig'), L = sq.getTotalLength();
   gsap.set(sq, {strokeDasharray:L, strokeDashoffset:L});
-  var tl = gsap.timeline({defaults:{ease:'expo.out'}});
+  var tl = gsap.timeline({paused:true, defaults:{ease:'expo.out'}});
   tl.from('.h1 .ln>span', {yPercent:110, duration:1.2, stagger:.12})
     .to(sq, {strokeDashoffset:0, duration:1, ease:'power2.inOut'}, '-=.6')
     .from('.h-in', {y:24, opacity:0, duration:.9, stagger:.08}, '-=1.2')
@@ -906,8 +908,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 
   gsap.utils.toArray('.pc .big').forEach(function(el){ gsap.from(el, {scale:.4, opacity:0, duration:1, ease:'back.out(2)', scrollTrigger:{trigger:el, start:'top 88%', toggleActions:'play none none reverse'}}); });
 
-  addEventListener('load', function(){ ScrollTrigger.refresh(); });
-  document.fonts && document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  var started = false;
+  function start(){ if (started) return; started = true; window.scrollTo(0, 0); lenis.scrollTo(0, {immediate:true, force:true}); ScrollTrigger.refresh(); document.documentElement.classList.remove('pre'); tl.play(0); }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+  setTimeout(start, 1500);
 })();
 </script>
 </body>
