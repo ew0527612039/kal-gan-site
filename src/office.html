@@ -900,6 +900,7 @@ function emit(n){tbl(n).ls.forEach(f=>{try{f()}catch(e){console.error(e)}})}
 const emitQ=new Set();let emitT=null;
 function scheduleEmit(n){emitQ.add(n);if(!emitT)emitT=setTimeout(()=>{emitT=null;const a=[...emitQ];emitQ.clear();a.forEach(emit)},30)}
 function setDocs(n,arr,v){const t=tbl(n);
+  if(BG_SYNC&&t.loaded&&v!=null&&t.v===v&&(!arr||!arr.delta||!(arr.rows||[]).length))return; /* אין שינוי – לא מציירים מחדש */
   if(arr&&arr.delta){const keep=new Set(arr.ids),m=new Map();t.docs.forEach((d,id)=>{if(keep.has(id))m.set(id,d)});arr.rows.forEach(d=>m.set(d._id,d));t.docs=m}
   else t.docs=new Map(arr.map(d=>[d._id,d]));
   let mx=arr&&arr.delta?(t.maxu||""):"";(arr&&arr.delta?arr.rows:arr).forEach(d=>{if((d.updated_date||"")>mx)mx=d.updated_date});t.maxu=mx;t.v=v;t.loaded=true;emit(n)}
@@ -916,7 +917,7 @@ const pendingFor=n=>wq.some(o=>o.t===n)||inflightT.has(n);
 async function syncNow(){
   if(syncing||!TOKEN||!db)return;const v={};Object.entries(TB).forEach(([n,t])=>{if(t.loaded&&t.ls.size)v[n]=t.v});
   if(!Object.keys(v).length)return;syncing=true;const since={};Object.keys(v).forEach(n=>{const t=TB[n];if(t.maxu&&t.docs.size>300)since[n]=t.maxu});
-  try{const r=await call("sync",{v,since});Object.keys(r.docs).forEach(n=>{if(!pendingFor(n))setDocs(n,r.docs[n],r.v[n])});if(connWarn){connWarn=false;banner("")}}
+  try{const r=await call("sync",{v,since});BG_SYNC=true;try{Object.keys(r.docs).forEach(n=>{if(!pendingFor(n))setDocs(n,r.docs[n],r.v[n])})}finally{BG_SYNC=false}if(BG_HELD.size)bgRender=true;if(connWarn){connWarn=false;banner("")}}
   catch(e){if(e.code==="unavailable"){connWarn=true;banner("אין חיבור לשרת כרגע. השינויים יישמרו כשהחיבור יחזור.","warn")}}
   finally{syncing=false}}
 setInterval(()=>{if(document.visibilityState==="visible")syncNow()},20000);
@@ -2283,7 +2284,10 @@ function brandSection(){const b=brDraft||(brDraft={...BRAND});
 function resolveNames(){}
 
 let rq=false,keepScroll=false;
-function schedule(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;render()})}
+/* עריכה שלא נשמרה: הרענון האוטומטי לא מצייר את המסך מחדש עד שהמשתמשת ממשיכה (שמירה, מעבר מסך וכו׳) */
+let BG_SYNC=false,bgRender=false,viewDirty=false;const BG_HELD=new Set();
+document.addEventListener("input",e=>{const t=e.target,v=document.getElementById("view");if(!v||!v.contains(t))return;if(/^(checkbox|radio|search|file)$/i.test(t.type||""))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)viewDirty=true},true);
+function schedule(){if(BG_SYNC){BG_HELD.add(1);bgRender=true}if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;const bg=bgRender;bgRender=false;BG_HELD.clear();if(bg&&viewDirty){renderNav();return}render()})}
 function render(){
   if(!db)return;
   const r=route;(NEEDS[r.startsWith("n-")?"notes":r]||[]).forEach(c=>live(c));
@@ -2295,6 +2299,7 @@ function render(){
   if($("#modal .modal")?.dataset.mail)refreshMailModal();
   const lists=[...document.querySelectorAll(".tbox")].map(b=>b.scrollTop);
   const typed=ae&&aid&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&!/^(checkbox|radio|file|button|submit)$/i.test(ae.type||"")&&$("#view").contains(ae)?ae.value:null;const draftMsg=$("#mtext")?.value||"";
+  viewDirty=false;
   $("#view").innerHTML=r.startsWith("s-")?screenPage(r):r.startsWith("n-")?notePage(r.slice(2)):(PAGES[r]||PAGES.home)();
   if(r.startsWith("n-")&&$("#notepage")&&noteDraft)paintNote();
   try{enhanceCombos($("#view"))}catch(e){}
