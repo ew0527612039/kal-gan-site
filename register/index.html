@@ -1004,6 +1004,11 @@ footer h4{font-family:var(--disp);color:#fff}
 #heroTitle .ln:first-child:not(:last-child)>span::before{content:"";width:1.1em;height:.09em;border-radius:.1em;background:var(--sun,#FFC94D)}
 #heroTitle .ln:first-child:not(:last-child){margin-bottom:.1em}
 #heroTitle .mark{background:none;padding:0}#heroTitle .mark b{color:inherit}
+/* כניסת הטקסט רצה ב-CSS מהציור הראשון – בלי קפיצה כשהסקריפט נטען מאוחר */
+#heroTitle .ln>span{animation:lineUp 1.1s cubic-bezier(.16,1,.3,1) both}#heroTitle .ln:nth-child(2)>span{animation-delay:.12s}
+#hero .h-in{animation:fadeUp .9s cubic-bezier(.16,1,.3,1) both}#hero .h-in:nth-of-type(2){animation-delay:.35s}#hero .hero-cta.h-in{animation-delay:.45s}#hero .hero-note.h-in{animation-delay:.55s}
+#intro.h-in{animation-delay:.35s}
+@media (prefers-reduced-motion:reduce){#heroTitle .ln>span,#hero .h-in{animation:none}}
 .dd-rise,.dd-sway,.dd-float,.dd-tw{transform-box:fill-box}
 .dd-rise,.dd-sway,.dd-float,.dd-tw,.dd-pos{will-change:transform}
 .dd-rise{transform-origin:50% 100%;animation:ddrise 1.8s cubic-bezier(.22,1,.36,1) both}
@@ -1739,14 +1744,13 @@ rpc("regInfo").then(i=>{i=i||{};i.phone=i.phone||"08-9799009";if(!i.email||/g979
   /* hero intro */
   var sq=$('#squig');
   var tl=gsap.timeline({defaults:{ease:'expo.out'}});
-  tl.from('.h1 .ln>span',{yPercent:110,duration:1.2,stagger:.12})
-    .from('.h-in',{y:24,opacity:0,duration:.9,stagger:.08},'-=.9')
+  tl
     
     
     
     .from('.hp-q',{y:16,opacity:0,duration:.9},.9);
   gsap.from('#app',{rotationX:24,y:70,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.stage',start:'top 85%',toggleActions:'play none none reverse'}});
-  var mk=$('.h1 .mark');if(mk){gsap.set(mk,{'--mw':'0%'});tl.to(mk,{'--mw':'100%',duration:1.1,ease:'power3.inOut'},.75)}
+
   var stage=$('.stage');
   if(stage&&matchMedia('(hover:hover)').matches){
     stage.addEventListener('mousemove',function(e){var r=stage.getBoundingClientRect();gsap.to('#app',{rotationY:(e.clientX-r.left-r.width/2)/r.width*-10,rotationX:(e.clientY-r.top-r.height/2)/r.height*7,duration:.8,ease:'power2.out'})});
