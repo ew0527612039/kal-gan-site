@@ -1008,6 +1008,7 @@ footer h4{font-family:var(--disp);color:#fff}
 /* כל תנועת הכניסה רצה ב-JS (Web Animations): היא לא מתחילה מחדש כשאפקט הגלילה עוטף את האזור */
 .dd-rise,.dd-sway,.dd-dl,.dd-frame,.dd-ground,.dd-crownin,.dd-float,.dd-tw{animation:none!important}
 .dd-dl,.dd-frame,.dd-ground{stroke-dasharray:1}
+.ddpre #heroTitle .ln>span{transform:translateY(108%)}.ddpre #hero .h-in,.ddpre .dd-rise,.ddpre .dd-crownin{opacity:0}.ddpre .dd-dl,.ddpre .dd-frame,.ddpre .dd-ground{stroke-dashoffset:1}
 .dd-rise,.dd-sway,.dd-float,.dd-tw{transform-box:fill-box}
 .dd-rise,.dd-sway,.dd-float,.dd-tw,.dd-pos{will-change:transform}
 .dd-rise{transform-origin:50% 100%;animation:ddrise 1.8s cubic-bezier(.22,1,.36,1) both}
@@ -1032,6 +1033,7 @@ footer h4{font-family:var(--disp);color:#fff}
 @media (prefers-reduced-motion:reduce){.dd-rise,.dd-sway,.dd-dl,.dd-frame,.dd-ground,.dd-crownin,.dd-float,.dd-tw{animation:none}}
 @media (max-width:700px){.dd-sway,.dd-float,.dd-tw{animation:none!important}}
 </style>
+<script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("ddpre");setTimeout(function(){d.classList.remove("ddpre")},4000)}}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#register">דילוג לטופס ההרשמה</a>
@@ -1809,7 +1811,7 @@ document.addEventListener("visibilitychange",function(){document.hidden?clearInt
 <script>(function(){var api=window.KG_API;if(!api||!window.fetch)return;var e=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"sitePub",args:["ganim"]})}).then(function(r){return r.json()}).then(function(r){var n=r&&r.ok&&r.ok.notice,b=document.getElementById("siteNotice");if(!n||!b)return;
 b.className="site-notice "+(n.tone||"info");b.innerHTML='<span class="sn-i" aria-hidden="true">'+(n.tone==="warn"?"!":n.tone==="happy"?"★":"i")+'</span><div>'+(n.title?"<b>"+e(n.title)+"</b>":"")+(n.text?"<p>"+e(n.text)+"</p>":"")+"</div>"+(n.link&&/^https:\/\//.test(n.link)?'<a href="'+e(n.link)+'"'+(/gmalchut\.com/.test(n.link)?"":' target="_blank" rel="noopener"')+">"+e(n.link_text||"לפרטים")+"</a>":"");b.hidden=false}).catch(function(){})})();</script>
-<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:700px)').matches;if(rm||!document.body.animate)return;
+<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:700px)').matches;if(rm||!document.body.animate){document.documentElement.classList.remove('ddpre');return}
 var Q=function(s){return [].slice.call(document.querySelectorAll(s))},O='cubic-bezier(.16,1,.3,1)',D='cubic-bezier(.65,0,.35,1)',IO='cubic-bezier(.45,0,.55,1)';
 function A(el,k,o){if(el)el.animate(k,Object.assign({fill:'backwards'},o))}
 Q('#heroTitle .ln>span').forEach(function(e,i){A(e,[{transform:'translateY(108%)'},{transform:'none'}],{duration:1100,delay:i*120,easing:O})});
@@ -1819,6 +1821,7 @@ Q('.dd-ground').forEach(function(e){A(e,[{strokeDashoffset:1},{strokeDashoffset:
 Q('.dd-frame').forEach(function(e){A(e,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:3600,delay:1800,easing:D})});
 Q('.dd-dl').forEach(function(e){A(e,[{strokeDashoffset:1},{strokeDashoffset:0}],{duration:2800,delay:2000,easing:D})});
 Q('.dd-crownin').forEach(function(e){A(e,[{opacity:0,transform:'translateY(-24px)'},{opacity:1,transform:'none'}],{duration:1400,delay:2200,easing:O})});
+document.documentElement.classList.remove('ddpre');
 if(small)return;
 Q('.dd-sway').forEach(function(e,i){e.animate([{transform:'rotate(0deg)'},{transform:'rotate(-1.2deg)',offset:.25},{transform:'rotate(1.2deg)',offset:.75},{transform:'rotate(0deg)'}],{duration:13000+i*2000,delay:3400+i*400,iterations:Infinity,easing:IO})});
 Q('.dd-float').forEach(function(e){var b=e.getAttribute('transform')||'';var m=/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/.exec(b)||[0,0,0],x=m[1],y=+m[2];e.animate([{transform:'translate('+x+'px,'+y+'px) scale(1.06) rotate(0deg)'},{transform:'translate('+x+'px,'+(y-6)+'px) scale(1.06) rotate(-2.5deg)',offset:.25},{transform:'translate('+x+'px,'+(y-6)+'px) scale(1.06) rotate(2.5deg)',offset:.75},{transform:'translate('+x+'px,'+y+'px) scale(1.06) rotate(0deg)'}],{duration:12000,delay:4600,iterations:Infinity,easing:IO})});
