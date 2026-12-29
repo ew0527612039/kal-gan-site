@@ -3606,6 +3606,14 @@ function regCity(r){if(r.city)return r.city;const g=r.garden_id&&S.gardens?.get(
   const known=[...new Set([...REG_CITY_KNOWN,...vals("gardens").map(x=>x.city).filter(Boolean)])].sort((a,b)=>b.length-a.length);
   const txt=[r.maon_branch,r.garden_name,r.street,r.area].filter(Boolean).join(" ");return known.find(c=>txt.includes(c))||""}
 function regZone(r){return regIsM(r)?(r.maon_branch||r.garden_name||""):(r.area||"")}
+/* קוביות המספרים ברשימה: נרשמו, שובצו, התקבלו, מסמכים חסרים – רק של האזור הפתוח (גנים או מעון) */
+const REG_TILES=[["reg","נרשמו","#2563eb"],["placed","שובצו","#d97706"],["acc","התקבלו","#16a34a"],["docs","מסמכים חסרים","#dc2626"]];
+function regTile(r,k){const open=!["בוטלה","נדחתה"].includes(r.status);if(!open)return false;
+  if(k==="reg")return true;
+  if(k==="placed")return regIsM(r)?!!r.group_id:!!r.garden_id;
+  if(k==="acc")return r.status==="אושרה";
+  if(k==="docs")return regIsM(r)?/מסמכים/.test(r.maon_status||""):regMiss(r).some(x=>x==="id"||x==="appendix");
+  return false}
 function regSortKey(r){const k=RG.sort;return k==="name"?regName(r):k==="age"?String(REG_AGES.indexOf(r.age_group)+1).padStart(2,"0"):k==="type"?(r.type||""):k==="area"?(regZone(r)||"\uffff"):k==="city"?(regCity(r)||"\uffff"):k==="status"?REG_FLOW_I(r.status):k==="garden"?(S.gardens?.get(r.garden_id)?.name||r.garden_name||"\uffff"):k==="miss"?String(regIsM(r)?-1:regMiss(r).length).padStart(2,"0"):String(r.submitted_at||r.created_date||"")}
 document.addEventListener("click",e=>{const n=e.target.closest("[data-rgnav]");if(n){regNav(+n.dataset.rgnav);return}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rgsort]");if(!b)return;const k=b.dataset.rgsort;if(RG.sort===k)RG.dir=-RG.dir;else{RG.sort=k;RG.dir=k==="date"?-1:1}render()});
@@ -3622,7 +3630,7 @@ function regRows(L,grpOf){const row=r=>`<tr data-rgopen="${r._id}" tabindex="0">
 (()=>{if(MODS.some(m=>m.k==="reg"))return;const i=MODS.findIndex(m=>m.k==="kids")+1;
   /* שני אזורים נפרדים לגמרי: גני מלכות ומעון מלכות – כל אחד עם הרשמה, קבוצות ואתר משלו */
   const open=r=>["חדשה","טופס הושלם"].includes(r.status);
-  MODS.splice(i,0,{k:"reg",l:"גני מלכות",i:"spark",tabs:()=>{const A=regAll().filter(r=>!regIsM(r));return [["reg_g","ילדות והרשמה",A.filter(open).length||""],["groups_g","קבוצות ושיבוץ"],["sites","אתר הגנים"]]}},
+  MODS.splice(i,0,{k:"reg",l:"גני מלכות",i:"spark",tabs:()=>{const A=regAll().filter(r=>!regIsM(r));return [["reg_g","ילדות והרשמה",A.filter(open).length||""],["groups_g","שיבוץ לגנים"],["sites","אתר הגנים"]]}},
     {k:"regm",l:"מעון מלכות",i:"child",tabs:()=>{const A=regAll().filter(regIsM);return [["reg_m","ילדות והרשמה",A.filter(open).length||""],["groups_m","קבוצות ושיבוץ"],["maon_msgs","שיחות עם הורים",new Set(A.filter(r=>r.maon_unread).map(r=>r.maon_fam||r._id)).size||""],["maonsite","אתר המעון"],...(isAdmin?[["placemgr","מנהלות המעונות",vals("gardens").filter(g=>g.is_active!==false&&/מעון/.test(g.kind||"")&&!g.manager_email).length||""]]:[])]}});
   MOD_C.reg="#7c3aed";MOD_C.regm="#db2777";MOD_AREA.regm=["kids"];NEEDS.groups_g=NEEDS.groups_m=["gardens","children","registrations"];NEEDS.maon_msgs=["registrations","gardens"];NEEDS.maonsite=["registrations"];TAB_AREA.maon_msgs=TAB_AREA.maonsite="kids";TAB_AREA.groups_g=TAB_AREA.groups_m="kids";TAB_AREA.reg_g=TAB_AREA.reg_m="kids";NEEDS.reg=["registrations","gardens","children","settings"];NEEDS.reg_g=NEEDS.reg;NEEDS.reg_m=NEEDS.reg;NEEDS.maonadmin=[];NEEDS.regset=["settings","gardens"];NEEDS.sites=["settings","gardens","registrations"];TAB_AREA.sites="kids";NEEDS.groups=["gardens","children","registrations"];TAB_AREA.groups="kids";NEEDS.regmiss=["registrations","gardens","settings"];NEEDS.placemgr=["gardens","office","registrations"];TAB_AREA.placemgr="kids";MOD_AREA.reg=["kids"];TAB_AREA.reg="kids";TAB_AREA.regset="kids"})();
 function gardenFit(r){const gs=vals("gardens"),kids=vals("children").filter(c=>isOn(c.is_active));
@@ -3650,8 +3658,10 @@ document.addEventListener("click",e=>{const b=e.target.closest('[data-x="maonRel
   call("maonAdminLink",{}).then(r=>window.open(r.url,"_blank","noopener")).catch(err=>toast(err.message))});
 /* ===== גנים – מה חסר בהרשמה: דשבורד חוסרים, תזכורות ושליחת נספח ד׳ ===== */
 const REG_MISS_ITEMS=[["form","טופס השלמת פרטים"],["id","צילום ת.ז. עם ספח"],["appendix","נספח ד׳ חתום"],["pids","מספרי זהות של ההורים"],["address","כתובת מגורים"],["emerg","איש קשר לחירום"]];
+/* נספח ד׳ נדרש רק לבנות הגדולות: ילידות 2021–2023 */
+function regNeedsAppendix(r){const y=+String(r.birth_date||"").slice(0,4);return y>=2021&&y<=2023}
 function regMiss(r){if(!r||["נדחתה","בוטלה"].includes(r.status))return[];const D=Array.isArray(r.docs)?r.docs:[],m=[];
-  if(!r.form_done_at)m.push("form");if(!D.some(d=>d.kind!=="appendix"))m.push("id");if(!r.appendix_ok&&!D.some(d=>d.kind==="appendix"))m.push("appendix");
+  if(!r.form_done_at)m.push("form");if(!D.some(d=>d.kind!=="appendix"))m.push("id");if(regNeedsAppendix(r)&&!r.appendix_ok&&!D.some(d=>d.kind==="appendix"))m.push("appendix");
   if(!r.parent1_id||!r.parent2_id)m.push("pids");if(!r.street)m.push("address");if(!r.emergency_phone)m.push("emerg");return m}
 const RM={sel:new Set(),f:"",ap:null,apLoaded:false};
 /* עדכון כפתורי הסימון והשליחה בלי לבנות את המסך מחדש (כדי שהדף לא יקפוץ) */
@@ -3840,7 +3850,45 @@ function grKids(g){const seen=new Set(),out=[];
 function grName(g,id){const G=grOf(g),x=G.find(z=>z.id===id);if(!x)return "";const p=x.parent&&G.find(z=>z.id===x.parent);return p?p.name+" › "+x.name:x.name}
 function grCount(K,g,id){const ids=new Set([id,...grOf(g).filter(z=>z.parent===id).map(z=>z.id)]);return K.filter(k=>ids.has(k.group_id)).length}
 
-PAGES.groups_g=()=>PAGES.groups();PAGES.groups_m=()=>PAGES.groups();
+PAGES.groups_m=()=>PAGES.groups();
+/* ============ גני מלכות – שיבוץ לגנים: כל גן הוא כרטיס (שם הגן והגננת), ומשבצים אליו בנות ============ */
+const GP={city:"",age:"",q:"",only:"",sel:new Set()};
+function gpGardens(){return vals("gardens").filter(g=>g.is_active!==false&&!/מעון/.test(g.kind||"")&&(!GP.city||(g.city||g.area)===GP.city)&&(!GP.age||!(g.age_groups||[]).length||(g.age_groups||[]).includes(GP.age))).sort((a,b)=>String(a.name).localeCompare(b.name,"he"))}
+function gpRegs(){return regAll().filter(r=>!regIsM(r)&&!["בוטלה","נדחתה"].includes(r.status))}
+function gpTeacher(g){return g.manager_name||g.teacher_name||""}
+PAGES.groups_g=()=>{const G=gpGardens(),A=gpRegs(),cities=[...new Set(vals("gardens").filter(g=>!/מעון/.test(g.kind||"")).map(g=>g.city||g.area).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he"));
+  const q=GP.q.trim(),L=A.filter(r=>(!GP.city||regCity(r)===GP.city||r.area===GP.city)&&(!GP.age||r.age_group===GP.age)&&(!GP.only||(GP.only==="__none"?!r.garden_id:r.garden_id===GP.only))&&(!q||(regName(r)+" "+(r.id_number||"")).includes(q))).sort((a,b)=>regName(a).localeCompare(regName(b),"he"));
+  [...GP.sel].forEach(id=>{if(!A.some(r=>r._id===id))GP.sel.delete(id)});
+  const none=A.filter(r=>!r.garden_id&&(!GP.city||regCity(r)===GP.city||r.area===GP.city)&&(!GP.age||r.age_group===GP.age)).length;
+  const opts=sel=>`<option value="">— לא שובצה —</option>${G.map(g=>`<option value="${g._id}"${sel===g._id?" selected":""}>${esc(g.name)}${gpTeacher(g)&&gpTeacher(g)!==g.name?" · "+esc(gpTeacher(g)):""}</option>`).join("")}`;
+  const card=g=>{const n=A.filter(r=>r.garden_id===g._id).length,cap=+g.capacity||0;return `<section class="card grcard${GP.only===g._id?" on":""}" data-gpdrop="${g._id}"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>${esc(g.name)}</h3><small class="sub">${esc([gpTeacher(g)&&gpTeacher(g)!==g.name?"הגננת: "+gpTeacher(g):"",g.city||g.area,(g.age_groups||[]).join(", ")].filter(Boolean).join(" · "))}</small></div><span class="grn${cap&&n>cap?" over":""}">${n}${cap?" / "+cap:""}</span></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm ghost" data-gp="show" data-id="${g._id}">${GP.only===g._id?"הצגת כל הבנות":"הבנות בגן"}</button></div></section>`};
+  return `<div class="ph"><div><h1>שיבוץ לגנים</h1><p class="sub">כל כרטיס הוא גן, עם שם הגננת ומספר הבנות ששובצו מתוך המקומות. משבצים בגרירה של שורה לכרטיס הגן, בבחירה בשורה, או בסימון כמה בנות ושיבוץ יחד. השיבוץ מעדכן את הבקשה ל"שובצה".</p></div></div>
+   <div class="row wrap rgfil" style="gap:8px;margin-bottom:12px"><select data-gpf="city" aria-label="עיר"><option value="">כל הערים</option>${cities.map(c=>`<option${GP.city===c?" selected":""}>${esc(c)}</option>`).join("")}</select><select data-gpf="age" aria-label="שכבת גיל"><option value="">כל הגילאים</option>${REG_AGES.map(a=>`<option${GP.age===a?" selected":""}>${esc(a)}</option>`).join("")}</select><span class="sub">${G.length} גנים · ${none?`<b>${none} בנות עוד לא שובצו</b>`:"כל הבנות שובצו"}</span></div>
+   ${G.length?`<div class="grgrid">${G.map(card).join("")}</div>`:`<div class="empty"><b>אין גנים לסינון הזה</b><p>אפשר להוסיף גנים ופרטים (שם הגננת, עיר, שכבות גיל, מספר מקומות) בילדים וגנים › גנים.</p></div>`}
+   <section class="card col" style="margin-top:14px"><div class="row wrap" style="justify-content:space-between;gap:8px"><h3>${ico("child")} הבנות${GP.only?` · <span class="sub">${GP.only==="__none"?"לא שובצו":esc(S.gardens.get(GP.only)?.name||"")}</span>`:""}</h3>
+     <div class="row wrap" style="gap:8px"><input id="gpQ" class="search" placeholder="חיפוש שם או ת.ז." value="${esc(GP.q)}" aria-label="חיפוש"><button class="btn sm ghost" data-gp="show" data-id="__none" aria-pressed="${GP.only==="__none"}">רק בנות שלא שובצו (${none})</button>${GP.only?`<button class="btn sm ghost" data-gp="show" data-id="">הצגת כל הבנות</button>`:""}</div></div>
+     ${L.length&&G.length?`<div class="row wrap grbulk" style="gap:8px;align-items:center"><span class="sub" id="gpSelN">${GP.sel.size?`נבחרו ${GP.sel.size}`:"מסמנים בנות ומשבצים יחד:"}</span><select id="gpBulk" aria-label="גן לשיבוץ">${opts("")}</select><button class="btn sm" data-gp="bulk"${GP.sel.size?"":" disabled"}>שיבוץ המסומנות</button></div>`:""}
+     ${L.length?`<div class="tbox"><table class="rgtbl"><thead><tr><th class="ck"><input type="checkbox" data-gp="all" aria-label="סימון הכל" ${L.every(r=>GP.sel.has(r._id))?"checked":""}></th><th>שם</th><th>שכבה</th><th>עיר</th><th>הגן הנוכחי</th><th>סטטוס</th><th>שיבוץ לגן</th></tr></thead><tbody>${L.map(r=>`<tr draggable="true" data-gpkid="${r._id}"><td class="ck"><input type="checkbox" data-gp="sel" data-id="${r._id}" ${GP.sel.has(r._id)?"checked":""} aria-label="סימון ${esc(regName(r))}"></td><td><b>${esc(regName(r))}</b><small class="mono sub">${esc(r.ref||"")}</small></td><td>${esc(r.age_group||"")}</td><td>${esc(regCity(r))}</td><td>${esc((r.extra||{})["שם הגן הנוכחי"]||"")}</td><td>${regPill(r.status)}</td>
+       <td><select data-gpset="${r._id}" aria-label="שיבוץ ${esc(regName(r))}">${opts(r.garden_id||"")}</select></td></tr>`).join("")}</tbody></table></div>`:`<p class="sub">אין בנות שמתאימות לסינון</p>`}</section>`};
+async function gpPlace(ids,gid){if(!gid)return toast("בוחרים גן");let ok=0;const nm=S.gardens.get(gid)?.name||"";
+  for(const id of ids){try{await call("regAct",{id,act:"place",note:"",garden_id:gid});ok++}catch(e){}}
+  await syncNow();render();toast(ok===ids.length?`שובצו ${ok} לגן ${nm}`:`שובצו ${ok} מתוך ${ids.length}`)}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-gp]");if(!b||(b.tagName==="INPUT"&&b.type==="checkbox"))return;const k=b.dataset.gp;
+  if(k==="show"){GP.only=GP.only===b.dataset.id?"":b.dataset.id;return render()}
+  if(k==="bulk"){const gid=$("#gpBulk").value;await busy(b,()=>gpPlace([...GP.sel],gid));GP.sel.clear();render()}});
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.gpf){GP[t.dataset.gpf]=t.value;GP.only="";return render()}
+  if(t.dataset.gpset){if(!t.value)return toast("כדי לבטל שיבוץ – פותחים את הבקשה ומשבצים לגן אחר");return gpPlace([t.dataset.gpset],t.value)}
+  const upd=()=>{const n=$("#gpSelN");if(n)n.textContent=GP.sel.size?`נבחרו ${GP.sel.size}`:"מסמנים בנות ומשבצים יחד:";const bb=document.querySelector('[data-gp="bulk"]');if(bb)bb.disabled=!GP.sel.size};
+  if(t.dataset.gp==="sel"){t.checked?GP.sel.add(t.dataset.id):GP.sel.delete(t.dataset.id);return upd()}
+  if(t.dataset.gp==="all"){document.querySelectorAll('[data-gp="sel"]').forEach(c=>{c.checked=t.checked;t.checked?GP.sel.add(c.dataset.id):GP.sel.delete(c.dataset.id)});upd()}});
+document.addEventListener("input",e=>{if(e.target.id!=="gpQ")return;GP.q=e.target.value;clearTimeout(GP._t);GP._t=setTimeout(()=>{render();const n=$("#gpQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)});
+document.addEventListener("dragstart",e=>{const tr=e.target.closest&&e.target.closest("[data-gpkid]");if(!tr)return;const id=tr.dataset.gpkid;const list=GP.sel.size&&GP.sel.has(id)?[...GP.sel]:[id];e.dataTransfer.setData("text/gp",list.join(","));e.dataTransfer.effectAllowed="move"});
+document.addEventListener("dragover",e=>{const d=e.target.closest&&e.target.closest("[data-gpdrop]");if(!d)return;e.preventDefault();d.classList.add("drop")});
+document.addEventListener("dragleave",e=>{const d=e.target.closest&&e.target.closest("[data-gpdrop]");if(d)d.classList.remove("drop")});
+document.addEventListener("drop",e=>{const d=e.target.closest&&e.target.closest("[data-gpdrop]");if(!d)return;e.preventDefault();d.classList.remove("drop");const raw=e.dataTransfer.getData("text/gp");if(!raw)return;gpPlace(raw.split(","),d.dataset.gpdrop);GP.sel.clear()});
+
 PAGES.groups=()=>{if(GR._r!==route){GR._r=route;GR.place="";GR.only="";GR.sel.clear()}const P=grPlaces();if(!P.length)return `<div class="empty"><b>עוד אין מוסדות</b></div>`;
   if(!GR.place||!P.some(g=>g._id===GR.place))GR.place=(P.find(g=>/מעון/.test(g.kind||""))||P[0])._id;
   const g=S.gardens.get(GR.place),G=grOf(g),K=grKids(g),tops=G.filter(x=>!x.parent);
@@ -3961,10 +4009,10 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-msta
 PAGES.reg_g=()=>{if(RG._fx!=="g"){RG.place="";RG.miss="";RG._fx="g"}RG.kind="g";RG.fixed="g";try{return PAGES.reg()}finally{RG.fixed=""}};
 PAGES.reg_m=()=>{if(RG._fx!=="m"){RG.place="";RG.miss="";RG._fx="m"}RG.kind="m";RG.fixed="m";try{return PAGES.reg()}finally{RG.fixed=""}};
 PAGES.reg=()=>{if(route==="reg"&&!RG.fixed&&RG._last!=="reg"){RG.kind=""}RG._last=route;const all=regAll(),q=asNorm?asNorm(RG.q):RG.q.toLowerCase();
-  const cnt=Object.fromEntries(REG_ST.map(s=>[s,all.filter(r=>r.status===s).length]));
+  const inK=r=>!RG.kind||(RG.kind==="m"?regIsM(r):!regIsM(r)),allK=all.filter(inK);const cnt=Object.fromEntries(REG_ST.map(s=>[s,allK.filter(r=>r.status===s).length]));const tiles=REG_TILES.map(([k,l,c])=>[k,l,c,allK.filter(r=>regTile(r,k)).length]);
   const areas=[...new Set(all.map(regZone).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he")),cities=[...new Set(all.map(regCity).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he"));
   const isM=r=>/מעון/.test(r.type||"")||/מעון/.test(S.gardens?.get(r.garden_id)?.kind||"");
-  const L=all.filter(r=>(!RG.kind||(RG.kind==="m"?isM(r):!isM(r)))&&(!RG.place||r.garden_id===RG.place)&&(!RG.st?!["בוטלה","נדחתה"].includes(r.status):RG.st==="__closed"?["בוטלה","נדחתה"].includes(r.status):r.status===RG.st)&&(!RG.type||r.type===RG.type)&&(!RG.area||regZone(r)===RG.area)&&(!RG.city||regCity(r)===RG.city)&&(!RG.age||r.age_group===RG.age)&&(!RG.miss||(regIsM(r)?false:RG.miss==="__any"?regMiss(r).length>0:RG.miss==="__none"?regMiss(r).length===0:regMiss(r).includes(RG.miss)))&&(!q||(asNorm?asNorm:String)([regName(r),r.ref,r.id_number,r.parent1_first_name,r.parent1_last_name,r.parent1_phone,r.email,r.city,r.area,r.garden_name].join(" ")).includes(q)))
+  const L=all.filter(r=>(!RG.kind||(RG.kind==="m"?isM(r):!isM(r)))&&(!RG.place||r.garden_id===RG.place)&&(!RG.st?!["בוטלה","נדחתה"].includes(r.status):RG.st==="__closed"?["בוטלה","נדחתה"].includes(r.status):RG.st.startsWith("__k_")?regTile(r,RG.st.slice(4)):r.status===RG.st)&&(!RG.type||r.type===RG.type)&&(!RG.area||regZone(r)===RG.area)&&(!RG.city||regCity(r)===RG.city)&&(!RG.age||r.age_group===RG.age)&&(!RG.miss||(regIsM(r)?false:RG.miss==="__any"?regMiss(r).length>0:RG.miss==="__none"?regMiss(r).length===0:regMiss(r).includes(RG.miss)))&&(!q||(asNorm?asNorm:String)([regName(r),r.ref,r.id_number,r.parent1_first_name,r.parent1_last_name,r.parent1_phone,r.email,r.city,r.area,r.garden_name].join(" ")).includes(q)))
     .sort((a,b)=>RG.dir*regSortKey(a).localeCompare(regSortKey(b),"he",{numeric:true}));
   const grpOf=RG.kind&&!RG.place?(RG.kind==="m"?(r=>S.gardens?.get(r.garden_id)?.name||r.garden_name||r.maon_branch||"ללא שיוך למעון"):(r=>regArea(r)||"ללא אזור")):null;
   const flow=["חדשה","נשלח טופס השלמה","טופס הושלם","שובצה","אושרה"];
@@ -3976,7 +4024,7 @@ PAGES.reg=()=>{if(route==="reg"&&!RG.fixed&&RG._last!=="reg"){RG.kind=""}RG._las
   if(RG.view==="table"){LISTS.reg_t=LISTS.reg_t||{def:regDef,opts:{}};return head+`${RG.fixed?"":`<div class="seg rgkind" role="group" aria-label="סוג מסגרת">${[["","הכל"],["m","מעונות"],["g","גנים"]].map(([k,l])=>`<button data-rgkind="${k}" aria-pressed="${(RG.kind||"")===k}">${l}</button>`).join("")}</div>`}`+listHTML("reg_t",{def:regDef,formKey:"registrations",pre:r=>!RG.kind||(RG.kind==="m"?isM(r):!isM(r))})}
   window.__regL=L;
   return `${head}
-   <div class="rgflow">${flow.map((s,i)=>`<button class="rgstep${RG.st===s?" on":""}" data-rgst="${esc(s)}" style="--c:${REG_STC[s]}"><b>${cnt[s]||0}</b><span>${esc(s)}</span>${i<flow.length-1?'<i aria-hidden="true">›</i>':""}</button>`).join("")}
+   <div class="rgflow">${tiles.map(([k,l,c,n])=>`<button class="rgstep${RG.st==="__k_"+k?" on":""}" data-rgst="__k_${k}" style="--c:${c}"><b>${n}</b><span>${l}</span></button>`).join("")}
     <div class="rgside">${["רשימת המתנה"].map(s=>`<button class="rgstep small${RG.st===s?" on":""}" data-rgst="${esc(s)}" style="--c:${REG_STC[s]}"><b>${cnt[s]||0}</b><span>${s}</span></button>`).join("")}<button class="rgstep small${RG.st==="__closed"?" on":""}" data-rgst="__closed" style="--c:#94a3b8"><b>${(cnt["נדחתה"]||0)+(cnt["בוטלה"]||0)}</b><span>נדחו / בוטלו</span></button></div></div>
    ${RG.st&&RG.st!=="__closed"?`<p class="sub rghint">${ico("spark")} ${esc(REG_HINT[RG.st]||"")} <button class="btn sm ghost" data-rgst="">הצגת הכל</button></p>`:""}
    ${RG.fixed?"":`<div class="seg rgkind" role="group" aria-label="סוג מסגרת">${[["","הכל"],["m","מעונות"],["g","גנים"]].map(([k,l])=>`<button data-rgkind="${k}" aria-pressed="${(RG.kind||"")===k}">${l} <small>${k?all.filter(r=>k==="m"?isM(r):!isM(r)).length:all.length}</small></button>`).join("")}</div>`}
