@@ -993,6 +993,39 @@ footer h4{font-family:var(--disp);color:#fff}
 @media (max-width:860px){#locs .lc{grid-template-columns:1fr}.lc-tabs{display:flex;overflow-x:auto;border:0;gap:8px;padding-bottom:4px}.lc-tabs button{flex:none;border:1px solid var(--lineL);border-radius:999px;padding:9px 18px;font-size:18px}.lc-tabs button small{display:none}.lc-tabs button[aria-selected=true]{background:var(--ink);color:#fff;padding-inline-start:18px;box-shadow:none}}
 .apbox{margin:6px auto 20px;max-width:52ch;text-align:start;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:inset 0 0 0 1.5px var(--berryL,#FBE4EC)}.apbox b{display:block;font-family:var(--disp);font-size:19px;color:var(--ink)}.apbox p{margin:6px 0 12px;color:var(--ink2t,#3A4559);font-size:16px}.apacts{display:flex;gap:8px;flex-wrap:wrap}
 .apsteps{margin:18px 0;padding-inline-start:22px;display:grid;gap:8px;font-size:17px}.apsteps a{font-weight:700}
+
+/* כניסה: בבושקות בקווי מתאר במקום התמונות */
+.hero-dolls{width:100%;max-width:540px;margin-inline-start:auto}
+.hero-dolls>button{all:unset;display:block;width:100%;cursor:pointer;border-radius:24px}
+.hero-dolls>button:focus-visible{outline:3px solid var(--sun,#FFC94D);outline-offset:6px}
+@media (max-width:980px){.hero-dolls{max-width:420px;margin:0 auto}}
+@media (max-width:600px){.hero-dolls{max-width:330px}}
+#heroTitle .ln:first-child:not(:last-child)>span{font-size:.5em;font-weight:700;color:var(--berry,#C92A62);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:.3em}
+#heroTitle .ln:first-child:not(:last-child)>span::before{content:"";width:1.1em;height:.09em;border-radius:.1em;background:var(--sun,#FFC94D)}
+#heroTitle .ln:first-child:not(:last-child){margin-bottom:.1em}
+#heroTitle .mark{background:none;padding:0}#heroTitle .mark b{color:inherit}
+.dd-rise,.dd-sway,.dd-float,.dd-tw{transform-box:fill-box}
+.dd-rise,.dd-sway,.dd-float,.dd-tw,.dd-pos{will-change:transform}
+.dd-rise{transform-origin:50% 100%;animation:ddrise 2.3s cubic-bezier(.18,.9,.22,1.18) both}
+.dd-r0{animation-delay:.3s}.dd-r1{animation-delay:.75s}.dd-r2{animation-delay:1.2s}
+@keyframes ddrise{from{transform:scale(.6,0)}55%{transform:scale(.96,1.06)}78%{transform:scale(1.02,.98)}}
+.dd-sway{transform-origin:50% 100%;animation:ddsway 14s ease-in-out 3.4s infinite}
+.dd-w0{animation-duration:13s}.dd-w1{animation-duration:15s;animation-delay:3.8s}.dd-w2{animation-duration:17s;animation-delay:4.2s}
+@keyframes ddsway{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
+.dd-dl{stroke-dasharray:1;animation:dddraw 2.8s cubic-bezier(.65,0,.35,1) 2s both}
+.dd-frame{stroke-dasharray:1;animation:dddraw 3.6s cubic-bezier(.65,0,.35,1) 1.8s both}
+.dd-ground{stroke-dasharray:1;animation:dddraw 1.8s cubic-bezier(.65,0,.35,1) both}
+@keyframes dddraw{from{stroke-dashoffset:1}}
+.dd-crownin{animation:dddrop 1.8s cubic-bezier(.2,1.2,.3,1) 2.8s both}
+@keyframes dddrop{from{transform:translateY(-60px);opacity:0}}
+.dd-float{transform-origin:50% 50%;animation:ddfloat 12s ease-in-out 4.6s infinite}
+@keyframes ddfloat{0%,100%{transform:translate(111px,4px) scale(1.06) rotate(0deg)}25%{transform:translate(111px,-2px) scale(1.06) rotate(-2.5deg)}75%{transform:translate(111px,-2px) scale(1.06) rotate(2.5deg)}}
+.dd-tw{transform-origin:50% 50%;animation:ddtw 5.5s ease-in-out infinite}
+.dd-t1{animation-delay:1.4s}.dd-t2{animation-delay:2.8s}.dd-t3{animation-delay:4.2s}
+@keyframes ddtw{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.4) rotate(45deg);opacity:.35}}
+@media (prefers-reduced-motion:reduce){.dd-rise,.dd-sway,.dd-dl,.dd-frame,.dd-ground,.dd-crownin,.dd-float,.dd-tw{animation:none}}
+@media (prefers-reduced-motion:reduce){.dd-rise,.dd-sway,.dd-dl,.dd-frame,.dd-ground,.dd-crownin,.dd-float,.dd-tw{animation:none}}
+@media (max-width:700px){.dd-sway,.dd-float,.dd-tw{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1020,12 +1053,14 @@ footer h4{font-family:var(--disp);color:#fff}
       <div class="hero-cta h-in"><a data-t="hero_btn3" class="btn btn-main" href="#vision">בואו להכיר</a><a class="btn btn-ghost" href="#register" id="heroCta">להרשמה</a></div>
       <p data-t="hero_note" class="hero-note h-in">מחפשים מעון לגיל 3 חודשים עד 3? <a href="https://maonmalchut.com" rel="noopener" target="_blank">מעונות מלכות</a></p>
     </div>
-    <div class="hero-arch" aria-label="הצצה לגני מלכות">
-      <div class="arch-frame" aria-hidden="true"></div>
-      <div class="arch-win"><img src="img/s-art.webp" alt="פינת יצירה מאובזרת" width="1100" height="1300" fetchpriority="high" class="on" data-cap="יצירה שמתחילה בידיים קטנות"><img src="img/s-reading.webp" alt="פינת קריאה רכה ומזמינה" width="1100" height="1300" loading="lazy" class="" data-cap="סיפור טוב, ועוד אחד"><img src="img/s-kitchen.webp" alt="מטבחון משחק בגן" width="1100" height="1300" loading="lazy" class="" data-cap="משחק דמיון שמרגיש אמיתי"><img src="img/s-yard1.webp" alt="חצר משחקים מוצלת" width="1100" height="1300" loading="lazy" class="" data-cap="חצר שמחכה לצחוק"><img src="img/m-rainbow.webp" alt="פינת משחק צבעונית" width="1100" height="1300" loading="lazy" class="" data-cap="צבעים, שמחה וחום של בית"><p class="arch-cap" aria-live="polite"><span id="archCap">יצירה שמתחילה בידיים קטנות</span></p></div>
-      <div class="arch-seal" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="sealPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text direction="ltr" style="direction:ltr" textLength="458" lengthAdjust="spacing"><textPath href="#sealPath" textLength="458" lengthAdjust="spacing">גני מלכות · הבית לנסיכה שלך · גני מלכות · הבית לנסיכה שלך ·</textPath></text></svg><svg class="crown" viewBox="0 0 64 48"><path d="M6 40 2 12l16 12L32 4l14 20 16-12-4 28z" fill="currentColor"/><rect x="6" y="42" width="52" height="5" rx="2.5" fill="currentColor"/></svg></div>
-      <div class="arch-dots" role="group" aria-label="בחירת תמונה"><button type="button" aria-label="תמונה 1" aria-pressed="true" data-i="0"></button><button type="button" aria-label="תמונה 2" aria-pressed="false" data-i="1"></button><button type="button" aria-label="תמונה 3" aria-pressed="false" data-i="2"></button><button type="button" aria-label="תמונה 4" aria-pressed="false" data-i="3"></button><button type="button" aria-label="תמונה 5" aria-pressed="false" data-i="4"></button></div>
-    </div>
+    <div class="hero-dolls"><button id="ddPlay" type="button" aria-label="הבבושקות נכנסות אחת לתוך השנייה"><svg viewBox="0 0 600 575" style="width: 100%; height: auto; display: block; overflow: visible" role="img" aria-label="שלוש בבושקות בקווי מתאר שגדלות מימין לשמאל, ומעל הגבוהה כתר: מקום לגדול בו">
+<defs></defs>
+<path class="dd-frame" d="M30 560V170a115 115 0 0 1 230 0V560" fill="none" stroke="#FFC94D" stroke-width="2" pathLength="1"></path>
+<g class="dd-pos" id="dd_s"><g class="dd-rise dd-r0"><g class="dd-sway dd-w0"><ellipse cx="496.0" cy="563" rx="68.6" ry="6" fill="#0A1322" fill-opacity=".08"></ellipse><path d="M444.5 560Q428.9 560 428.9 544.4C416.4 523.8 418.0 497.6 418.0 479.6C418.0 427.7 441.9 411.0 444.5 375.8A57.7 57.7 0 1 1 547.5 375.8C550.1 411.0 574.0 427.7 574.0 479.6C574.0 497.6 575.6 523.8 563.1 544.4Q563.1 560 547.5 560z" fill="#FFE3EC" stroke="#E2578A" stroke-width="2.5" stroke-linejoin="round"></path><clipPath id="dd_cs"><path d="M444.5 560Q428.9 560 428.9 544.4C416.4 523.8 418.0 497.6 418.0 479.6C418.0 427.7 441.9 411.0 444.5 375.8A57.7 57.7 0 1 1 547.5 375.8C550.1 411.0 574.0 427.7 574.0 479.6C574.0 497.6 575.6 523.8 563.1 544.4Q563.1 560 547.5 560z"></path></clipPath><g clip-path="url(#dd_cs)"><path class="dd-dl" d="M450.5 560Q436.7 560 436.7 546.2C425.6 525.0 427.0 500.3 427.0 482.3C427.0 426.9 448.2 409.0 450.5 375.2A51.1 51.1 0 1 1 541.5 375.2C543.8 409.0 565.0 426.9 565.0 482.3C565.0 500.3 566.4 525.0 555.3 546.2Q555.3 560 541.5 560z" fill="none" stroke="#E2578A" stroke-opacity=".35" stroke-width="1.5" pathLength="1"></path><path class="dd-dl" d="M429.6 420.1Q496.0 450.7 562.4 420.1" fill="none" stroke="#E2578A" stroke-width="2" stroke-linecap="round" pathLength="1"></path><circle cx="496.0" cy="355.5" r="28.9" fill="none" stroke="#E2578A" stroke-width="2"></circle><ellipse cx="496.0" cy="487.3" rx="46.8" ry="46.0" fill="none" stroke="#E2578A" stroke-width="2"></ellipse><circle cx="496.0" cy="487.3" r="4.7" fill="#E2578A"></circle><path d="M449.2 479.6Q444.5 407.4 464.8 326.6" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4.7" stroke-linecap="round"></path></g></g></g></g><g class="dd-pos" id="dd_m"><g class="dd-rise dd-r1"><g class="dd-sway dd-w1"><ellipse cx="326.0" cy="563" rx="75.7" ry="6" fill="#0A1322" fill-opacity=".08"></ellipse><path d="M269.2 560Q252.0 560 252.0 542.8C238.3 510.1 240.0 467.0 240.0 449.0C240.0 359.4 266.4 330.6 269.2 282.4A63.6 63.6 0 1 1 382.8 282.4C385.6 330.6 412.0 359.4 412.0 449.0C412.0 467.0 413.7 510.1 400.0 542.8Q400.0 560 382.8 560z" fill="#FFF0C7" stroke="#C98A0C" stroke-width="2.5" stroke-linejoin="round"></path><clipPath id="dd_cm"><path d="M269.2 560Q252.0 560 252.0 542.8C238.3 510.1 240.0 467.0 240.0 449.0C240.0 359.4 266.4 330.6 269.2 282.4A63.6 63.6 0 1 1 382.8 282.4C385.6 330.6 412.0 359.4 412.0 449.0C412.0 467.0 413.7 510.1 400.0 542.8Q400.0 560 382.8 560z"></path></clipPath><g clip-path="url(#dd_cm)"><path class="dd-dl" d="M275.2 560Q259.8 560 259.8 544.6C247.5 511.3 249.0 469.7 249.0 451.7C249.0 358.6 272.6 328.6 275.2 281.7A57.0 57.0 0 1 1 376.8 281.7C379.4 328.6 403.0 358.6 403.0 451.7C403.0 469.7 404.5 511.3 392.2 544.6Q392.2 560 376.8 560z" fill="none" stroke="#C98A0C" stroke-opacity=".35" stroke-width="1.5" pathLength="1"></path><path class="dd-dl" d="M252.8 331.3Q326.0 365.0 399.2 331.3" fill="none" stroke="#C98A0C" stroke-width="2" stroke-linecap="round" pathLength="1"></path><circle cx="326.0" cy="260.0" r="31.8" fill="none" stroke="#C98A0C" stroke-width="2"></circle><ellipse cx="326.0" cy="456.4" rx="51.6" ry="63.8" fill="none" stroke="#C98A0C" stroke-width="2"></ellipse><circle cx="326.0" cy="456.4" r="5.2" fill="#C98A0C"></circle><path d="M274.4 449.0Q269.2 317.3 291.6 228.2" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5.2" stroke-linecap="round"></path></g></g></g></g><g class="dd-pos" id="dd_t"><g class="dd-rise dd-r2"><g class="dd-sway dd-w2"><ellipse cx="142.0" cy="563" rx="86.2" ry="6" fill="#0A1322" fill-opacity=".08"></ellipse><path d="M77.3 560Q57.7 560 57.7 540.4C42.0 494.9 44.0 433.4 44.0 415.4C44.0 287.1 74.1 245.8 77.3 183.3A72.5 72.5 0 1 1 206.7 183.3C209.9 245.8 240.0 287.1 240.0 415.4C240.0 433.4 242.0 494.9 226.3 540.4Q226.3 560 206.7 560z" fill="#FBE4EC" stroke="#C92A62" stroke-width="2.5" stroke-linejoin="round"></path><clipPath id="dd_ct"><path d="M77.3 560Q57.7 560 57.7 540.4C42.0 494.9 44.0 433.4 44.0 415.4C44.0 287.1 74.1 245.8 77.3 183.3A72.5 72.5 0 1 1 206.7 183.3C209.9 245.8 240.0 287.1 240.0 415.4C240.0 433.4 242.0 494.9 226.3 540.4Q226.3 560 206.7 560z"></path></clipPath><g clip-path="url(#dd_ct)"><path class="dd-dl" d="M83.3 560Q65.5 560 65.5 542.2C51.2 496.1 53.0 436.1 53.0 418.1C53.0 286.3 80.3 243.8 83.3 182.6A65.9 65.9 0 1 1 200.7 182.6C203.7 243.8 231.0 286.3 231.0 418.1C231.0 436.1 232.8 496.1 218.5 542.2Q218.5 560 200.7 560z" fill="none" stroke="#C92A62" stroke-opacity=".35" stroke-width="1.5" pathLength="1"></path><path class="dd-dl" d="M58.6 239.0Q142.0 277.4 225.4 239.0" fill="none" stroke="#C92A62" stroke-width="2" stroke-linecap="round" pathLength="1"></path><circle cx="142.0" cy="157.8" r="36.3" fill="none" stroke="#C92A62" stroke-width="2"></circle><ellipse cx="142.0" cy="423.0" rx="58.8" ry="83.3" fill="none" stroke="#C92A62" stroke-width="2"></ellipse><circle cx="142.0" cy="423.0" r="5.9" fill="#C92A62"></circle><path d="M83.2 415.4Q77.3 223.0 102.8 121.5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5.9" stroke-linecap="round"></path></g></g></g></g>
+<g class="dd-crownin"><g class="dd-float" transform="translate(108 4) scale(1.06)" fill="#FFC94D"><path d="M6 40 2 12l16 12L32 4l14 20 16-12-4 28z"></path><rect x="6" y="42" width="52" height="5" rx="2"></rect></g></g>
+<path class="dd-tw dd-t0" d="M300 138Q300 150 312 150Q300 150 300 162Q300 150 288 150Q300 150 300 138z" fill="#FFC94D"></path><path class="dd-tw dd-t1" d="M560 241Q560 250 569 250Q560 250 560 259Q560 250 551 250Q560 250 560 241z" fill="#C92A62"></path><path class="dd-tw dd-t2" d="M28 102Q28 110 36 110Q28 110 28 118Q28 110 20 110Q28 110 28 102z" fill="#FF9EBF"></path><path class="dd-tw dd-t3" d="M470 113Q470 120 477 120Q470 120 470 127Q470 120 463 120Q470 120 470 113z" fill="#FFC94D"></path>
+<path class="dd-ground" d="M10 560H590" stroke="#0A1322" stroke-width="2" stroke-linecap="round" pathLength="1"></path>
+</svg></button></div>
   </div></section>
 
   <div class="mq" aria-hidden="true"><div class="mq-in" id="mq"><span>חינוך חרדי על טהרת הקודש</span><i></i><span>חינוך ליראת שמים ומידות טובות</span><i></i><span>גנים מאובזרים עם פינות סוציודרמטיות</span><i></i><span>למידה על ידי התנסות ומשחק</span><i></i><span>ועדת קבלה</span><i></i><span>חינוך חרדי על טהרת הקודש</span><i></i><span>חינוך ליראת שמים ומידות טובות</span><i></i><span>גנים מאובזרים עם פינות סוציודרמטיות</span><i></i><span>למידה על ידי התנסות ומשחק</span><i></i><span>ועדת קבלה</span><i></i></div></div>
@@ -1705,9 +1740,9 @@ rpc("regInfo").then(i=>{i=i||{};i.phone=i.phone||"08-9799009";if(!i.email||/g979
   var tl=gsap.timeline({defaults:{ease:'expo.out'}});
   tl.from('.h1 .ln>span',{yPercent:110,duration:1.2,stagger:.12})
     .from('.h-in',{y:24,opacity:0,duration:.9,stagger:.08},'-=.9')
-    .from('.arch-win',{y:60,opacity:0,duration:1.4},.15)
-    .from('.arch-frame',{opacity:0,scale:.96,duration:1.4},.35)
-    .from('.arch-seal',{scale:0,rotation:-90,duration:1.1,ease:'back.out(1.6)'},.6)
+    
+    
+    
     .from('.hp-q',{y:16,opacity:0,duration:.9},.9);
   gsap.from('#app',{rotationX:24,y:70,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.stage',start:'top 85%',toggleActions:'play none none reverse'}});
   var mk=$('.h1 .mark');if(mk){gsap.set(mk,{'--mw':'0%'});tl.to(mk,{'--mw':'100%',duration:1.1,ease:'power3.inOut'},.75)}
@@ -1770,5 +1805,15 @@ document.addEventListener("visibilitychange",function(){document.hidden?clearInt
 <script>(function(){var api=window.KG_API;if(!api||!window.fetch)return;var e=function(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 fetch(api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"sitePub",args:["ganim"]})}).then(function(r){return r.json()}).then(function(r){var n=r&&r.ok&&r.ok.notice,b=document.getElementById("siteNotice");if(!n||!b)return;
 b.className="site-notice "+(n.tone||"info");b.innerHTML='<span class="sn-i" aria-hidden="true">'+(n.tone==="warn"?"!":n.tone==="happy"?"★":"i")+'</span><div>'+(n.title?"<b>"+e(n.title)+"</b>":"")+(n.text?"<p>"+e(n.text)+"</p>":"")+"</div>"+(n.link&&/^https:\/\//.test(n.link)?'<a href="'+e(n.link)+'"'+(/gmalchut\.com/.test(n.link)?"":' target="_blank" rel="noopener"')+">"+e(n.link_text||"לפרטים")+"</a>":"");b.hidden=false}).catch(function(){})})();</script>
+<script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)'),s=document.getElementById('dd_s'),m=document.getElementById('dd_m'),t=document.getElementById('dd_t'),b=document.getElementById('ddPlay');if(!s||!m||!t||!b||!s.animate)return;
+var E='cubic-bezier(.65,0,.35,1)',busy=false;[s,m,t].forEach(function(g){g.style.transformBox='fill-box';g.style.transformOrigin='50% 100%'});
+function k(a){return a.map(function(x){return {transform:'translateX('+x[1]+'px)',offset:x[0],easing:E}})}
+function nest(){if(busy||rm.matches)return;busy=true;var D=12000;
+var a=s.animate(k([[0,0],[.2,-170],[.42,-354],[.6,-354],[.8,-170],[1,0]]),{duration:D});
+m.animate(k([[0,0],[.2,0],[.42,-184],[.6,-184],[.8,0],[1,0]]),{duration:D});
+t.animate([{transform:'scale(1,1)',offset:0},{transform:'scale(1,1)',offset:.4},{transform:'scale(1.02,.985)',offset:.46},{transform:'scale(1,1)',offset:.54},{transform:'scale(1,1)',offset:1}],{duration:D,easing:'ease-in-out'});
+a.finished.then(function(){busy=false})}
+b.addEventListener('click',nest);b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)nest()});
+setTimeout(function(){if(!matchMedia('(max-width:700px)').matches)nest()},11000)})();</script>
 </body>
 </html>
