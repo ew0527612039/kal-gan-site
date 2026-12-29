@@ -4046,7 +4046,39 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-msta
     await busy(b,async()=>{try{await call("maonSiteSave",{part,data:MS.edit[part]});MS.dirty[part]=false;MS.d.site[part]=msClone(MS.edit[part]);const d=await call("maonSiteGet",{});MS.d=d;delete MS.edit[part];render();toast("נשמר – יופיע באתר המעון תוך דקה–שתיים")}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}});return}});
 
 PAGES.reg_g=()=>{if(RG._fx!=="g"){RG.place="";RG.miss="";RG._fx="g"}RG.kind="g";RG.fixed="g";try{return PAGES.reg()}finally{RG.fixed=""}};
-PAGES.reg_m=()=>{if(RG._fx!=="m"){RG.place="";RG.miss="";RG._fx="m"}RG.kind="m";RG.fixed="m";try{return PAGES.reg()}finally{RG.fixed=""}};
+/* מעון מלכות – רשימת הילדות: מסך פשוט כמו שאר קל גן. רק השדות שרלוונטיים למעון */
+const ML={q:"",br:"",age:"",st:"",grp:"",sort:"date",dir:-1};
+PAGES.reg_m=()=>{const all=regAll().filter(regIsM),q=(asNorm||String)(ML.q.trim());
+  const stOf=r=>r.source==="מעון מלכות"?(maonCurKey(r)||"new"):({"אושרה":"accepted","רשימת המתנה":"waitlist","נדחתה":"closed","בוטלה":"closed"}[r.status]||"new");
+  const TL=[["new","פנייה חדשה","#2563eb"],["contact","בטיפול","#d97706"],["docs","ממתין למסמכים","#dc2626"],["accepted","התקבלו","#16a34a"],["nogrp","התקבלו וממתינות לקבוצה","#7c3aed"]];
+  const tileOk=(r,k)=>k==="nogrp"?stOf(r)==="accepted"&&!maonGroupName(r):stOf(r)===k;
+  const brs=[...new Set(all.map(r=>S.gardens?.get(r.garden_id)?.name||r.garden_name||r.maon_branch).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he"));
+  const ages=[...new Set(all.map(r=>r.age_group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he"));
+  const brOf=r=>S.gardens?.get(r.garden_id)?.name||r.garden_name||r.maon_branch||"";
+  const key={name:regName,age:r=>r.age_group||"",br:brOf,grp:maonGroupName,st:r=>String(MAON_STS.findIndex(x=>x[0]===stOf(r))),date:r=>String(r.submitted_at||r.created_date||"")};
+  const L=all.filter(r=>(!ML.st?!["closed"].includes(stOf(r)):ML.st==="__closed"?stOf(r)==="closed":tileOk(r,ML.st))&&(!ML.br||brOf(r)===ML.br)&&(!ML.age||r.age_group===ML.age)&&(!q||(asNorm||String)([regName(r),r.id_number,r.parent1_first_name,r.parent1_last_name,r.parent1_phone,r.parent2_phone,r.email].join(" ")).includes(q)))
+    .sort((a,b)=>ML.dir*String((key[ML.sort]||key.date)(a)).localeCompare(String((key[ML.sort]||key.date)(b)),"he",{numeric:true}));
+  window.__regL=L;RG.kind="m";
+  const n=k=>all.filter(r=>tileOk(r,k)).length,wl=all.filter(r=>stOf(r)==="waitlist").length,cl=all.filter(r=>stOf(r)==="closed").length;
+  const th=(k,l)=>`<th aria-sort="${ML.sort===k?(ML.dir>0?"ascending":"descending"):"none"}"><button class="thsort" data-mls="${k}">${l}${ML.sort===k?(ML.dir>0?" ▲":" ▼"):""}</button></th>`;
+  const xl=menuHTML("Excel",[mi('data-x="regXls"',`ייצוא ל-Excel (${L.length} לפי הסינון)`,{ic:"⬇"})],{end:true});
+  return `<div class="ph"><div><h1>ילדות והרשמה</h1><p class="sub">כל הילדות שנרשמו למעון מלכות. לחיצה על שורה פותחת את התיק – שם מעבירים שלב, עונים להורים ומוסיפים הערה.</p></div><div class="bar">${xl}</div></div>
+   <div class="rgflow">${TL.map(([k,l,c])=>`<button class="rgstep${ML.st===k?" on":""}" data-mlst="${k}" style="--c:${c}"><b>${n(k)}</b><span>${l}</span></button>`).join("")}
+    <div class="rgside"><button class="rgstep small${ML.st==="waitlist"?" on":""}" data-mlst="waitlist" style="--c:#64748b"><b>${wl}</b><span>רשימת המתנה</span></button><button class="rgstep small${ML.st==="__closed"?" on":""}" data-mlst="__closed" style="--c:#94a3b8"><b>${cl}</b><span>לא רלוונטי</span></button></div></div>
+   <div class="row rgfil"><input class="search" type="search" id="mlQ" value="${esc(ML.q)}" placeholder="חיפוש לפי שם, ת.ז., טלפון או מייל" style="flex:1" aria-label="חיפוש">
+    ${brs.length>1?`<select data-mlf="br" aria-label="סניף"><option value="">כל הסניפים</option>${brs.map(t=>`<option${ML.br===t?" selected":""}>${esc(t)}</option>`).join("")}</select>`:""}
+    ${ages.length>1?`<select data-mlf="age" aria-label="גיל"><option value="">כל הגילאים</option>${ages.map(t=>`<option${ML.age===t?" selected":""}>${esc(t)}</option>`).join("")}</select>`:""}
+    ${ML.st||ML.br||ML.age||ML.q?`<button class="btn sm ghost" data-mlclear>ניקוי הסינון</button>`:""}</div>
+   ${L.length?`<div class="tbox"><table class="rgtbl"><thead><tr>${th("name","ילדה")}${th("age","גיל")}${brs.length>1?th("br","סניף"):""}${th("grp","קבוצה")}${th("st","שלב")}<th>הורים</th><th>תיק</th>${th("date","נרשמה")}</tr></thead><tbody>
+    ${L.map(r=>{const p=[r.parent1_first_name,r.parent1_last_name].filter(Boolean).join(" ")||[r.parent2_first_name,r.parent2_last_name].filter(Boolean).join(" ");const ph=r.parent1_phone||r.parent2_phone||"";
+      return `<tr data-rgopen="${r._id}" tabindex="0"><td><b>${esc(regName(r))}</b></td><td>${esc(r.age_group||"")}</td>${brs.length>1?`<td>${esc(brOf(r))}</td>`:""}<td>${esc(maonGroupName(r))||'<small class="sub">—</small>'}</td><td>${r.source==="מעון מלכות"?maonPill(r):regPill(r.status)}</td><td>${esc(p)}${ph?`<small class="sub mono" style="display:block">${esc(ph)}</small>`:""}</td><td>${regFileCell(r)}</td><td><small>${esc(fmtTs(r.submitted_at||r.created_date))}</small></td></tr>`}).join("")}</tbody></table></div>`
+    :`<div class="empty"><b>${all.length?"אין ילדות שמתאימות לסינון":"עוד אין הרשמות למעון"}</b></div>`}`};
+document.addEventListener("click",e=>{const t=e.target;let b;
+  if(b=t.closest("[data-mlst]")){ML.st=ML.st===b.dataset.mlst?"":b.dataset.mlst;return render()}
+  if(b=t.closest("[data-mls]")){const k=b.dataset.mls;if(ML.sort===k)ML.dir*=-1;else{ML.sort=k;ML.dir=k==="date"?-1:1}return render()}
+  if(t.closest("[data-mlclear]")){Object.assign(ML,{q:"",br:"",age:"",st:""});return render()}});
+document.addEventListener("change",e=>{const f=e.target.closest?.("[data-mlf]");if(f){ML[f.dataset.mlf]=f.value;render()}});
+document.addEventListener("input",e=>{if(e.target.id==="mlQ"){ML.q=e.target.value;clearTimeout(ML.t);ML.t=setTimeout(()=>{render();const q=$("#mlQ");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}},250)}});
 PAGES.reg=()=>{if(route==="reg"&&!RG.fixed&&RG._last!=="reg"){RG.kind=""}RG._last=route;const all=regAll(),q=asNorm?asNorm(RG.q):RG.q.toLowerCase();
   const inK=r=>!RG.kind||(RG.kind==="m"?regIsM(r):!regIsM(r)),allK=all.filter(inK);const cnt=Object.fromEntries(REG_ST.map(s=>[s,allK.filter(r=>r.status===s).length]));const tiles=REG_TILES.map(([k,l,c])=>[k,l,c,allK.filter(r=>regTile(r,k)).length]);
   const areas=[...new Set(all.map(regZone).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he")),cities=[...new Set(all.map(regCity).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"he"));
@@ -4080,29 +4112,49 @@ PAGES.reg=()=>{if(route==="reg"&&!RG.fixed&&RG._last!=="reg"){RG.kind=""}RG._las
 const MAON_STS=[["new","פנייה חדשה"],["contact","בטיפול"],["docs","ממתין למסמכים"],["accepted","התקבלה"],["waitlist","רשימת המתנה"],["closed","לא רלוונטי"]];
 const MAON_STS_MAIL={accepted:1,docs:1,waitlist:1};
 function maonCurKey(r){const h=r.maon_status||"";const x=MAON_STS.find(([k,l])=>l===h||(k==="accepted"&&/התקבל/.test(h)));return x?x[0]:""}
-function maonActsHTML(r){const cur=maonCurKey(r),P=(r.maon_cmds||[]),tpls=(settings.maon_tpls||[]);
-  return `<section class="card flat col maonacts"><h3>${ico("spark")} ניהול הילדה</h3>
-   <div class="row wrap" style="gap:6px;align-items:center"><span class="sub">העברה לשלב:</span>${MAON_STS.map(([k,l])=>`<button class="btn sm${k===cur?" primary":""}" data-mna="status" data-v="${k}"${k===cur?" disabled":""}>${l}</button>`).join("")}</div>
-   <label class="row" style="gap:6px"><input type="checkbox" id="mnMail" checked> כשעוברים ל"התקבלה", "ממתין למסמכים" או "רשימת המתנה" – לשלוח להורים את המייל המתאים של המעון</label>
-   <div class="row wrap" style="gap:6px"><input id="mnNote" placeholder="הערה לתיק הילדה (שיחה, פגישה, משהו חשוב)" style="flex:1;min-width:220px"><button class="btn sm" data-mna="note">${ico("plus")}הוספה לתיק</button></div>
-   <div class="row wrap" style="gap:6px"><select id="mnTpl" aria-label="תבנית מייל"><option value="">מייל להורים מתבנית של המעון…</option>${tpls.map(t=>`<option value="${esc(t.k)}">${esc(t.name)}</option>`).join("")}</select><input id="mnTplNote" placeholder="תוספת אישית למייל (לא חובה)" style="flex:1;min-width:180px"><button class="btn sm" data-mna="mail"${r.email?"":" disabled title='אין מייל להורים'"}>${ico("mail")}שליחה</button></div>
-   ${P.length?`<div class="notice warn">${ico("clock")} ממתין לביצוע במעון (בדרך כלל עד שתי דקות): ${P.map(c=>esc(c.kind==="status"?"מעבר ל"+((MAON_STS.find(x=>x[0]===c.status)||[])[1]||c.status)+(c.mail?" + מייל":""):c.kind==="note"?"הערה לתיק":c.kind==="reply"?"תשובה להורים":c.kind==="seen"?"סימון כנקרא":"מייל: "+(c.tpl_name||c.tpl))).join(" · ")}</div>`:""}
-   ${(r.maon_done||[]).length?`<small class="sub">בוצע לאחרונה: ${(r.maon_done||[]).slice(-3).reverse().map(c=>esc(c.text)+" ("+esc(fmtTs(c.at))+")").join(" · ")}</small>`:""}
-   <small class="sub">עריכת אתר המעון והטפסים: מעון מלכות › אתר המעון וניהול.</small></section>`}
-document.addEventListener("click",async e=>{const b=e.target.closest("[data-mna]");if(!b)return;const m=$(".maonacts");const id=RG.mnId;const r=id&&S.registrations?.get(id);if(!r)return;const k=b.dataset.mna;let a={id:r._id,kind:k};
-  if(k==="status"){a.status=b.dataset.v;a.mail=!!(MAON_STS_MAIL[a.status]&&$("#mnMail")?.checked&&r.email)}
+/* כרטיס ילדה במעון – באותו מבנה כמו כרטיס בקשה בגנים: שלבים, הצעד הבא, פעולות, ופרטים מלאים בלבד */
+const MAON_FLOW=[["new","פנייה חדשה"],["contact","בטיפול"],["docs","ממתין למסמכים"],["accepted","התקבלה"]];
+const MAON_HINT={new:"פנייה חדשה – ליצור קשר עם ההורים ולהעביר לטיפול",contact:"בטיפול – לבקש מההורים מסמכים, או לקבל את הילדה למעון",docs:"ממתינים למסמכים מההורים. כשהכל הגיע – לקבל את הילדה",accepted:"הילדה התקבלה למעון",waitlist:"הילדה ברשימת המתנה",closed:"הפנייה סומנה כלא רלוונטית"};
+const MAON_MAIL_L={accepted:"מייל קבלה למעון",docs:"מייל בקשת מסמכים",waitlist:"מייל רשימת המתנה"};
+const maonStL=k=>(MAON_STS.find(x=>x[0]===k)||[])[1]||k;
+const maonGroupName=r=>{const g=S.gardens?.get(r.garden_id);return g&&r.group_id?((grOf(g).find(z=>z.id===r.group_id)||{}).name||""):""};
+function maonPill(r){const k=maonCurKey(r),c={new:"info",contact:"warn",docs:"warn",accepted:"ok",waitlist:"",closed:"bad"}[k]||"";return `<span class="pill ${c}">${esc(r.maon_status||"פנייה חדשה")}</span>`}
+function maonOpen(r){RG.mnId=r._id;RG.sel=r._id;const id=r._id;const F=(l,v,c)=>v?`<div class="rgf"><span>${l}</span><b${c?` class="${c}"`:""}>${esc(v)}</b></div>`:"";const par=n=>[r[`parent${n}_first_name`],r[`parent${n}_last_name`]].filter(Boolean).join(" ");
+  const cur=maonCurKey(r)||"new",fi=MAON_FLOW.findIndex(x=>x[0]===cur),P=r.maon_cmds||[],grp=maonGroupName(r),msgs=maonMsgs(r.maon_thread),tpls=settings.maon_tpls||[];
+  const btn=(k,l,cls)=>`<button class="btn${cls?" "+cls:""}" data-mna="status" data-v="${k}">${l}</button>`;
+  const act=[];
+  if(cur==="new")act.push(btn("contact",ico("check")+"העברה לטיפול","primary"),btn("docs","בקשת מסמכים"));
+  if(cur==="contact")act.push(btn("accepted",ico("check")+"קבלה למעון","primary"),btn("docs","בקשת מסמכים"));
+  if(cur==="docs")act.push(btn("accepted",ico("check")+"קבלה למעון","primary"));
+  if(cur==="waitlist"||cur==="closed")act.push(btn("contact","החזרה לטיפול","primary"));
+  if(cur!=="waitlist"&&cur!=="accepted")act.push(btn("waitlist","רשימת המתנה","ghost"));
+  if(cur!=="closed")act.push(btn("closed","לא רלוונטי","danger"));
+  if(cur==="accepted"&&!grp)act.unshift(`<a class="btn primary" href="#groups_m" data-close>${ico("users")}שיבוץ לקבוצה</a>`);
+  const pend=P.length?`<p class="notice warn">${ico("clock")} נשלח למעון ומתבצע עכשיו (עד שתי דקות): ${P.map(c=>esc(c.kind==="status"?"מעבר ל"+maonStL(c.status)+(c.mail?" + מייל":""):c.kind==="note"?"הערה לתיק":c.kind==="reply"?"תשובה להורים":c.kind==="seen"?"סימון כנקרא":"מייל: "+(c.tpl_name||c.tpl))).join(" · ")}</p>`:"";
+  const sub=[grp?"קבוצה: "+grp:"",r.garden_name||r.maon_branch||"",r.age_group||"",r.submitted_at?"נרשמה "+fmtTs(r.submitted_at):""].filter(Boolean).map(esc).join(" · ");
+  modal(`<div class="rgd"><div class="mx-head"><div class="mx-title"><h2>${esc(regName(r))} ${maonPill(r)}</h2>${sub?`<p class="sub">${sub}</p>`:""}</div>
+   <div class="row rgnav">${(()=>{const L=window.__regL||[],i=L.findIndex(x=>x._id===id);return i<0?"":`<button class="btn sm ghost" data-rgnav="-1"${i>0?"":" disabled"}>‹ הקודמת</button><small class="sub">${i+1} מתוך ${L.length}</small><button class="btn sm ghost" data-rgnav="1"${i<L.length-1?"":" disabled"}>הבאה ›</button>`})()}<button class="iconbtn" data-close aria-label="סגירה">${ico("x")}</button></div></div>
+   ${fi>=0?`<ol class="rgstepper">${MAON_FLOW.map(([k,l],i)=>`<li class="${i<fi||(i===fi&&k==="accepted")?"done":i===fi?"cur":""}"><span>${i<fi||(i===fi&&k==="accepted")?"✓":i+1}</span>${l}</li>`).join("")}</ol>`:""}
+   <p class="notice info">${ico("spark")} ${esc(MAON_HINT[cur]||"")}${cur==="accepted"?(grp?` · בקבוצה ${esc(grp)}`:" – נשאר לשבץ אותה לקבוצה"):""}</p>
+   ${canWrite?`<div class="row rgacts">${act.join("")}</div><div id="mnAsk"></div>`:""}${pend}
+   <div class="rggrid"><section class="card flat col"><h3>${ico("child")} פרטי הילדה</h3>${F("שם",regName(r))}${F("ת.ז.",r.id_number,"mono")}${F("תאריך לידה",r.birth_date&&r.birth_date.split("-").reverse().join("/"))}${F("גיל / כיתה",r.age_group)}${F("קבוצה",grp)}${F("תחילת לימודים",r.start_date)}${F("קופת חולים",r.hmo)}${F("בריאות",r.health_notes)}${F("אלרגיות",r.allergies)}</section>
+    <section class="card flat col"><h3>${ico("users")} הורים</h3>${F("האב",par(1))}${F("טלפון",r.parent1_phone,"mono")}${F("האם",par(2))}${F("טלפון",r.parent2_phone,"mono")}${F("מייל",r.email,"mono")}${F("כתובת",r.street)}${r.email||r.parent1_phone||r.parent2_phone?"":'<p class="sub">לא נמסרו פרטי קשר</p>'}</section>
+    <section class="card flat col"><h3>${ico("clip")} מסמכים${(r.maon_files||[]).length?` (${r.maon_files.length})`:""}</h3>${(r.maon_files||[]).map(f=>`<a class="rgf" href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener"><span>${ico("clip")}</span><b>${esc(f.name||"מסמך")}</b></a>`).join("")||'<p class="sub">עוד לא הועלו מסמכים</p>'}${r.maon_folder?`<a class="btn sm ghost" href="https://drive.google.com/drive/folders/${encodeURIComponent(r.maon_folder)}" target="_blank" rel="noopener">${ico("folder")}תיקיית המסמכים</a>`:""}</section>
+    <section class="card flat col"><h3>${ico("chat")} הודעות מההורים ${maonNew(r.maon_thread,r.maon_unread)?'<span class="pill bad">חדש</span>':""}</h3>${msgs.slice(-3).map(t=>`<div class="rgf"><span>${t.from==="parent"?"הורה":"המעון"} · ${esc(fmtTs(t.at))}</span><b style="font-weight:500">${esc(t.text)}</b></div>`).join("")||'<p class="sub">אין הודעות</p>'}
+     ${canWrite?`<textarea id="mnReply" rows="2" placeholder="תשובה להורים – תופיע באזור האישי באתר המעון"></textarea><div class="row" style="gap:6px"><button class="btn sm primary" data-mna="reply">${ico("send")}שליחה</button>${msgs.length>3?`<a class="btn sm ghost" href="#maon_msgs" data-close>לכל השיחה</a>`:""}</div>`:""}</section></div>
+   ${canWrite?`<section class="card flat col"><h3>${ico("note")} הערה לתיק</h3><div class="row"><input id="mnNote" placeholder="שיחה, פגישה, משהו חשוב – נשמר בתיק הילדה במעון" style="flex:1"><button class="btn" data-mna="note">שמירה</button></div>
+    ${tpls.length&&r.email?`<details><summary class="sub" style="cursor:pointer">שליחת מייל אחר להורים מתבנית</summary><div class="row wrap" style="gap:6px;margin-top:8px"><select id="mnTpl" aria-label="תבנית מייל"><option value="">בוחרים תבנית…</option>${tpls.map(t=>`<option value="${esc(t.k)}">${esc(t.name)}</option>`).join("")}</select><input id="mnTplNote" placeholder="תוספת אישית (לא חובה)" style="flex:1;min-width:160px"><button class="btn sm" data-mna="mail">${ico("mail")}שליחה</button></div></details>`:""}</section>`:""}
+   ${(r.maon_done||[]).length?`<section class="card flat col"><h3>${ico("clock")} בוצע לאחרונה</h3><ol class="rghist">${(r.maon_done||[]).slice(-5).reverse().map(c=>`<li>${esc(c.text)} <small>${esc(fmtTs(c.at))}</small></li>`).join("")}</ol></section>`:""}</div>`,"wide")}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-mna]");if(!b)return;const id=RG.mnId;const r=id&&S.registrations?.get(id);if(!r)return;const k=b.dataset.mna;let a={id:r._id,kind:k};
+  if(k==="cancel"){$("#mnAsk").innerHTML="";return}
+  if(k==="status"){a.status=b.dataset.v;
+    /* מעבר שיש לו מייל להורים – קודם שואלים אם לשלוח */
+    if(MAON_STS_MAIL[a.status]&&r.email&&!b.dataset.ok){$("#mnAsk").innerHTML=`<div class="notice warn col" style="gap:8px"><b>${esc(regName(r))} תעבור ל"${esc(maonStL(a.status))}". לשלוח להורים ${esc(MAON_MAIL_L[a.status]||"מייל")}?</b><small>המייל יישלח אל ${esc(r.email)} מהתבנית של המעון.</small><div class="row wrap" style="gap:6px"><button class="btn primary" data-mna="status" data-v="${a.status}" data-ok="1" data-mail="1">${ico("mail")}כן, לעדכן ולשלוח מייל</button><button class="btn" data-mna="status" data-v="${a.status}" data-ok="1" data-mail="0">לעדכן בלי מייל</button><button class="btn ghost" data-mna="cancel">ביטול</button></div></div>`;$("#mnAsk").scrollIntoView({block:"nearest"});return}
+    a.mail=b.dataset.mail==="1"}
   if(k==="note"){a.note=($("#mnNote").value||"").trim();if(!a.note)return toast("כותבים הערה")}
   if(k==="reply"){a.note=($("#mnReply").value||"").trim();if(!a.note)return toast("כותבים תשובה")}
   if(k==="mail"){a.tpl=$("#mnTpl").value;if(!a.tpl)return toast("בוחרים תבנית");a.tpl_name=$("#mnTpl").selectedOptions[0].textContent;a.note=($("#mnTplNote").value||"").trim()}
-  await busy(b,async()=>{try{await call("maonCmd",a);await syncNow();const nr=S.registrations.get(id);closeModal();maonOpen(nr);toast("נשלח למעון – יתבצע תוך דקה–שתיים")}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}})});
-function maonOpen(r){RG.mnId=r._id;const F=(l,v,c)=>v?`<div class="rgf"><span>${l}</span><b${c?` class="${c}"`:""}>${esc(v)}</b></div>`:"";const par=n=>[r[`parent${n}_first_name`],r[`parent${n}_last_name`]].filter(Boolean).join(" ");
-  modal(`<div class="rgd"><div class="mx-head"><div class="mx-title"><h2>${esc(regName(r))} ${regPill(r.status)}</h2><p class="sub">מעון מלכות · ${esc(r.garden_name||r.maon_branch||"")} · ${esc(r.age_group||"")} · שלב במעון: <b>${esc(r.maon_status||"")}</b> · התקבלה ${esc(fmtTs(r.submitted_at))}</p></div><button class="iconbtn" data-close aria-label="סגירה">${ico("x")}</button></div>
-   ${maonActsHTML(r)}
-   <div class="rggrid"><section class="card flat col"><h3>${ico("child")} פרטי הילדה</h3>${F("שם",regName(r))}${F("ת.ז.",r.id_number,"mono")}${F("תאריך לידה",r.birth_date&&r.birth_date.split("-").reverse().join("/"))}${F("כיתה",r.age_group)}${F("תחילת לימודים",r.start_date)}${F("קופת חולים",r.hmo)}${F("בריאות",r.health_notes)}${F("אלרגיות",r.allergies)}</section>
-    <section class="card flat col"><h3>${ico("users")} הורים</h3>${F("האב",par(1))}${F("טלפון",r.parent1_phone,"mono")}${F("האם",par(2))}${F("טלפון",r.parent2_phone,"mono")}${F("מייל",r.email,"mono")}${F("כתובת",r.street)}</section>
-    <section class="card flat col"><h3>${ico("clip")} מסמכים (${(r.maon_files||[]).length})</h3>${(r.maon_files||[]).map(f=>`<a class="rgf" href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener"><span>${ico("clip")}</span><b>${esc(f.name||"מסמך")}</b></a>`).join("")||'<p class="sub">אין מסמכים</p>'}</section>
-    <section class="card flat col"><h3>${ico("chat")} שיחה עם ההורים ${maonNew(r.maon_thread,r.maon_unread)?'<span class="fchip" style="background:#fde8f1;border-color:#f6b7d0">הודעה חדשה</span>':""}</h3>${maonMsgs(r.maon_thread).slice(-8).reverse().map(t=>`<div class="rgf"><span>${t.from==="parent"?"הורה":"מעון"} · ${esc(fmtTs(t.at))}</span><b style="font-weight:500">${esc(t.text)}</b></div>`).join("")||'<p class="sub">אין התכתבות</p>'}
-     <textarea id="mnReply" rows="3" placeholder="תשובה להורים – תופיע באזור האישי באתר המעון"></textarea><div class="row" style="gap:6px"><button class="btn sm primary" data-mna="reply">${ico("send")}שליחת התשובה</button>${r.maon_unread?`<button class="btn sm ghost" data-mna="seen">סימון כנקרא</button>`:""}</div></section></div></div>`,"wide")}
+  await busy(b,async()=>{try{await call("maonCmd",a);await syncNow();const nr=S.registrations.get(id);closeModal();maonOpen(nr);toast(a.mail?"עודכן – המייל יישלח להורים תוך דקה–שתיים":"נשלח למעון – יתבצע תוך דקה–שתיים")}catch(x){toast(/unknown|לא מוכרת/.test(x.message)?"הפעולה תהיה זמינה אחרי עדכון השרת":x.message)}})});
 function regOpen(id){const r=S.registrations?.get(id);if(!r)return;if(r.source==="מעון מלכות")return maonOpen(r);RG.sel=id;const fit=gardenFit(r).slice(0,6),stepI=["חדשה","נשלח טופס השלמה","טופס הושלם","שובצה","אושרה"].indexOf(r.status);
   const F=(l,v,c)=>v?`<div class="rgf"><span>${l}</span><b${c?` class="${c}"`:""}>${esc(v)}</b></div>`:"";
   const parent=(n)=>[r[`parent${n}_first_name`],r[`parent${n}_last_name`]].filter(Boolean).join(" ");
@@ -4163,7 +4215,7 @@ const regCities=c=>Object.entries(c.cities&&Object.keys(c.cities).length?c.citie
 const cityRow=(n="",a=[])=>`<div class="cityrow"><input data-cn value="${esc(n)}" placeholder="שם העיר" aria-label="שם העיר"><input data-ca value="${esc((a||[]).join(", "))}" placeholder="שכונות, מופרדות בפסיק (לא חובה)" aria-label="שכונות"><button class="btn sm ghost" data-rscity="del" type="button" aria-label="הסרת העיר">הסרה</button></div>`;
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rscity]");if(!b)return;if(b.dataset.rscity==="add"){$("#rsCities").insertAdjacentHTML("beforeend",cityRow());$("#rsCities .cityrow:last-child [data-cn]").focus()}else b.closest(".cityrow").remove()});
 PAGES.regset=()=>{const c=regCfg(),yr=c.year_start||(new Date().getMonth()>=8?new Date().getFullYear()+1:new Date().getFullYear()+1);
-  return `<div class="ph"><div><h1>גנים – אתר ההרשמה והגדרות</h1><p class="sub">מה ההורים רואים באתר הגנים ואיך הבקשות נקלטות. אתר המעונות מנוהל בלשונית "מעונות – ניהול מלא".</p></div><div class="bar"><a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}צפייה באתר</a></div></div>
+  return `<div class="ph"><div><h1>גנים – אתר ההרשמה והגדרות</h1><p class="sub">מה ההורים רואים באתר הגנים ואיך הבקשות נקלטות. אתר המעון מנוהל ב"מעון מלכות › אתר המעון".</p></div><div class="bar"><a class="btn" href="${esc(regSite())}" target="_blank" rel="noopener">${ico("link")}צפייה באתר</a></div></div>
    <section class="card col rgset">
     <label class="row"><input type="checkbox" id="rsOpen"${c.open!==false?" checked":""}> <b>ההרשמה פתוחה</b></label>
     <label>הודעה כשההרשמה סגורה<input id="rsClosed" value="${esc(c.closed_msg||"ההרשמה סגורה כרגע. ניתן לפנות למשרד.")}"></label>
